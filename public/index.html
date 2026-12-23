@@ -627,7 +627,7 @@ button:focus-visible,summary:focus-visible{outline-color:var(--blue)}
 .part{background:#fff;border-radius:20px;margin-bottom:10px;scroll-margin-top:136px}.part>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 24px;cursor:pointer;list-style:none;border-radius:20px}.part>summary::-webkit-details-marker{display:none}.part>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--slate);border-bottom:2px solid var(--slate);transform:rotate(45deg);flex-shrink:0}.part[open]>summary::after{transform:rotate(225deg)}
 .part-h{padding:26px 24px 10px}.part-h h2{font-size:21px;font-weight:800;letter-spacing:-.03em}.part-h p{font-size:15px;color:var(--slate);margin-top:2px}.left-s{font-size:15px;color:var(--slate);margin:-6px 0 14px}.left-s button{color:var(--blue);font-weight:700;padding:6px 4px}
 .part summary b{display:block;font-size:17px;letter-spacing:-.02em}.part summary small{display:block;font-size:14px;color:var(--slate);margin-top:2px}.part-b{padding:4px 24px 24px}.part-b .card{padding:20px 0;margin:0;border-radius:0;border-top:1px solid var(--line)}.grp{font-size:15px;font-weight:700;color:var(--slate);margin:22px 0 10px}.grp:first-child{margin-top:4px}.part .tcard-b{padding-left:18px}.tcard summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:2px solid var(--slate);border-bottom:2px solid var(--slate);transform:rotate(45deg);flex-shrink:0}.tcard[open] summary::after{transform:rotate(225deg)}.part .viz-row{grid-template-columns:1fr}
-@media (min-width:1000px){#res2{width:900px;margin-left:calc(50% - 450px)}}
+
 .nx{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:8px}.nx a{display:block;background:var(--page);border-radius:16px;padding:18px;color:inherit;text-decoration:none}.nx a:hover{background:var(--sky)}.nx b{display:block;font-size:16px;line-height:1.45}.nx span{font-size:13px;color:var(--blue);font-weight:700}.nx p{font-size:14px;line-height:1.6;color:var(--slate);margin-top:6px}
 .ct{background:var(--page);border-radius:16px;padding:24px;margin-top:20px;scroll-margin-top:150px}.ct h3{font-size:18px;font-weight:700}.ct>p{color:var(--slate);margin-top:4px}.ct-b{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.ct-b .btn{flex:1 1 200px;justify-content:center;text-decoration:none}.ct .btn-ghost{background:#fff}.ct-c{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer;padding:6px 0}.ct-c input{width:20px;height:20px;flex-shrink:0;margin-top:1px}.ct-c small{display:block;font-size:13px;color:var(--slate);line-height:1.6}.ct .tiny{margin-top:8px}.ct .tiny button{color:var(--blue);font-weight:700;padding:6px 4px}
 #part-cons{background:transparent;border:1px solid var(--line)}#part-cons>summary b{font-size:15px;color:var(--slate)}#part-cons .part-b{background:#fff;border-radius:0 0 20px 20px;padding-top:12px}.after .btn{margin:4px 8px 4px 0}
@@ -639,14 +639,15 @@ button:focus-visible,summary:focus-visible{outline-color:var(--blue)}
 /* ===== v2.4 ===== */
 @media screen{
   #paper{position:absolute;left:-9999px;top:0;width:794px;visibility:hidden;pointer-events:none}
-  .pv .a4{display:flex;flex-direction:column;min-height:1123px;padding:52px 60px 40px;margin:0 0 20px;width:794px;max-width:none}.pv .a4.one{padding:34px 60px 28px;margin:0;border:0}.pv:has(.one){aspect-ratio:auto}.pv .one h2{margin:0 0 7px;letter-spacing:normal}.pv .rp-h2{margin:0 0 14px;letter-spacing:normal}.pv .a4-foot{margin-top:auto}
+  .pv .a4{display:flex;flex-direction:column;min-height:1123px;padding:52px 60px 40px;margin:0 0 20px;width:794px;max-width:none}.pv .a4.one{padding:34px 60px 28px;margin:0}.pv .a4-foot{margin-top:auto}
   .report-scroll .a4{display:flex;flex-direction:column;min-height:min(1123px,141vw)}.report-scroll .a4-foot{margin-top:auto}.pv .a4>*,.report-scroll .a4>*{flex-shrink:0}
 }
 body.pf #paper .a4-foot{display:none}
-.hm-pv{padding:88px 0;background:#F2F4F6}.hm-pv .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}.pv-l h2{font-size:36px;line-height:1.35}.pv-l p{color:var(--slate);margin-top:14px;line-height:1.7}
-.pv-t{display:flex;gap:8px;margin:26px 0 12px}.pv-t button{flex:1;min-height:48px;border-radius:14px;background:#fff;color:var(--slate);font-size:15px;font-weight:700;padding:0 14px}.pv-t button[aria-pressed=true]{background:var(--sky);color:var(--blue)}
-.pv{aspect-ratio:794/1123;overflow:hidden auto;border-radius:12px;background:#fff;box-shadow:0 12px 40px rgba(20,40,80,.12)}.pv>div{zoom:var(--z,.7);letter-spacing:normal}.pv .a4{box-shadow:none;border-bottom:1px solid var(--line)}
-@media (max-width:760px){.hm-pv{padding:56px 0}.hm-pv .w{grid-template-columns:1fr;gap:26px}.pv-l h2{font-size:28px}}
+.pv-open{display:block;width:100%;min-height:48px;margin-top:10px;border-radius:16px;font-size:16px;font-weight:700;color:var(--blue)}.pv-open:hover{background:#E5E8EB}
+.pvd{max-width:842px;margin:0 auto;padding:48px 24px 72px}.pvd>h2{font-size:clamp(28px,4vw,36px);font-weight:800;letter-spacing:-.04em}.pvd>p{color:var(--slate);margin-top:10px;font-size:17px;line-height:1.65}.pvd>.cta{width:100%;margin-top:28px}
+.pv-t{display:flex;gap:8px;margin:24px 0 16px}.pv-t button{flex:1;min-height:48px;border-radius:14px;background:#F2F4F6;color:var(--slate);font-size:15px;font-weight:700;padding:0 14px}.pv-t button[aria-pressed=true]{background:var(--sky);color:var(--blue)}
+.pv>div{zoom:var(--z,1)}.pv .a4{border:1px solid var(--line);border-radius:12px;box-shadow:none}
+@media screen and (max-width:700px){.pvd{padding:32px 20px 56px}.pv .a4,.pv .a4.one{width:100%;min-height:0;padding:24px 18px}.pv .stop{min-width:0}}
 @media print{
   @page{size:A4 portrait;margin:14mm 0 18mm}
   .app{min-height:0;display:block}
@@ -715,7 +716,7 @@ let STEP = -1; // -1: 홈, 0~2: 진단 단계
 const STEPS = ["기업 정보","현황 진단","결과와 보고서"];
 let RTAB = 6; // 보고서 탭(6: 1페이지 요약, 0: 전체 보고서, 5: 내부 메모)
 let ASK="", ALL=false; // 현황 진단: 지금 보는 질문, 전체 보기 여부
-let DLG="", _pre=""; // 열린 창(guide: 사용법, past: 지난 진단), 메인에서 고른 고민
+let DLG="", _pre=""; // 열린 창(guide: 사용법, past: 지난 진단, pv: 보고서 미리보기), 메인에서 고른 고민
 let EDIT = false; // 보고서 인라인 편집 모드
 
 /* ============================================================
@@ -1863,16 +1864,16 @@ function fillSample(){
 let PV="one";
 function sampleReport(){
   const K=["basic","diag","report","meta"], keep=K.map(k=>S[k]), defs={..._defs}, f=[window.__one,window.__printing,window.__internal,EDIT], n=newState();
-  try{ K.forEach(k=>S[k]=n[k]); fillSample(); EDIT=false; window.__one=PV==="one"; window.__printing=PV!=="one"; window.__internal=false; return reportPages().replace('class="a4 one"','class="a4 one fit"'); }
+  try{ K.forEach(k=>S[k]=n[k]); fillSample(); EDIT=false; window.__one=PV==="one"; window.__printing=PV!=="one"; window.__internal=false; return reportPages(); }
   finally{ K.forEach((k,i)=>S[k]=keep[i]); [window.__one,window.__printing,window.__internal,EDIT]=f; Object.keys(_defs).forEach(k=>delete _defs[k]); Object.assign(_defs,defs); }
 }
-function setPv(k){ PV=k; document.querySelectorAll(".pv-t button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k)); $("#pv").innerHTML=`<div inert>${sampleReport()}</div>`; $("#pv").scrollTop=0; sizePv(); }
-function sizePv(){ const e=$("#pv"); if(e) e.style.setProperty("--z",(e.clientWidth/794).toFixed(4)); }
+const pvSheets=()=>`<div inert>${innerWidth>700?sampleReport().replace('class="a4 one"','class="a4 one fit"'):sampleReport()}</div>`; // 휴대폰에서는 글자를 읽을 수 있게 줄이지 않고 한 줄로 보인다
+function setPv(k){ PV=k; document.querySelectorAll(".pv-t button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k)); $("#pv").innerHTML=pvSheets(); $("#dlg").scrollTop=0; sizePv(); }
+function sizePv(){ const e=$("#pv"); if(e) e.style.setProperty("--z",innerWidth>700?(e.clientWidth/794).toFixed(4):1); }
 window.addEventListener("resize",sizePv);
-const pvHtml=()=>`<section class="hm-pv"><div class="w"><div class="pv-l"><h2>진단을 마치면<br>이런 보고서를 받아요</h2><p>가상 기업으로 만든 예시예요. 결과는 화면에서 바로 보고, PDF로도 저장할 수 있어요.</p>
+const pvHtml=()=>`<div class="pvd"><h2 id="dlgT">보고서 미리보기</h2><p>가상 기업으로 만든 예시예요. 진단을 마치면 우리 회사 내용으로 PDF를 저장할 수 있어요.</p>
     <div class="pv-t" role="group" aria-label="보고서 종류">${[["one","1페이지 요약"],["full","전체 보고서"]].map(([k,n])=>`<button data-k="${k}" aria-pressed="${PV===k}" onclick="setPv('${k}')">${n}</button>`).join("")}</div>
-    <button class="btn btn-ghost" style="width:100%;justify-content:center;background:#fff" onclick="loadSample()">예시 결과 화면 보기</button></div>
-    <div class="pv" id="pv" tabindex="0" role="region" aria-label="보고서 미리보기 예시"><div inert>${sampleReport()}</div></div></div></section>`;
+    <div class="pv" id="pv">${pvSheets()}</div><button class="cta" onclick="newDiagnosis()">진단 시작하기</button></div>`;
 
 function newDiagnosis(name,problem){
   flushSave(); setState(newState()); if(name) S.basic.name=name;
@@ -1928,8 +1929,7 @@ function screenHome(){
   return `<div class="home">
   <section class="hm-hero"><div class="w"><div><h1>AX/DX 할 일은 많은데<br>뭐부터 해야 할까요?</h1><p class="hm-lead">요즘 가장 큰 고민을 골라보세요.<br>AI·디지털 전환, 할 일의 순서를 정해드려요.</p>
     <div class="hm-pick" role="group" aria-label="요즘 가장 큰 고민">${PICK.map((x,i)=>`<button aria-pressed="${i===PICKED}" onclick="pick(${i})">${x.t}</button>`).join("")}</div></div>
-    <div class="hm-ord"><p>이 순서로 하세요<span>샘플 기업 기준</span></p><ol id="hmOrd" aria-live="polite">${orderHtml()}</ol><button class="cta" onclick="newDiagnosis('',PICK[PICKED].p)">우리 회사 순서 정하기</button></div></div></section>
-  ${pvHtml()}
+    <div class="hm-ord"><p>이 순서로 하세요<span>샘플 기업 기준</span></p><ol id="hmOrd" aria-live="polite">${orderHtml()}</ol><button class="cta" onclick="newDiagnosis('',PICK[PICKED].p)">우리 회사 순서 정하기</button><button class="pv-open" onclick="openDlg('pv')">보고서 미리보기</button></div></div></section>
   <section class="hm-band"><div class="w hm-rt"><div><h2>고민은 달라도<br>첫걸음은 기록이었어요</h2><p>기록이 흩어진 샘플 기업은 네 고민 모두 기록 모으기가 1번이었어요. 자료가 없으면 비싼 AI를 사도 쓸 수 없으니까요.</p></div>
     <div class="hm-fl"><ul><li>단골이 안 와요</li><li>일이 너무 많아요</li><li>새 손님이 없어요</li><li>사람이 부족해요</li></ul><svg viewBox="0 0 70 230" preserveAspectRatio="none" fill="none" stroke="#6B9BEF" stroke-width="2.5" aria-hidden="true"><path d="M4 25C45 25 30 115 70 115M4 85C40 85 35 115 70 115M4 145C40 145 35 115 70 115M4 205C45 205 30 115 70 115"/></svg><div>기록부터<br>모으기</div></div></div></section>
   <section class="hm-3"><div class="w"><div><b>질문 ${ASK_N}개 안팎</b><h3>답에서 이유를 찾아요</h3><p>왜 이 일이 먼저인지 직접 고른 답으로 설명해요.</p></div><div><b>감당할 만큼</b><h3>인력과 예산에 맞춰요</h3><p>직원 1~4명이면 새 과제는 한 번에 ${TIERS.A.max}개까지만 권해요.</p></div><div><b>90일</b><h3>멈출 때도 정해둬요</h3><p>계속할지, 고칠지, 멈출지 기준을 미리 드려요.</p></div></div></section>
@@ -1954,10 +1954,10 @@ function pastHtml(){
     <div class="g-links"><button class="hw" onclick="document.getElementById('importFile').click()">내보낸 파일 불러오기</button></div>`;
 }
 function fillDlg(){
-  $("#dlgIn").innerHTML=`<div class="gb"><div>${DLG==="past"?"지난 진단":"진단툴 사용법"}<button class="hw" onclick="closeDlg()">닫기</button></div></div><div class="gd">${DLG==="past"?pastHtml():guideHtml()+`${STEP===HOME?`<button class="cta" onclick="newDiagnosis()">진단 시작하기</button><div class="g-links"><button class="hw" onclick="loadSample()">샘플 결과 보기</button><button class="hw" onclick="document.getElementById('importFile').click()">내보낸 파일 불러오기</button></div>`:""}`}</div>`;
+  $("#dlgIn").innerHTML=`<div class="gb"><div>${DLG==="past"?"지난 진단":DLG==="pv"?"예시 보고서":"진단툴 사용법"}<button class="hw" onclick="closeDlg()">닫기</button></div></div>${DLG==="pv"?pvHtml():`<div class="gd">${DLG==="past"?pastHtml():guideHtml()+`${STEP===HOME?`<button class="cta" onclick="newDiagnosis()">진단 시작하기</button><div class="g-links"><button class="hw" onclick="loadSample()">샘플 결과 보기</button><button class="hw" onclick="document.getElementById('importFile').click()">내보낸 파일 불러오기</button></div>`:""}`}</div>`}`;
 }
 /* 창을 열면 기록을 하나 쌓아 휴대폰의 뒤로 가기로도 닫히게 한다 */
-function openDlg(k){ DLG=k; fillDlg(); $("#dlg").showModal(); $("#dlg").scrollTop=0; document.body.style.overflow="hidden"; history.pushState({...history.state,dlg:k},""); }
+function openDlg(k){ DLG=k; fillDlg(); $("#dlg").showModal(); sizePv(); $("#dlg").scrollTop=0; document.body.style.overflow="hidden"; history.pushState({...history.state,dlg:k},""); }
 function closeDlg(){ if(history.state&&history.state.dlg) history.back(); else hideDlg(); }
 function hideDlg(){ DLG=""; document.body.append($("#toast")); if($("#dlg").open) $("#dlg").close(); $("#dlgIn").innerHTML=""; document.body.style.overflow=""; }
 /* 상단 표시: 지금 보는 기업과 저장 상태 */
@@ -3141,7 +3141,6 @@ function render(){
   main.innerHTML=html;
   enhanceA11y();
   if(sig){ const el=[...document.querySelectorAll("#stepper button,#main button,#main select")].find(e=>(e.getAttribute("onclick")||e.getAttribute("onchange"))===sig); if(el) el.focus({preventScroll:true}); }
-  sizePv();
   if(STEP===2){ requestAnimationFrame(()=>{ try{drawCharts(analyze());}catch(e){console.warn(e);} }); }
   _saveOk=autoSave(); renderTop(); syncHistory();
 }
