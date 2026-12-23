@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>그로스벤처스 AI/DX 진단 워크벤치</title>
+<meta name="description" content="중소기업·소상공인의 AI/DX 적용 가능성과 실행과제를 진단하는 그로스벤처스(BECONIC) 내부 컨설턴트 워크벤치입니다." />
+<meta name="author" content="그로스벤처스 주식회사" />
+<link rel="canonical" href="https://beconic-diagnosis-ai-dx.netlify.app/" />
+<!-- Open Graph (카카오톡·페이스북·슬랙 링크 미리보기) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="BECONIC · 그로스벤처스" />
+<meta property="og:title" content="BECONIC AI/DX 진단 워크벤치" />
+<meta property="og:description" content="중소기업·소상공인의 AI/DX 준비도·적용 기회·실행 우선과제를 진단합니다. by 그로스벤처스" />
+<meta property="og:url" content="https://beconic-diagnosis-ai-dx.netlify.app/" />
+<meta property="og:image" content="https://beconic-diagnosis-ai-dx.netlify.app/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="ko_KR" />
+<!-- Twitter/X 카드 -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="BECONIC AI/DX 진단 워크벤치" />
+<meta name="twitter:description" content="중소기업·소상공인의 AI/DX 준비도·적용 기회·실행 우선과제를 진단합니다. by 그로스벤처스" />
+<meta name="twitter:image" content="https://beconic-diagnosis-ai-dx.netlify.app/og-image.png" />
+<meta name="theme-color" content="#0F2540" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" as="style" crossorigin
+  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#0F2540; --ink-soft:#1C3A5E; --green:#0E8A5F; --green-soft:#E5F4EE;
+  --slate:#5B6B7C; --slate-2:#8A97A6; --line:#E4E8ED; --line-2:#EEF1F5;
+  --paper:#F7F8FA; --white:#FFFFFF; --amber:#C9821B; --amber-soft:#FBF1E2;
+  --red:#C0492F; --red-soft:#FBEDEA;
+  --r:14px; --r-sm:10px; --sh:0 1px 2px rgba(15,37,64,.04),0 4px 16px rgba(15,37,64,.05);
+  --sh-lg:0 8px 30px rgba(15,37,64,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;
+  background:var(--paper); color:var(--ink); line-height:1.6;
+  font-size:15px; letter-spacing:-.01em; -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
+h1,h2,h3,h4{letter-spacing:-.02em;line-height:1.3}
+.muted{color:var(--slate)}
+.tiny{font-size:12px;color:var(--slate-2)}
+
+/* ===== App shell ===== */
+.app{min-height:100vh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(247,248,250,.86);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1480px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--ink),var(--ink-soft));
+  display:grid;place-items:center;flex-shrink:0;box-shadow:var(--sh)}
+.logo-mark svg{width:19px;height:19px}
+.logo-mark.logo-img{background:#fff;border:1px solid var(--line);padding:3px}
+.logo-mark.logo-img img{width:100%;height:100%;object-fit:contain}
+.logo-txt b{font-size:15px;font-weight:800;letter-spacing:-.03em;display:block;line-height:1.2}
+.logo-txt span{font-size:11px;color:var(--slate);font-weight:500}
+.topbar-tag{margin-left:6px;font-size:11px;font-weight:700;color:var(--green);
+  background:var(--green-soft);padding:4px 9px;border-radius:20px}
+.topbar-ver{margin-left:8px;font-size:10.5px;font-weight:600;color:var(--slate-2);
+  border:1px solid var(--line);padding:3px 8px;border-radius:20px}
+@media(max-width:720px){.topbar-ver{display:none}}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:13.5px;
+  padding:9px 15px;border-radius:var(--r-sm);transition:.15s;border:1px solid transparent;white-space:nowrap}
+.btn svg{width:15px;height:15px}
+.btn-ghost{color:var(--slate);border-color:var(--line)}
+.btn-ghost:hover{background:var(--white);color:var(--ink);box-shadow:var(--sh)}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:var(--ink-soft)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{filter:brightness(1.05)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ===== Stepper ===== */
+.stepper{background:var(--white);border-bottom:1px solid var(--line)}
+.stepper-in{max-width:1480px;margin:0 auto;padding:0 28px;display:flex;gap:4px;overflow-x:auto}
+.step{display:flex;align-items:center;gap:10px;padding:15px 18px;border-bottom:2.5px solid transparent;
+  color:var(--slate-2);font-weight:600;font-size:13.5px;white-space:nowrap;transition:.15s}
+.step:hover{color:var(--slate)}
+.step.active{color:var(--ink);border-bottom-color:var(--green)}
+.step.done{color:var(--green)}
+.step-num{width:23px;height:23px;border-radius:50%;background:var(--line-2);color:var(--slate-2);
+  display:grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0;transition:.15s}
+.step.active .step-num{background:var(--ink);color:#fff}
+.step.done .step-num{background:var(--green);color:#fff}
+
+/* ===== Layout ===== */
+.main{flex:1;max-width:1480px;margin:0 auto;width:100%;padding:26px 28px 80px;
+  display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.main.single{grid-template-columns:1fr;max-width:980px}
+.panel{min-width:0}
+.panel-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.panel-head h2{font-size:19px;font-weight:800}
+.panel-head .badge-step{font-size:11px;font-weight:700;color:var(--green);background:var(--green-soft);padding:3px 9px;border-radius:6px}
+.panel-sub{color:var(--slate);font-size:13.5px;margin-bottom:18px}
+
+/* ===== Card / form ===== */
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);
+  padding:20px 22px;margin-bottom:16px;box-shadow:var(--sh)}
+.card-title{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;margin-bottom:16px;color:var(--ink)}
+.card-title .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.card-title .hint{margin-left:auto;font-weight:500;font-size:11.5px;color:var(--slate-2)}
+.field{margin-bottom:20px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--slate);margin-bottom:8px}
+.field label .req{color:var(--red);margin-left:2px}
+.ex{font-size:11.5px;color:var(--slate-2);line-height:1.5;margin-top:6px;padding:8px 10px;background:var(--paper);border-radius:7px;border:1px dashed var(--line)}
+.ex b{color:var(--slate);font-weight:700}
+.seg-label{font-size:11px;color:var(--slate-2);margin-top:5px;line-height:1.45}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+input[type=text],input[type=number],select,textarea{
+  width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:var(--white);transition:.15s;outline:none}
+textarea{resize:vertical;min-height:64px;line-height:1.55}
+input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235B6B7C' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips + .ex,.chips + textarea{margin-top:12px}
+.field .chips + textarea{margin-top:12px}
+.chip{padding:8px 13px;border:1px solid var(--line);border-radius:20px;font-size:13px;font-weight:600;
+  color:var(--slate);background:var(--white);transition:.12s}
+.chip:hover{border-color:var(--slate-2)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.sm{padding:6px 11px;font-size:12.5px}
+.seg button:last-child.on{background:#f0ece4;color:var(--slate)}
+.seg{display:flex;gap:6px;background:var(--line-2);padding:4px;border-radius:var(--r-sm)}
+.seg button{flex:1;padding:8px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--slate);transition:.12s}
+.seg button.on{background:var(--white);color:var(--ink);box-shadow:var(--sh)}
+
+/* ===== Multi-KPI hero (P0 재설계) ===== */
+.hero-multi{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-bottom:6px}
+@media(max-width:640px){.hero-multi{grid-template-columns:1fr}}
+.hero-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero-kpi{background:linear-gradient(135deg,var(--ink),var(--ink-soft));color:#fff;border-radius:var(--r-sm);padding:14px 15px}
+.hero-kpi .hk-v{font-size:30px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.hero-kpi .hk-v small{font-size:13px;font-weight:600;color:#A9C3DC;margin-left:1px}
+.hero-kpi .hk-l{font-size:11.5px;color:#A9C3DC;font-weight:600;margin-top:6px}
+.hero-labels{display:flex;flex-direction:column;gap:9px;justify-content:center;border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;background:var(--white)}
+.hl{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.hl-k{font-size:12.5px;font-weight:700;color:var(--slate);min-width:112px}
+.hl-sub{font-size:11px;color:var(--slate-2)}
+.mt-tag{font-size:9px;font-weight:700;color:var(--slate-2);background:var(--line-2);border-radius:4px;padding:1px 6px;letter-spacing:.02em}
+.mt-tag.mat{color:var(--green);background:var(--green-soft)}
+.viz-row{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+@media(max-width:560px){.viz-row{grid-template-columns:1fr}}
+.score-hero{background:linear-gradient(135deg,var(--ink),var(--ink-soft));color:#fff;border-radius:var(--r);padding:20px 22px;position:relative;overflow:hidden}
+.score-hero::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(14,138,95,.25)}
+.score-hero .lab{font-size:12px;color:#A9C3DC;font-weight:600;position:relative;z-index:1}
+.score-hero .big{font-size:46px;font-weight:800;line-height:1;margin:8px 0 2px;position:relative;z-index:1;letter-spacing:-.03em}
+.score-hero .big small{font-size:18px;font-weight:600;color:#A9C3DC}
+.score-hero .grade{display:inline-block;font-size:12px;font-weight:700;padding:4px 11px;border-radius:20px;background:rgba(255,255,255,.16);position:relative;z-index:1}
+.score-hero .cover{font-size:11px;color:#8FB0CC;margin-top:10px;position:relative;z-index:1}
+.chart-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
+.chart-card .ct{font-size:13px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.chart-card .ct .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.chart-box{position:relative;height:230px;margin-top:6px}
+.chart-box.sm{height:150px}
+.bars{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.bar-row{display:grid;grid-template-columns:118px 1fr 34px;align-items:center;gap:12px;font-size:12px}
+.bar-row .nm{font-weight:600;color:var(--slate);text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px;line-height:1.3}
+.bar-row .nm .nm-t{white-space:nowrap}
+.bar-track{height:9px;background:var(--line-2);border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;transition:width .6s ease}
+.bar-row .vv{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.bar-na{font-size:11px;color:var(--slate-2);font-weight:600}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.kpi{border:1px solid var(--line);border-radius:var(--r-sm);padding:13px;text-align:center;background:var(--white)}
+.kpi .v{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.kpi .l{font-size:11px;color:var(--slate-2);font-weight:600;margin-top:3px}
+.kpi .v.g{color:var(--green)}.kpi .v.a{color:var(--amber)}.kpi .v.r{color:var(--red)}
+/* 적용영역 등급표 */
+.area-tbl{display:flex;flex-direction:column;gap:10px}
+.area-row{border:1px solid var(--line);border-radius:var(--r-sm);padding:13px 14px;background:var(--white)}
+.area-top{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.area-ico{width:26px;height:26px;border-radius:7px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:12px;flex-shrink:0}
+.area-nm{font-weight:700;font-size:13.5px}
+.area-grades{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.gr{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px}
+.gr .gl{font-weight:600;color:var(--slate-2)}
+.gr.high{background:var(--green);color:#fff}
+.gr.high .gl{color:#cdeede}
+.gr.mid{background:var(--amber-soft);color:var(--amber)}
+.gr.low{background:var(--red-soft);color:var(--red)}
+/* 우선순위(가능+필요+중요 합산) 강조 */
+.area-row.prio-top{border-color:var(--green);box-shadow:0 0 0 1.5px var(--green-soft);background:linear-gradient(180deg,var(--green-soft) 0%,#fff 22%)}
+.area-row.prio-top .area-nm::after{content:"우선";font-size:10px;font-weight:700;color:#fff;background:var(--green);padding:2px 7px;border-radius:5px;margin-left:8px;vertical-align:2px}
+.area-row.prio-mid{border-color:#bfe4d4}
+.area-cc{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:11.5px;line-height:1.5;margin-top:2px}
+.area-cc .ck{font-weight:700;color:var(--slate);white-space:nowrap}
+.area-cc .cv{color:var(--ink-soft)}
+.judge-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.judge{border:1px solid var(--line);border-radius:var(--r-sm);padding:13px 14px;background:var(--white)}
+.judge .lab{font-size:11.5px;font-weight:600;color:var(--slate-2);margin-bottom:7px}
+.lvl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:7px}
+.lvl::before{content:"";width:7px;height:7px;border-radius:50%}
+.lvl.low{background:var(--red-soft);color:var(--red)}.lvl.low::before{background:var(--red)}
+.lvl.mid{background:var(--amber-soft);color:var(--amber)}.lvl.mid::before{background:var(--amber)}
+.lvl.high{background:var(--green-soft);color:var(--green)}.lvl.high::before{background:var(--green)}
+.lvl.na{background:var(--line-2);color:var(--slate-2)}.lvl.na::before{background:var(--slate-2)}
+
+.prob{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid var(--line-2)}
+.prob:last-child{border-bottom:none;padding-bottom:0}
+.prob-n{width:24px;height:24px;border-radius:7px;background:var(--red-soft);color:var(--red);
+  display:grid;place-items:center;font-weight:800;font-size:12px;flex-shrink:0}
+.prob-t{font-weight:600;font-size:13.5px}
+.prob-d{font-size:12.5px;color:var(--slate);margin-top:2px}
+.judge-cmt{font-size:11px;color:var(--slate);line-height:1.5;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.judge-why{margin-top:8px}
+.judge-why summary{font-size:11px;font-weight:700;color:var(--green);cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:4px}
+.judge-why summary::before{content:"▸";font-size:9px;transition:transform .15s}
+.judge-why[open] summary::before{transform:rotate(90deg)}
+.judge-why ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.judge-why li{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--slate);background:var(--paper);border-radius:5px;padding:4px 8px}
+.judge-why li .off{color:var(--slate-2);opacity:.6}
+.judge-why li b{color:var(--ink);font-weight:700}
+.prob-fix{font-size:12px;color:var(--ink-soft);line-height:1.55;margin-top:7px;background:var(--green-soft);border-radius:7px;padding:7px 9px}
+.fix-tag{display:inline-block;font-size:10px;font-weight:700;color:var(--green);margin-right:6px;vertical-align:1px}
+
+.task{display:flex;gap:12px;padding:13px;border:1px solid var(--line);border-radius:var(--r-sm);margin-bottom:10px;background:var(--white)}
+.task:last-child{margin-bottom:0}
+.task-ico{width:30px;height:30px;border-radius:8px;background:var(--green-soft);color:var(--green);
+  display:grid;place-items:center;flex-shrink:0;font-size:14px;font-weight:800}
+.task-body{flex:1;min-width:0}
+.task-body .t{font-weight:700;font-size:13.5px}
+.task-body .d{font-size:12.5px;color:var(--slate);margin-top:3px}
+.task-meta{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--line-2);color:var(--slate)}
+.tag.eff{background:var(--green-soft);color:var(--green)}
+.tag.diff{background:var(--amber-soft);color:var(--amber)}
+
+.alert{display:flex;gap:11px;padding:13px 15px;border-radius:var(--r-sm);font-size:13px;line-height:1.55}
+.alert-amber{background:var(--amber-soft);color:#7a4e0e;border:1px solid #f0dcb8}
+.alert-ink{background:#eef2f7;color:var(--ink-soft);border:1px solid var(--line)}
+.alert svg{width:17px;height:17px;flex-shrink:0;margin-top:1px}
+
+/* 2×2 우선순위 매트릭스 */
+.mx2{margin-top:4px}
+.mx-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mx-cell{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;min-height:92px}
+.mx-cell.q1{background:var(--green-soft);border-color:#bfe4d4}
+.mx-cell.q2{background:#eef2f7;border-color:#d3ddea}
+.mx-cell.q3{background:var(--amber-soft);border-color:#f0dcb8}
+.mx-cell.q4{background:var(--paper);border-color:var(--line)}
+.mx-q{margin-bottom:9px}
+.mx-q b{display:block;font-size:13px;font-weight:800;color:var(--ink)}
+.mx-q span{font-size:10.5px;font-weight:600;color:var(--slate-2)}
+.mx-cell.q1 .mx-q b{color:var(--green)} .mx-cell.q2 .mx-q b{color:var(--ink-soft)}
+.mx-cell.q3 .mx-q b{color:var(--amber)} .mx-cell.q4 .mx-q b{color:var(--slate)}
+.mx-items{display:flex;flex-direction:column;gap:5px}
+.mx-task{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;background:rgba(255,255,255,.75);
+  border-radius:6px;padding:6px 8px;line-height:1.35}
+.mx-ico{width:17px;height:17px;border-radius:5px;background:var(--ink);color:#fff;display:grid;place-items:center;
+  font-size:9px;font-weight:800;flex-shrink:0}
+.mx-empty{font-size:11.5px;color:var(--slate-2);font-weight:500;padding:4px 0}
+.mx-axis-x{display:flex;justify-content:space-between;font-size:10.5px;font-weight:600;color:var(--slate-2);margin-top:8px;padding:0 2px}
+.mx-legend{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;margin-top:10px;font-size:11px;color:var(--slate);line-height:1.5}
+.mx-legend b{color:var(--ink)}
+/* 권고 실행 순서 */
+.prio-seq{display:flex;flex-direction:column;gap:7px}
+.seq-item{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--white)}
+.seq-n{width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+  font-size:11px;font-weight:800;flex-shrink:0}
+.seq-t{flex:1;font-size:13px;font-weight:600;min-width:0}
+.seq-tag{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;flex-shrink:0}
+.seq-tag.eff{background:var(--green-soft);color:var(--green)}
+.seq-tag.diff{background:var(--amber-soft);color:var(--amber)}
+
+/* ===== Report preview ===== */
+.report-wrap{background:var(--white);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--sh);overflow:hidden}
+.report-tabbar{display:flex;border-bottom:1px solid var(--line);background:var(--paper)}
+.report-tab{padding:12px 16px;font-size:13px;font-weight:600;color:var(--slate);border-bottom:2px solid transparent}
+.report-tab.on{color:var(--ink);background:var(--white);border-bottom-color:var(--green)}
+.report-scroll{max-height:calc(100vh - 240px);overflow-y:auto;padding:24px;background:#eceff3}
+@media print{.report-scroll{max-height:none;overflow:visible;padding:0;background:#fff}}
+
+/* A4 page */
+.a4{width:100%;max-width:794px;margin:0 auto 20px;background:#fff;box-shadow:var(--sh-lg);
+  padding:44px 46px;position:relative;min-height:auto}
+.a4-foot{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--slate-2)}
+.rp-eyebrow{font-size:11px;font-weight:700;color:var(--green);letter-spacing:.08em;text-transform:uppercase}
+.rp-h1{font-size:26px;font-weight:800;margin:6px 0 4px}
+.rp-h2{font-size:16px;font-weight:800;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:8px}
+.rp-h2 .nn{width:22px;height:22px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px}
+.rp-cover-logo{display:flex;align-items:center;gap:10px;margin-bottom:36px}
+.rp-summary{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:18px 20px;margin:18px 0}
+.rp-summary .key{font-size:14px;font-weight:700;line-height:1.6;color:var(--ink)}
+.rp-labelbox{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:7px 12px;background:var(--paper)}
+.rp-labelbox .lk{font-size:11.5px;font-weight:700;color:var(--slate)}
+.method-box{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--paper)}
+.method-grid{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:11.5px}
+.method-grid span:nth-child(odd){color:var(--slate);font-weight:600}
+.method-grid span:nth-child(even){color:var(--ink-soft)}
+.prov-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:11px 14px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm)}
+.prov-badge{font-size:11px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:6px;padding:4px 10px}
+.prov-meta{font-size:11px;color:var(--slate-2);font-weight:500}
+.rp-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin-top:30px;font-size:13px}
+.rp-meta .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+.rp-meta .row span:first-child{color:var(--slate)}
+.rp-meta .row span:last-child{font-weight:600}
+.rp-sec{margin-bottom:20px}
+.rp-p{font-size:13px;line-height:1.7;color:var(--ink-soft)}
+.rp-list{list-style:none;margin-top:8px}
+.rp-list li{font-size:13px;line-height:1.65;padding:5px 0 5px 18px;position:relative}
+.rp-list li::before{content:"";position:absolute;left:2px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--green)}
+.editable{outline:none;border-radius:4px;transition:.12s}
+.edit-on .editable:hover{background:var(--green-soft);box-shadow:0 0 0 2px var(--green-soft)}
+.edit-on .editable:focus{background:#fff;box-shadow:0 0 0 2px var(--green)}
+
+.tl{display:flex;flex-direction:column;gap:0;margin-top:6px}
+.tl-item{display:flex;gap:14px;padding-bottom:18px;position:relative}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:15px;top:30px;bottom:-2px;width:2px;background:var(--line)}
+.tl-item:last-child::before{display:none}
+.tl-badge{width:32px;height:32px;border-radius:9px;flex-shrink:0;display:grid;place-items:center;
+  font-size:11px;font-weight:800;color:#fff;z-index:1}
+.tl-d30{background:var(--green)} .tl-d90{background:var(--ink)} .tl-d180{background:var(--amber)}
+.tl-body{flex:1}
+.tl-body .ph{font-size:13.5px;font-weight:800}
+.tl-body .ph small{font-weight:600;color:var(--slate);margin-left:6px;font-size:11.5px}
+.tl-body ul{list-style:none;margin-top:6px}
+.tl-body ul li{font-size:12.5px;color:var(--ink-soft);padding:3px 0 3px 16px;position:relative}
+.tl-body ul li::before{content:"–";position:absolute;left:2px;color:var(--slate-2)}
+
+.disc{font-size:10.5px;line-height:1.65;color:var(--slate);background:var(--paper);
+  border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 16px;margin-top:14px}
+.disc b{color:var(--ink-soft);display:block;margin-bottom:4px;font-size:11px}
+
+/* internal memo */
+.memo-banner{display:flex;gap:10px;align-items:center;background:#2A1A0E;color:#FFE9C7;
+  border-radius:var(--r-sm);padding:11px 15px;font-size:12.5px;font-weight:600;margin-bottom:16px}
+.memo-banner svg{width:16px;height:16px}
+.rec-block{margin:9px 0;padding-bottom:9px;border-bottom:1px dashed var(--line)}
+.rec-k{font-size:11px;font-weight:700;color:var(--slate);margin-bottom:5px}
+.rec-v{display:flex;flex-wrap:wrap;gap:5px;font-size:12.5px;color:var(--ink-soft)}
+.rec-chip{font-size:11.5px;font-weight:600;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+.rec-memo{display:block;line-height:1.6;background:var(--paper);border-radius:7px;padding:9px 11px}
+
+/* ===== Footer ===== */
+.foot{background:var(--ink);color:#A9B8CA;padding:26px 28px}
+.foot-in{max-width:1480px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-size:12px}
+.foot-in b{color:#fff;font-weight:700;margin-right:4px}
+.foot-in .sep{color:#3a5172}
+.foot-disc{max-width:1480px;margin:14px auto 0;font-size:10.5px;line-height:1.6;color:#6c829e;border-top:1px solid #1f3a5c;padding-top:14px}
+
+/* nav buttons */
+.nav-row{display:flex;gap:10px;margin-top:6px}
+.nav-row .btn{flex:1;justify-content:center;padding:13px}
+
+/* toast */
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;padding:12px 20px;border-radius:var(--r-sm);font-size:13.5px;font-weight:600;
+  box-shadow:var(--sh-lg);opacity:0;pointer-events:none;transition:.25s;z-index:200}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* selfcheck modal */
+.modal-bg{position:fixed;inset:0;background:rgba(15,37,64,.5);backdrop-filter:blur(3px);z-index:300;
+  display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:680px;width:100%;max-height:86vh;overflow-y:auto;box-shadow:var(--sh-lg)}
+.modal-h{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;position:sticky;top:0;background:#fff}
+.modal-h h3{font-size:17px;font-weight:800}
+.modal-h button{margin-left:auto;color:var(--slate)}
+.modal-b{padding:22px 24px}
+.sc-item{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line-2)}
+.sc-item:last-child{border:none}
+.sc-ok{color:var(--green);flex-shrink:0;font-weight:800}
+.sc-item .t{font-weight:700;font-size:13.5px}
+.sc-item .d{font-size:12.5px;color:var(--slate);margin-top:2px}
+
+@media (max-width:1080px){
+  .main{grid-template-columns:1fr;max-width:780px}
+  .report-scroll{max-height:none}
+}
+@media (max-width:560px){
+  .topbar-in{padding:12px 16px}.stepper-in,.main{padding-left:16px;padding-right:16px}
+  .logo-txt span{display:none}.grid2,.grid3{grid-template-columns:1fr}
+  .judge-grid{grid-template-columns:1fr}.a4{padding:28px 22px}
+  .topbar-right .btn span{display:none}
+  /* Multi-KPI hero: 모바일 2열 유지, 라벨 박스 세로 */
+  .hero-kpis{grid-template-columns:1fr 1fr}
+  .hero-kpi .hk-v{font-size:26px}
+  .hl{gap:6px}.hl-k{min-width:auto}
+  /* 바차트: 이름 컬럼 축소, 값 컬럼 유지 */
+  .bar-row{grid-template-columns:96px 1fr 30px;gap:9px}
+  .kpi-row{grid-template-columns:repeat(2,1fr)!important}
+  /* 우선순위 매트릭스: 모바일 1열 */
+  .mx-grid{grid-template-columns:1fr}
+  .mx-legend{grid-template-columns:1fr}
+  .method-grid{grid-template-columns:1fr;gap:2px 0}
+  .method-grid span:nth-child(odd){margin-top:6px}
+  .prov-bar{gap:7px}
+  .card{padding:16px 15px}
+}
+@media (max-width:380px){
+  .hero-kpis{grid-template-columns:1fr}
+  .chip.sm{font-size:12px;padding:6px 10px}
+}
+
+/* ===== PRINT ===== */
+@media print{
+  @page{size:A4 portrait;margin:14mm 0}
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar-fill,.lvl,.tag,.tl-badge,.score-hero,.kpi .v,.prob-n,.task-ico,.rp-h2 .nn,.gr,.area-row.prio-top,.prob-fix,.area-ico,.mx-cell,.mx-ico,.seq-n,.seq-tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mx-cell,.seq-item{break-inside:avoid}
+  .topbar,.stepper,.foot,.no-print,.report-tabbar,.nav-row{display:none!important}
+  .main{display:block;padding:0;max-width:none}
+  .panel.left{display:none}
+  .report-wrap{border:none;box-shadow:none;border-radius:0}
+  .report-scroll{padding:0;background:#fff;max-height:none;overflow:visible}
+  .a4{box-shadow:none;margin:0;max-width:none;width:100%;padding:0 16mm;
+    page-break-after:always;break-after:page}
+  .a4:last-child{page-break-after:auto}
+  .card,.task,.prob,.tl-item,.rp-sec,.judge{break-inside:avoid;page-break-inside:avoid}
+  .rp-h2{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- TOPBAR -->
+  <header class="topbar no-print">
+    <div class="topbar-in">
+      <div class="logo">
+        <div class="logo-mark logo-img"><img id="hdrLogo" alt="그로스벤처스" /></div>
+        <div class="logo-txt">
+          <b>그로스벤처스</b><span>AI/DX 진단 워크벤치</span>
+        </div>
+      </div>
+      <span class="topbar-tag">내부 컨설턴트 전용</span>
+      <span class="topbar-ver" title="툴 버전 · 최종 업데이트">v1.3.0 · 2026-09-05</span>
+      <div class="topbar-right">
+        <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importData(this)">
+        <button class="btn btn-ghost" onclick="document.getElementById('importFile').click()" title="저장한 진단 데이터 파일(JSON) 불러오기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          <span>데이터 불러오기</span>
+        </button>
+        <button class="btn btn-ghost" onclick="loadSample()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
+          <span>샘플 불러오기</span>
+        </button>
+        <button class="btn btn-ghost" onclick="resetAll()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>초기화</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- STEPPER -->
+  <nav class="stepper no-print">
+    <div class="stepper-in" id="stepper"></div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main" id="main"></main>
+
+  <!-- FOOTER -->
+  <footer class="foot no-print">
+    <div class="foot-in">
+      <span><b>그로스벤처스 주식회사</b></span><span class="sep">|</span>
+      <span>서울시 구로구 디지털로27길 24, 209호</span><span class="sep">|</span>
+      <span>070-4103-4177</span><span class="sep">|</span>
+      <span>start@gven.kr</span><span class="sep">|</span>
+      <span>www.beconic.kr</span>
+    </div>
+    <div class="foot-disc">
+      본 워크벤치는 그로스벤처스 내부 컨설턴트의 진단 업무 표준화를 위한 도구입니다. 생성된 분석은 입력 정보를 구조화한 초안이며, 최종 결과보고서는 컨설턴트의 검토·보정·확정을 거쳐 제공됩니다.
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- SELF-CHECK MODAL -->
+<div class="modal-bg" id="scModal">
+  <div class="modal">
+    <div class="modal-h">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E8A5F" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      <h3>루프 자가부검 결과</h3>
+      <button onclick="document.getElementById('scModal').classList.remove('show')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-b" id="scBody"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   그로스벤처스 AI/DX 진단 워크벤치 — 단일파일 룰엔진 MVP
+   설계 원칙: 입력값→사전정의 규칙 매핑. AI 자유생성/수치생성 0.
+   미입력 항목은 강제 "추가 확인 필요". 점수보다 판정·해석·우선순위.
+   ========================================================= */
+
+/* ---------- 상태 ---------- */
+const LOGO = "data:image/png;base64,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";
+let STEP = 0;
+const STEPS = ["기업 기본정보","컨설턴트 진단 입력","AI/DX 분석 결과","결과보고서 생성"];
+let RTAB = 0; // 보고서 미리보기 탭(0~4 고객용 / 5 내부메모)
+let EDIT = false; // 보고서 인라인 편집 모드
+
+/* ============================================================
+   TOOL META (P1) — 툴 식별·버전. UI엔 최소 노출, 보고서 방법론·Footer에서 확인
+   ============================================================ */
+const TOOL_META = {
+  toolId: "BCN-DIA-AIDX-001",
+  toolName: "BECONIC AI/DX 진단 워크벤치",
+  toolVersion: "1.3.0",
+  schemaVersion: "1.0.0",
+  questionVersion: "1.0.0",
+  algorithmVersion: "1.2.0",
+  promptVersion: null,
+  reportVersion: "1.3.0",
+  lastUpdated: "2026-09-05",
+  engineFamily: ["DIA"],
+  aiEnabled: false,
+  status: "pilot"
+};
+
+/* Diagnosis ID 생성: DG-AIDX-YYYYMMDD-XXXXXX */
+function genDiagnosisId(){
+  const d=new Date();
+  const ymd=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`;
+  const rnd=Array.from({length:6},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join("");
+  return `DG-AIDX-${ymd}-${rnd}`;
+}
+
+/* Evidence Level (P1) — 근거 수준 표준 E0~E4 (E5는 사후 데이터, 현재 미사용) */
+const EVIDENCE_LEVELS = {
+  E0:{label:"근거 없음 / 주장", desc:"확인되지 않은 진술"},
+  E1:{label:"자가응답", desc:"대표자·담당자 구두 응답"},
+  E2:{label:"문서·내부자료 확인", desc:"사업계획서, 사내 문서 등 확인"},
+  E3:{label:"운영·거래 데이터 확인", desc:"POS·매출·거래 실데이터 확인"},
+  E4:{label:"전문가 검증", desc:"컨설턴트 현장 검증"}
+};
+
+/* 전문가 검토 상태 (P1) */
+const REVIEW_STATUS = { not_reviewed:"미검토", reviewed:"검토완료", modified:"수정됨", confirmed:"확정" };
+
+const S = {
+  basic:{ name:"", industry:"", biztype:"", type:"", product:"", customer:"",
+          channel:"", revenue:"", staff:"", problems:[], problemEtc:"" },
+  diag:{ sectors:[], repeatChk:[], manualChk:[], crmSel:"", mktChk:[],
+         repeat:"", manual:"", crm:"", marketing:"", data:"", tools:"", aiexp:"",
+         dxexp:"", will:"", capacity:"", budget:"", expert:"", note:"", risk:"" },
+  report:{ consultant:"", date:new Date().toISOString().slice(0,10), overrides:{},
+           diagnosisId:"", evidenceLevel:"E1", reviewStatus:"not_reviewed", reviewDate:"" },
+  meta:{ toolId:TOOL_META.toolId, toolVersion:TOOL_META.toolVersion, algorithmVersion:TOOL_META.algorithmVersion, diagnosedAt:"" }
+};
+
+/* 업태 유형 (복수 선택 — 공통 + 선택 업태별 항목 누적) */
+const SECTORS=["소매·외식","제조","서비스","유통·도매","수출","1차산업","IT·소프트웨어","지식서비스"];
+
+/* 업태별 반복/수기 업무 체크 항목 (방식 B: 공통 기반 + 업태별 누적) */
+const SECTOR_TASKS={
+  "공통":      { repeat:["정산·세금계산서","문서·견적 작성","고객·거래처 응대","데이터 기록"],
+                manual:["종이 장부","엑셀 수기","수첩·메모","구두·기억"] },
+  "소매·외식": { repeat:["일일 매출 정산","예약·접수","재고 발주","리뷰·SNS 관리"],
+                manual:["수기 주문서","장부 마감"] },
+  "제조":      { repeat:["생산계획 수립","자재·BOM 관리","품질검사 기록","설비·작업일지"],
+                manual:["작업일보 수기","검사성적서 수기"] },
+  "서비스":    { repeat:["일정·예약 관리","인력·스케줄 배치","계약·청구 관리","CS 응대"],
+                manual:["수기 일정표","청구서 수작성"] },
+  "유통·도매": { repeat:["입출고 관리","재고 회전 점검","주문·배송 추적","거래처 단가 관리"],
+                manual:["수기 입출고대장","단가표 수기"] },
+  "수출":      { repeat:["수출 문서·인보이스","통관·선적 관리","해외 바이어 관리","환율·결제 리스크"],
+                manual:["무역서류 수기","바이어 메일 수동 관리"] },
+  "1차산업":   { repeat:["생산·작기 기록","출하·선별 관리","기상·생육 점검","유통·납품 관리"],
+                manual:["영농일지 수기","출하내역 수기"] },
+  "IT·소프트웨어":{ repeat:["이슈·요구사항 관리","배포·릴리스","고객 문의 대응","서버·운영 점검"],
+                manual:["수기 이슈 트래킹","릴리스 노트 수작성"] },
+  "지식서비스":{ repeat:["프로젝트·산출물 관리","상담·자문 기록","제안서·보고서 작성","청구·정산"],
+                manual:["수기 상담일지","제안서 매번 재작성"] }
+};
+/* 업태별 마케팅 채널 추가 항목 */
+const SECTOR_MKT={
+  "소매·외식":["배달앱 노출","네이버 플레이스"],
+  "제조":["B2B 전시·박람회","제품 카탈로그"],
+  "서비스":["네이버 예약","지역 커뮤니티"],
+  "유통·도매":["B2B 거래처 영업","온라인 도매몰"],
+  "수출":["해외 B2B 플랫폼","바이어 발굴·전시회"],
+  "1차산업":["로컬푸드·직거래","온라인 산지직송몰","공동브랜드·인증"],
+  "IT·소프트웨어":["콘텐츠·테크 블로그","앱마켓·플랫폼 등록","B2B 리드 확보"],
+  "지식서비스":["전문 콘텐츠·세미나","링크드인·전문가 네트워크","레퍼런스·후기"]
+};
+
+/* 동적 체크 항목 생성: 공통 + 선택 업태 누적(중복 제거) + 해당없음 */
+function chkOpts(kind){ // kind: 'repeat'|'manual'|'mkt'
+  const sectors=S.diag.sectors;
+  let base = kind==="mkt"
+    ? ["안 함","SNS 비정기","블로그·후기","유료 광고"]
+    : SECTOR_TASKS["공통"][kind].slice();
+  sectors.forEach(s=>{
+    if(kind==="mkt"){ (SECTOR_MKT[s]||[]).forEach(x=>base.push(x)); }
+    else { (SECTOR_TASKS[s]?.[kind]||[]).forEach(x=>base.push(x)); }
+  });
+  base=[...new Set(base)];
+  base.push("해당 없음");
+  return base;
+}
+
+/* 체크형 옵션 정의 (기본값 — sectors 미선택 시 공통만) */
+const CRM_OPT=["미관리","연락처만 보유","POS·앱에 저장","엑셀 명단","CRM·멤버십 운영"];
+
+const PROBLEM_OPTS = ["매출 정체","신규고객 부족","재방문 부족","고객관리 미흡","마케팅 미흡","업무 비효율",
+  "수기작업 과다","비용 부담","인력 부족","데이터 부족","시스템 부재","기타"];
+
+/* ---------- 유틸 ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
+function filled(v){return v && String(v).trim().length>0;}
+const NA = '<span class="lvl na">추가 확인 필요</span>';
+
+/* 3단계 라벨 헬퍼: 입력 옵션값을 등급으로 매핑. 입력 없으면 NA */
+function lvl3(v,lowVals,midVals,highVals,lowTxt,midTxt,highTxt){
+  if(!filled(v)) return {cls:"na",txt:"추가 확인 필요",na:true};
+  if(lowVals.includes(v)) return {cls:"low",txt:lowTxt};
+  if(midVals.includes(v)) return {cls:"mid",txt:midTxt};
+  if(highVals.includes(v)) return {cls:"high",txt:highTxt};
+  return {cls:"na",txt:"추가 확인 필요",na:true};
+}
+
+/* =========================================================
+   진단 엔진 — 모든 판정은 입력값 기반 룰. 미입력은 NA.
+   ========================================================= */
+function analyze(){
+  const b=S.basic, d=S.diag;
+  // 진단 세션 ID·시각 (최초 1회 생성, P1)
+  if(!S.report.diagnosisId) S.report.diagnosisId = genDiagnosisId();
+  if(!S.meta.diagnosedAt) S.meta.diagnosedAt = new Date().toISOString();
+  const r={ flags:[], judges:{}, problems:[], applyAreas:[], doNow:[], prepare:[],
+            matrix:{Q1:[],Q2:[],Q3:[],Q4:[]}, priorityOrder:[], risks:[], reviewPoints:[],
+            missing:[], memo:{}, metrics:{}, issueBurden:null, opportunity:null };
+
+  /* ============================================================
+     VALUE STATUS 표준 (P0): 0점·미입력·모름·해당없음·측정불가를 구분
+     VALID / UNKNOWN / MISSING / NOT_APPLICABLE / NOT_MEASURED
+     ============================================================ */
+  const vstatus=(v)=>{
+    if(v===undefined||v===null||v==="") return "MISSING";
+    if(v==="모름") return "UNKNOWN";
+    if(v==="해당 없음"||v==="안 함") return "NOT_APPLICABLE";
+    return "VALID";
+  };
+  // 점수 산출에 쓸 수 있는 값인가(VALID만 측정에 포함)
+  const isValid=(v)=>vstatus(v)==="VALID";
+
+  /* --- 미입력(추가 확인 필요) 수집 --- */
+  const checkBasic = {name:"기업명",industry:"업종",type:"기업 유형",problems:"핵심 문제",
+    product:"주요 제품/서비스",channel:"판매 채널",revenue:"매출 구간"};
+  Object.entries(checkBasic).forEach(([k,label])=>{
+    const v=b[k]; if(Array.isArray(v)?v.length===0:!filled(v)) r.missing.push(label);
+  });
+  if(b.problems.includes("기타") && !filled(b.problemEtc)) r.missing.push("기타 문제 상세");
+  const chkFilled=arr=>Array.isArray(arr)&&arr.length>0;
+  const known=v=>filled(v)&&v!=="모름"; // '모름'은 측정 제외
+  const diagChecks=[
+    [chkFilled(d.repeatChk)||filled(d.repeat),"반복업무"],
+    [chkFilled(d.manualChk)||filled(d.manual),"수기업무"],
+    [filled(d.crmSel)||filled(d.crm),"고객관리 방식"],
+    [chkFilled(d.mktChk)||filled(d.marketing),"마케팅 운영"],
+    [filled(d.data),"데이터 보유"],[filled(d.tools),"디지털 도구"],
+    [filled(d.will),"대표자 실행 의지"],[filled(d.budget),"예산 여력"],[filled(d.capacity),"내부 인력 역량"]
+  ];
+  diagChecks.forEach(([ok,label])=>{ if(!ok) r.missing.push(label); });
+  // '모름' 표기 항목 수집(신뢰도 반영용)
+  r.unknownCount = ["data","tools","aiexp","dxexp","will","capacity","budget","expert"].filter(k=>d[k]==="모름").length;
+
+  /* --- 판정 (라벨형) — '모름'은 측정 제외 --- */
+  // AI/DX 준비도: 도구사용+AI경험+DX경험 종합
+  let prep=null;
+  if(known(d.tools)||known(d.aiexp)||known(d.dxexp)){
+    const score=({"없음":0,"기초":1,"활발":2})[d.tools]??0;
+    const ai=({"없음":0,"있음":1})[d.aiexp]??0;
+    const dx=({"없음":0,"있음":1})[d.dxexp]??0;
+    const t=score+ai+dx;
+    prep = t<=1?{cls:"low",txt:"낮음"}:t<=2?{cls:"mid",txt:"보통"}:{cls:"high",txt:"높음"};
+  }
+  r.judges["AI/DX 준비도"]=prep;
+
+  // 데이터 활용도 (모름이면 NA)
+  r.judges["데이터 활용도"]= known(d.data)? lvl3(d.data,["미흡"],["기초"],["활용 가능"],"미흡","기초","활용 가능")
+    : {cls:"na",txt:"추가 확인 필요",na:true};
+  // 실행 가능성: 대표 의지 + 인력 역량 + 예산
+  let exec=null;
+  if(known(d.will)||known(d.capacity)||known(d.budget)){
+    const w=({"낮음":0,"보통":1,"높음":2})[d.will]??0;
+    const c=({"낮음":0,"보통":1,"높음":2})[d.capacity]??0;
+    const bg=({"없음":0,"제한적":1,"여유":2})[d.budget]??0;
+    const t=w+c+bg;
+    exec=t<=1?{cls:"low",txt:"낮음"}:t<=3?{cls:"mid",txt:"조건부 가능"}:{cls:"high",txt:"즉시 가능"};
+  }
+  r.judges["실행 가능성"]=exec;
+  // 투자 필요성: 시스템부재/도구없음일수록 높음 (해석상)
+  let inv=null;
+  if(known(d.tools)||b.problems.length){
+    const sysGap=b.problems.includes("시스템 부재")||d.tools==="없음";
+    inv=sysGap?{cls:"high",txt:"높음"}:(d.tools==="활발"?{cls:"low",txt:"낮음"}:{cls:"mid",txt:"중간"});
+  }
+  r.judges["투자 필요성"]=inv;
+  // 컨설팅 필요도
+  let cons=null;
+  if(r.missing.length){ cons = r.missing.length>=6?{cls:"high",txt:"높음"}:r.missing.length>=3?{cls:"mid",txt:"보통"}:{cls:"low",txt:"낮음"}; }
+  r.judges["컨설팅 필요도"]=cons;
+
+  /* =========================================================
+     진단 신뢰도 — 보수적 산식 (신뢰성·타당성·유효성 보완)
+     · 항목별 가중치(핵심 진단축에 높은 가중)
+     · 결측치 패널티(미입력은 제외가 아니라 신뢰도 차감)
+     · 입력 구체성(자유서술 길이) 반영
+     · 자기보고·단일시점 한계 → 상한 92% 캡 (100% 불가)
+     ========================================================= */
+  // (a) 가중 입력 충실도: 항목별 가중치
+  const W = {
+    name:1, industry:1, type:1.5, problems:2, product:1, channel:1, revenue:1.5,
+    data:2.5, tools:2, will:2, capacity:1.5, budget:1.5, repeatChk:1.2, manualChk:1.2, crmSel:1.5, mktChk:1
+  };
+  let wSum=0, wGot=0;
+  const got = k => {
+    if(k==="problems") return b.problems.length>0;
+    if(["repeatChk","manualChk","mktChk"].includes(k)) return chkFilled(d[k])||filled(d[{repeatChk:"repeat",manualChk:"manual",mktChk:"marketing"}[k]]);
+    if(k==="crmSel") return filled(d.crmSel)||filled(d.crm);
+    if(b[k]!==undefined) return filled(b[k]);
+    return known(d[k]); // 진단 항목은 '모름'을 미충족으로 간주(보수적)
+  };
+  Object.entries(W).forEach(([k,w])=>{ wSum+=w; if(got(k)) wGot+=w; });
+  const weightedFill = wGot/wSum; // 0~1
+
+  // (b) 입력 구체성: 자유서술 메모 평균 길이로 0.7~1.0 보정계수
+  const freeTexts=[d.repeat,d.manual,d.crm,d.marketing,d.note].filter(filled);
+  const avgLen = freeTexts.length? freeTexts.reduce((s,t)=>s+t.trim().length,0)/freeTexts.length : 0;
+  const specificity = freeTexts.length===0 ? 0.75 : Math.min(1, 0.78 + Math.min(avgLen,40)/40*0.22);
+
+  // (c) 결측 핵심항목 패널티
+  const coreKeys=["problems","data","tools","will","revenue","type"];
+  const coreMiss=coreKeys.filter(k=>!got(k)).length;
+  const corePenalty = 1 - coreMiss*0.06;
+
+  // (c-2) '모름' 패널티: 확인했으나 불명확한 항목 1개당 3%p 추가 차감
+  const unknownPenalty = 1 - (r.unknownCount||0)*0.03;
+
+  // 최종 신뢰도(%) = 가중충실도×구체성×핵심패널티×모름패널티 → 상한 92% 캡
+  let conf = weightedFill * specificity * corePenalty * unknownPenalty;
+  conf = Math.max(0, Math.min(0.92, conf));
+  r.confidencePct = Math.round(conf*100);
+  r.reliabilityRatio = weightedFill;
+  r.confDetail = { weightedFill:Math.round(weightedFill*100), specificity:Math.round(specificity*100),
+    corePenalty:Math.round(corePenalty*100), coreMiss, unknown:r.unknownCount||0 };
+
+  // 추가 확인 필요 여부
+  r.judges["추가 확인 필요"]= r.missing.length?{cls:"mid",txt:"있음"}:{cls:"high",txt:"없음"};
+
+  /* --- 판정별 개선방향 코멘트 (등급에 따라 분기) --- */
+  const cmt=(j,low,mid,high,na)=>{ if(!j||j.na) return na||"추가 정보 확인 후 판정 가능"; return {low,mid,high}[j.cls]||""; };
+  r.judgeComments={
+    "AI/DX 준비도": cmt(r.judges["AI/DX 준비도"],
+      "디지털 도구 사용 경험부터 쌓는 단계. 무료 도구 1개 체험으로 진입장벽 낮추기 권장",
+      "기초 역량은 갖춤. 실제 업무 1개에 적용해 효능감을 확보하는 단계로 전환",
+      "도입 기반이 양호. 적용 범위를 넓히고 내부 표준화로 연결 가능"),
+    "데이터 활용도": cmt(r.judges["데이터 활용도"],
+      "기록 자체가 부족. 최소 기록 항목 정의와 일·월 기록 루틴 정착이 선행 과제",
+      "데이터가 일부 축적됨. 분석 가능한 형태로 정리·통합하는 단계",
+      "데이터 활용 가능 수준. 매출·고객 분석으로 의사결정에 직접 연결 권장"),
+    "실행 가능성": cmt(r.judges["실행 가능성"],
+      "의지·인력·예산 중 제약이 큼. 무료 과제 1개로 부담 없이 시작 권장",
+      "조건부 실행 가능. 외부 지원·단계적 적용으로 실행 위험을 분산",
+      "즉시 실행 가능. 우선 과제부터 빠르게 착수해 성과를 가시화"),
+    "투자 필요성": cmt(r.judges["투자 필요성"],
+      "추가 투자 부담 낮음. 기존 도구 활용도를 높이는 방향이 효율적",
+      "선택적 투자 구간. 효과 검증 후 단계적으로 투자 확대 권장",
+      "기반 투자 필요. 단, 고가 솔루션보다 핵심 업무 저비용 도입부터 검토"),
+    "컨설팅 필요도": cmt(r.judges["컨설팅 필요도"],
+      "자체 실행 여지 큼. 가이드 제공 수준으로 충분",
+      "부분 동행 권장. 우선 과제 실행 단계에서 컨설턴트 점검 유효",
+      "정밀 진단·실행 동행 컨설팅 권장. 정보 보완과 우선순위 확정이 필요"),
+  };
+
+  /* === Explainability (P2): 각 판정이 어떤 입력에서 나왔는지 근거 나열 === */
+  const ev=(label,v)=>({label, value: v==="모름"?"모름(측정 제외)":(filled(v)?v:"미입력"), on:known(v)});
+  r.explain={
+    "AI/DX 준비도": [ev("디지털 도구",d.tools), ev("AI 활용 경험",d.aiexp), ev("DX 도입 경험",d.dxexp)],
+    "데이터 활용도": [ev("데이터 보유",d.data), ev("고객관리 수준",d.crmSel)],
+    "실행 준비도": [ev("대표자 실행 의지",d.will), ev("내부 인력 역량",d.capacity), ev("예산 여력",d.budget)],
+    "실행 가능성": [ev("대표자 실행 의지",d.will), ev("내부 인력 역량",d.capacity), ev("예산 여력",d.budget)],
+    "투자 필요성": [ev("디지털 도구",d.tools), {label:"시스템 부재 문제",value:b.problems.includes("시스템 부재")?"있음":"없음",on:true}],
+    "DX 적용 기회": [{label:"적용 가능 영역 수",value:r.applyAreas.length+"개",on:true}, {label:"주요 영역",value:r.applyAreas.slice(0,3).join(", ")||"—",on:r.applyAreas.length>0}],
+    "문제 부담": [{label:"인식된 핵심문제 수",value:b.problems.length+"개",on:true}, {label:"문제 목록",value:b.problems.join(", ")||"—",on:b.problems.length>0}]
+  };
+  const PROB_DESC={
+    "매출 정체":{d:"기존 매출이 정체 구간. 신규 유입·재구매 동력 점검이 필요합니다.",
+      fix:"고객 세그먼트별 재구매 유도와 신규 채널 1개 집중 테스트로 매출 동력을 분산·확대"},
+    "신규고객 부족":{d:"신규 고객 유입 경로가 제한적입니다. 채널·콘텐츠 진단이 필요합니다.",
+      fix:"네이버 플레이스·인스타 등 유입 채널을 1~2개로 좁혀 콘텐츠 발행 주기부터 표준화"},
+    "재방문 부족":{d:"재방문·재구매율이 낮습니다. 고객 관계 관리 체계 점검이 필요합니다.",
+      fix:"고객 연락처 수집 동의 → 재방문 쿠폰·리마인드 알림톡으로 관계 유지 루프 구축"},
+    "고객관리 미흡":{d:"고객 정보가 체계적으로 관리되지 않아 후속 활동이 제한됩니다.",
+      fix:"흩어진 고객 정보를 단일 시트/CRM으로 통합하고 최소 기록 항목부터 표준화"},
+    "마케팅 미흡":{d:"홍보·마케팅 활동이 비정기적이거나 전략이 부재해 고객 도달이 제한됩니다.",
+      fix:"주력 채널 1개 선정 → AI로 콘텐츠 초안 생성 → 주 N회 발행 규칙화로 일관성 확보"},
+    "업무 비효율":{d:"반복·수작업 비중이 높아 핵심 업무 집중도가 떨어집니다.",
+      fix:"가장 빈번한 반복업무 1~2개를 선정해 템플릿·자동화로 우선 전환"},
+    "수기작업 과다":{d:"수기 처리 비중이 높아 오류·시간 비용이 누적됩니다.",
+      fix:"수기 항목을 디지털 양식·자동 집계로 전환하고 처리 시간을 측정해 효과 확인"},
+    "비용 부담":{d:"고정·운영 비용 부담이 의사결정을 제약합니다.",
+      fix:"무료·저비용 도구 우선 적용으로 초기 투자 없이 효율 개선분부터 확보"},
+    "인력 부족":{d:"한정된 인력으로 다수 업무를 처리해 병목이 발생합니다.",
+      fix:"자동화로 단순업무 부담을 줄여 핵심 업무에 인력을 재배치"},
+    "데이터 부족":{d:"의사결정 근거가 될 데이터가 충분히 축적되지 않았습니다.",
+      fix:"매출·고객 최소 기록 항목을 정의하고 정기 기록 루틴부터 정착"},
+    "시스템 부재":{d:"업무를 지탱할 디지털 시스템 기반이 미비합니다.",
+      fix:"전면 시스템 구축보다 핵심 업무 1개에 저비용 도구를 시범 도입 후 확장"},
+    "기타":{d:filled(b.problemEtc)?esc(b.problemEtc):"컨설턴트 추가 확인이 필요한 개별 이슈입니다.",
+      fix:"상담을 통해 문제 범위를 구체화한 뒤 우선 대응 방향 확정 필요"}
+  };
+  r.problems = b.problems.slice(0,3).map(p=>{
+    const info=PROB_DESC[p]||{d:"컨설턴트 검토 필요",fix:"추가 확인 필요"};
+    return {t:p==="기타"&&filled(b.problemEtc)?"기타 — "+esc(b.problemEtc):p, d:info.d, fix:info.fix};
+  });
+
+  /* --- AI/DX 적용 영역/과제 매핑 (문제+업무흐름 기반 룰) ---
+     각 영역: 적용 가능성(can)·필요도(need)·중요도(imp) + 구체 채널·콘텐츠 */
+  const TASK_LIB={
+    "고객관리":{area:"고객관리",icon:"C",t:"고객정보 정리 및 기초 CRM 도입",
+      d:"흩어진 고객 연락처·구매이력을 단일 시트/도구로 통합하고, 재방문 유도 메시지를 설계합니다.",
+      eff:"재방문 기반 확보",diff:"낮음",pre:"개인정보 수집·이용 동의 방식 확인",
+      channel:"카카오톡 채널, 네이버 예약/스마트플레이스 단골, 구글 스프레드시트·노션 고객DB",
+      content:"재방문 쿠폰 알림톡, 생일·휴면 고객 리마인드 메시지, 첫 방문 후 감사 메시지"},
+    "마케팅":{area:"마케팅",icon:"M",t:"AI 기반 채널별 홍보 콘텐츠 제작",
+      d:"채널 특성에 맞는 게시물·문구 초안을 AI로 생성하고 컨설턴트가 보정해 발행 주기를 표준화합니다.",
+      eff:"콘텐츠 생산 시간 단축·도달 확대",diff:"낮음",pre:"브랜드 톤·금지표현 가이드 정리",
+      channel:"인스타그램·릴스, 네이버 블로그/플레이스, 배달앱 가게 소식, 당근 비즈프로필",
+      content:"메뉴·신상품 소개 릴스 스크립트, 블로그 후기형 포스팅, 시즌 프로모션 카드뉴스, 해시태그 세트"},
+    "업무자동화":{area:"업무자동화",icon:"A",t:"반복업무 1~2개 자동화·템플릿화",
+      d:"가장 빈번한 반복업무를 선정해 템플릿·자동화 도구로 전환하고, 처리 시간을 측정합니다.",
+      eff:"처리 시간 절감·오류 감소",diff:"보통",pre:"대상 업무 흐름 표준화 선행",
+      channel:"구글폼·시트 자동화, 알림톡 자동발송, 예약 자동 확인, POS-엑셀 연동",
+      content:"일일 정산 자동 집계표, 발주 체크리스트, 예약 자동 확인 메시지 템플릿"},
+    "문서작성":{area:"문서작성",icon:"D",t:"문서·견적·안내문 템플릿 표준화",
+      d:"자주 쓰는 문서 양식을 표준 템플릿으로 정리하고, AI로 초안을 빠르게 생성합니다.",
+      eff:"작성 시간 절감·일관성 확보",diff:"낮음",pre:"기존 문서 유형 수집",
+      channel:"구글 docs·노션 템플릿, 캔바 안내문, 한글/워드 양식",
+      content:"견적서·거래명세 템플릿, 매장 안내문·메뉴판, 직원 매뉴얼 초안"},
+    "상담응대":{area:"상담응대",icon:"R",t:"반복 문의 응대 스크립트·FAQ 정비",
+      d:"자주 들어오는 문의를 FAQ·응대 스크립트로 정리하고, 채널 자동응답에 반영합니다.",
+      eff:"응대 일관성·속도 향상",diff:"낮음",pre:"문의 유형 데이터 수집",
+      channel:"카카오 채널 자동응답, 네이버 톡톡, 인스타 DM 자주 묻는 질문",
+      content:"영업시간·주차·예약 FAQ, 클레임 응대 표준 문구, 자동응답 키워드 세트"},
+    "데이터관리":{area:"데이터관리",icon:"T",t:"매출·고객 데이터 기록 체계 정리",
+      d:"기록 항목과 저장 위치를 표준화해 활용 가능한 형태로 축적하고, 월 단위 점검 루틴을 만듭니다.",
+      eff:"분석·의사결정 기반 마련",diff:"보통",pre:"현재 데이터 보유 현황 점검",
+      channel:"POS 매출 데이터 추출, 구글 시트 통합 대장, 배달앱 정산 데이터",
+      content:"일·월 매출 기록표, 메뉴별 판매 집계, 고객 방문 주기 기록 양식"},
+    "생산관리":{area:"생산관리",icon:"P",t:"생산·작업일지 디지털화 및 품질기록 표준화",
+      d:"수기 작업일보·검사성적서를 디지털 양식으로 전환하고, 생산계획·자재 흐름을 한눈에 관리합니다.",
+      eff:"생산 가시성·품질 추적성 향상",diff:"보통",pre:"현 작업·검사 흐름 표준화",
+      channel:"구글 시트·노션 생산대장, 무료 MES형 템플릿, 바코드·QR 자재관리",
+      content:"작업일보 디지털 양식, 품질검사 체크시트, 자재 소요·재고 기록표"},
+    "물류관리":{area:"물류·재고관리",icon:"L",t:"입출고·재고 회전 관리 디지털화",
+      d:"수기 입출고대장을 디지털화하고, 재고 회전·발주점을 자동 산출해 결품·과잉을 줄입니다.",
+      eff:"재고 정확도·회전율 개선",diff:"보통",pre:"품목 코드·단위 표준화",
+      channel:"구글 시트 재고대장, 바코드 스캔, 무료 재고관리 앱, 도매몰 연동",
+      content:"입출고 기록표, 재고 회전·발주점 산출표, 거래처 단가 관리표"},
+    "무역관리":{area:"수출·무역관리",icon:"E",t:"무역문서 자동화 및 바이어 관리 체계화",
+      d:"인보이스·패킹리스트 등 반복 무역서류를 템플릿·AI로 빠르게 작성하고, 바이어 커뮤니케이션을 기록·관리합니다.",
+      eff:"서류 작성 시간 절감·바이어 관리 강화",diff:"보통",pre:"수출 절차·서류 양식 정리",
+      channel:"무역서류 템플릿, AI 영문 메일 작성, 해외 B2B 플랫폼, 바이어 CRM 시트",
+      content:"인보이스·패킹리스트 양식, 영문 견적·제안 메일, 바이어 응대 기록표, 선적 일정 관리표"},
+    "일정관리":{area:"일정·인력관리",icon:"S",t:"예약·일정·인력 배치 디지털화",
+      d:"수기 일정표·인력 배치를 디지털 캘린더·예약 도구로 전환해 누락과 중복을 줄입니다.",
+      eff:"예약 누락 감소·인력 운영 효율화",diff:"낮음",pre:"예약·배치 규칙 정리",
+      channel:"네이버 예약, 구글 캘린더, 무료 스케줄링 도구, 카카오 채널 예약",
+      content:"예약 관리 양식, 인력 스케줄표, 자동 확정·리마인드 메시지"},
+    "영농관리":{area:"생산·출하관리",icon:"F",t:"영농일지·출하 기록 디지털화",
+      d:"수기 영농일지·출하내역을 디지털 양식으로 전환하고, 작기·생육·출하 데이터를 누적해 관리합니다.",
+      eff:"생육·출하 이력 추적성 확보",diff:"보통",pre:"기록 항목·주기 정리",
+      channel:"구글 시트 영농대장, 모바일 기록 앱, 로컬푸드·직거래 플랫폼",
+      content:"작기·생육 기록표, 출하·선별 내역 양식, 직거래 상품 소개 콘텐츠"},
+    "개발운영":{area:"개발·운영관리",icon:"I",t:"이슈·배포·운영 기록 체계화",
+      d:"수기 이슈 추적·릴리스 노트를 표준 도구로 옮기고, 고객 문의·운영 점검을 기록 기반으로 관리합니다.",
+      eff:"개발·운영 가시성·대응 속도 향상",diff:"보통",pre:"이슈·배포 흐름 정리",
+      channel:"무료 이슈 트래커(노션·깃헙), 릴리스 노트 템플릿, 고객 문의 채널",
+      content:"이슈·요구사항 기록 양식, 릴리스 노트 템플릿, 운영 점검 체크리스트"},
+    "지식산출":{area:"지식·산출물 관리",icon:"K",t:"제안서·보고서·상담기록 표준화",
+      d:"매번 새로 쓰는 제안서·보고서를 AI 초안+표준 템플릿으로 전환하고, 상담·자문 이력을 축적·재활용합니다.",
+      eff:"산출물 작성 시간 절감·지식 재활용",diff:"낮음",pre:"산출물 유형·템플릿 정리",
+      channel:"노션·구글 docs 템플릿, AI 초안 작성, 상담 기록 시트",
+      content:"제안서·보고서 표준 템플릿, 상담·자문 기록 양식, 레퍼런스 사례집"}
+  };
+  const picked=new Set();
+  const add=k=>{ if(TASK_LIB[k]) picked.add(k); };
+  b.problems.forEach(p=>{
+    if(["재방문 부족","고객관리 미흡","신규고객 부족"].includes(p)) add("고객관리");
+    if(["신규고객 부족","매출 정체","마케팅 미흡"].includes(p)) add("마케팅");
+    if(["업무 비효율","수기작업 과다","인력 부족"].includes(p)){add("업무자동화");add("문서작성");}
+    if(["데이터 부족","시스템 부재"].includes(p)) add("데이터관리");
+  });
+  // 체크값 헬퍼: '해당 없음'/'안 함' 제외한 실질 체크 여부
+  const hasChk=(arr,...exclude)=>arr.some(x=>!exclude.includes(x));
+  const repeatActive=hasChk(d.repeatChk,"해당 없음");
+  const manualActive=hasChk(d.manualChk,"해당 없음");
+  const mktNone = d.mktChk.includes("안 함");
+  const mktActive = hasChk(d.mktChk,"안 함","해당 없음");
+  const crmLow = ["미관리","연락처만 보유"].includes(d.crmSel);
+
+  // 반복업무 체크 → 자동화, SNS 업로드 체크 → 마케팅
+  if(repeatActive || filled(d.repeat)) add("업무자동화");
+  if(d.repeatChk.includes("SNS 업로드")) add("마케팅");
+  if(d.repeatChk.includes("고객 응대")) add("상담응대");
+  if(manualActive || filled(d.manual)){add("문서작성");add("업무자동화");}
+  if(crmLow || filled(d.crm)) add("고객관리");
+  if(mktNone || mktActive || filled(d.marketing)) add("마케팅");
+
+  /* 업태별 특화 과제 매핑 (방식 B) */
+  if(d.sectors.includes("제조")){ add("생산관리");
+    if(d.repeatChk.some(x=>["생산계획 수립","자재·BOM 관리","품질검사 기록","설비·작업일지"].includes(x))) add("생산관리"); }
+  if(d.sectors.includes("유통·도매")){ add("물류관리");
+    if(d.repeatChk.some(x=>["입출고 관리","재고 회전 점검","주문·배송 추적"].includes(x))) add("물류관리"); }
+  if(d.sectors.includes("수출")){ add("무역관리");
+    if(d.repeatChk.some(x=>["수출 문서·인보이스","통관·선적 관리","해외 바이어 관리","환율·결제 리스크"].includes(x))) add("무역관리"); }
+  if(d.sectors.includes("서비스")){
+    if(d.repeatChk.some(x=>["일정·예약 관리","인력·스케줄 배치"].includes(x))) add("일정관리"); }
+  if(d.sectors.includes("1차산업")){ add("영농관리");
+    if(d.repeatChk.some(x=>["생산·작기 기록","출하·선별 관리","기상·생육 점검","유통·납품 관리"].includes(x))) add("영농관리"); }
+  if(d.sectors.includes("IT·소프트웨어")){ add("개발운영");
+    if(d.repeatChk.some(x=>["이슈·요구사항 관리","배포·릴리스","서버·운영 점검"].includes(x))) add("개발운영"); }
+  if(d.sectors.includes("지식서비스")){ add("지식산출");
+    if(d.repeatChk.some(x=>["프로젝트·산출물 관리","상담·자문 기록","제안서·보고서 작성"].includes(x))) add("지식산출"); }
+
+  if(picked.size===0 && b.problems.length===0){ /* 입력 부족 */ }
+  else if(picked.size===0) add("상담응대");
+
+  const tasks=[...picked].map(k=>TASK_LIB[k]);
+  r.applyAreas=[...new Set(tasks.map(t=>t.area))];
+
+  /* --- 적용 영역별 가능·필요·중요 등급 (입력값 기반 룰) ---
+     가능(can): 실행 여건(난이도·도구·데이터)으로 지금 적용 가능한가
+     필요(need): 현재 문제와 직접 연결되는가
+     중요(imp): 매출·고객 등 핵심 성과에 미치는 영향 */
+  const problemAreaMap={
+    "고객관리":["재방문 부족","고객관리 미흡","신규고객 부족"],
+    "마케팅":["신규고객 부족","매출 정체","마케팅 미흡"],
+    "업무자동화":["업무 비효율","수기작업 과다","인력 부족","비용 부담"],
+    "문서작성":["업무 비효율","수기작업 과다"],
+    "상담응대":["고객관리 미흡","업무 비효율"],
+    "데이터관리":["데이터 부족","시스템 부재"],
+    "생산관리":["업무 비효율","수기작업 과다","데이터 부족","시스템 부재"],
+    "물류·재고관리":["업무 비효율","수기작업 과다","데이터 부족","비용 부담"],
+    "수출·무역관리":["업무 비효율","수기작업 과다","신규고객 부족"],
+    "일정·인력관리":["업무 비효율","인력 부족","고객관리 미흡"],
+    "생산·출하관리":["업무 비효율","수기작업 과다","데이터 부족","시스템 부재"],
+    "개발·운영관리":["업무 비효율","시스템 부재","데이터 부족","인력 부족"],
+    "지식·산출물 관리":["업무 비효율","수기작업 과다","데이터 부족"]
+  };
+  // 업태 선택으로 도출된 특화 영역 → 해당 업태의 핵심이므로 필요/중요 가중
+  const sectorCoreAreas=["생산관리","물류·재고관리","수출·무역관리","일정·인력관리","생산·출하관리","개발·운영관리","지식·산출물 관리"];
+  const G=v=>v>=2?{t:"높음",c:"high"}:v>=1?{t:"보통",c:"mid"}:{t:"낮음",c:"low"};
+  const dataReady = d.data==="활용 가능"?2:d.data==="기초"?1:0;
+  const toolReady = d.tools==="활발"?2:d.tools==="기초"?1:0;
+  r.areaGrades = r.applyAreas.map(area=>{
+    const t=tasks.find(x=>x.area===area);
+    let can=(t.diff==="낮음"?2:1);
+    if(area==="데이터관리"||area==="업무자동화") can = t.diff==="낮음"?2 : (dataReady>=1?1:0)+1;
+    can=Math.min(2,can);
+    const matched=(problemAreaMap[area]||[]).filter(p=>b.problems.includes(p)).length;
+    const isSectorCore=sectorCoreAreas.includes(area);
+    const sideEvidence = area==="고객관리"?(filled(d.crm)||crmLow):area==="마케팅"?(filled(d.marketing)||mktNone||mktActive):(filled(d.repeat)||repeatActive);
+    let need = matched>=2?2:matched===1?1:(isSectorCore?2:(sideEvidence?1:0)); // 업태 핵심영역은 필요도 높음
+    const coreImp=["고객관리","마케팅","데이터관리"].includes(area)||isSectorCore;
+    let imp = (matched>=1?1:0) + (coreImp?1:0);
+    return {area, icon:t.icon, can:G(Math.min(2,can)), need:G(Math.min(2,need)), imp:G(Math.min(2,imp)),
+      channel:t.channel, content:t.content};
+  });
+  // 우선순위 점수(가능+필요+중요 등급 합산) → 카드 강조 클래스
+  const lvlVal={high:2,mid:1,low:0};
+  r.areaGrades.forEach(a=>{ a.prioScore=lvlVal[a.can.c]+lvlVal[a.need.c]+lvlVal[a.imp.c]; });
+  r.areaGrades.sort((x,y)=>y.prioScore-x.prioScore); // 우선순위 높은 영역 상단 정렬
+  r.areaGrades.forEach(a=>{ a.prioCls = a.prioScore>=5?"prio-top":a.prioScore>=3?"prio-mid":""; });
+
+  /* 데이터 활용도/실행가능성으로 즉시 vs 사전정비 분기 */
+  const dataLow = d.data==="미흡" || !known(d.data) || ["미관리","연락처만 보유"].includes(d.crmSel);
+  tasks.forEach(t=>{
+    const needsData = (t.area==="데이터관리");
+    if(t.diff==="낮음" && !(needsData&&dataLow)) r.doNow.push(t);
+    else r.prepare.push(t);
+  });
+  if(dataLow && tasks.length){
+    r.prepare.unshift({area:"데이터 정비",icon:"P",t:"고객·매출 데이터 정리 선행",
+      d:"고도화 분석에 앞서 데이터 수집·기록 체계를 먼저 정비합니다.",eff:"이후 과제 토대",diff:"보통",pre:"기록 항목 정의"});
+  }
+  r.doNow=r.doNow.slice(0,5); r.prepare=r.prepare.slice(0,4);
+
+  /* === 실행 우선순위 매트릭스 (효과 高低 × 노력 高低, 2×2) ===
+     효과(impact): 과제 영역의 중요도+필요도 등급 기반
+     노력(effort): 난이도 + 데이터 선행 필요 여부 기반
+     Q1 즉시실행(효과高·노력低) / Q2 핵심과제(효과高·노력高)
+     Q3 빠른보완(효과低·노력低) / Q4 후순위(효과低·노력高) */
+  const lvlVal2={high:2,mid:1,low:0};
+  const gradeByArea={}; r.areaGrades.forEach(a=>gradeByArea[a.area]=a);
+  const allTasks=[...r.doNow,...r.prepare];
+  const seenT=new Set();
+  allTasks.forEach(t=>{
+    if(seenT.has(t.t)) return; seenT.add(t.t);
+    const g=gradeByArea[t.area];
+    const impScore=g?(lvlVal2[g.imp.c]+lvlVal2[g.need.c]):2; // 0~4
+    const highImpact = impScore>=3;
+    const effortBase = t.diff==="낮음"?0:t.diff==="보통"?1:2;
+    const dataPrereq = (t.area==="데이터관리"||t.area==="데이터 정비")&&dataLow ? 1:0;
+    const highEffort = (effortBase+dataPrereq)>=2;
+    const item={t:t.t, area:t.area, icon:t.icon, eff:t.eff, diff:t.diff};
+    if(highImpact && !highEffort) r.matrix.Q1.push(item);
+    else if(highImpact && highEffort) r.matrix.Q2.push(item);
+    else if(!highImpact && !highEffort) r.matrix.Q3.push(item);
+    else r.matrix.Q4.push(item);
+  });
+  // 권고 실행 순서: Q1 → Q3 → Q2 → Q4
+  r.priorityOrder=[...r.matrix.Q1,...r.matrix.Q3,...r.matrix.Q2,...r.matrix.Q4];
+
+  /* --- 리스크 / 유의 --- */
+  if(d.risk && filled(d.risk)) r.risks.push(d.risk);
+  if(r.applyAreas.includes("고객관리")) r.risks.push("고객 데이터 활용 시 개인정보 수집·이용 동의 절차 확인이 필요합니다.");
+  if(d.will==="낮음") r.risks.push("대표자 실행 의지가 낮게 파악되어, 도입 전 내부 공감대 형성이 선행되어야 합니다.");
+  if(!r.risks.length) r.risks.push("현재 확인된 정보 기준 중대한 리스크는 식별되지 않았으나, 실행 전 추가 검토가 필요합니다.");
+
+  /* --- 컨설턴트 검토 포인트 --- */
+  if(r.missing.length) r.reviewPoints.push("미입력 항목("+r.missing.slice(0,5).join(", ")+(r.missing.length>5?" 외":"")+")을 상담으로 보완하세요.");
+  if(dataLow) r.reviewPoints.push("데이터 정비가 선행 과제로 분류되었습니다. 고객 강조 시 단계적 접근을 안내하세요.");
+  r.reviewPoints.push("도출된 과제는 초안입니다. 기업 예산·인력에 맞춰 우선순위를 최종 확정하세요.");
+
+  /* =========================================================
+     6대 영역 성숙도 점수 (0~100) — 입력값 기반 가산식.
+     측정에 필요한 입력이 전혀 없으면 null(측정 불가)로 둔다.
+     점수는 시각화·내부판단용이며 고객에는 등급/해석과 병기한다.
+     타당성: 각 영역 점수는 그 영역을 직접 구성하는 입력만으로 산출.
+     ========================================================= */
+  function scoreOf(parts){
+    // parts: [{got:bool, val:0~1}] — 측정가능 입력이 하나도 없으면 null
+    const measured=parts.filter(p=>p.got);
+    if(!measured.length) return null;
+    const avg=measured.reduce((s,p)=>s+p.val,0)/measured.length;
+    return Math.round(avg*100);
+  }
+  const map=(v,table)=>({got:known(v),val:table[v]??0});
+  const has=v=>({got:known(v),val:known(v)?1:0});
+  const hasSoft=v=>({got:filled(v),val:filled(v)?0.6:0});
+
+  // 정보 완전성(기재율) — 성숙도가 아닌 입력 충실도. 신뢰도 맥락 지표로 분리 표기.
+  const bizFields=[b.product,b.customer,b.channel,b.revenue,b.industry];
+  r.infoCompleteness = Math.round(bizFields.filter(filled).length/bizFields.length*100);
+
+  // 성숙도 5대 영역(사업현황 제외 — '좋다/나쁘다'로 평가할 성질이 아닌 맥락 정보)
+  // 업무흐름: 반복·수기 체크가 많을수록 수작업 부담 큼(성숙도↓). 체크 없으면 메모/도구로 보조.
+  const manualLoad = (repeatActive?d.repeatChk.filter(x=>x!=="해당 없음").length:0)
+                   + (manualActive?d.manualChk.filter(x=>x!=="해당 없음").length:0);
+  const flowMeasured = repeatActive||manualActive||d.repeatChk.includes("해당 없음")||d.manualChk.includes("해당 없음")||filled(d.repeat)||filled(d.manual);
+  const flowVal = manualLoad>=4?0.25 : manualLoad>=2?0.4 : manualLoad===1?0.55 : 0.7; // 수작업 많을수록 낮음
+  r.scores={
+    "업무흐름": scoreOf([
+      {got:flowMeasured, val:flowMeasured?flowVal:0},
+      map(d.tools,{"없음":0.3,"기초":0.55,"활발":0.9})
+    ]),
+    "데이터·시스템": scoreOf([
+      map(d.data,{"미흡":0.3,"기초":0.6,"활용 가능":0.95}),
+      map(d.tools,{"없음":0.2,"기초":0.55,"활발":0.9}),
+      map(d.dxexp,{"없음":0.35,"있음":0.8}),
+      {got:isValid(d.crmSel), val:({"미관리":0.2,"연락처만 보유":0.4,"POS·앱에 저장":0.6,"엑셀 명단":0.7,"CRM·멤버십 운영":0.95})[d.crmSel]??0}
+    ]),
+    "AI/DX 적용성": scoreOf([
+      map(d.aiexp,{"없음":0.4,"있음":0.85}),
+      map(d.tools,{"없음":0.3,"기초":0.6,"활발":0.9}),
+      map(d.dxexp,{"없음":0.4,"있음":0.85})
+    ]),
+    "실행 준비도": scoreOf([
+      map(d.will,{"낮음":0.3,"보통":0.6,"높음":0.95}),
+      map(d.capacity,{"낮음":0.3,"보통":0.6,"높음":0.9}),
+      map(d.budget,{"없음":0.25,"제한적":0.55,"여유":0.9})
+    ])
+  };
+  /* === P0: Semantic Type 부여 — 성격이 다른 지표는 절대 함께 평균하지 않음 === */
+  r.metricTypes={ "업무흐름":"maturity", "데이터·시스템":"maturity",
+    "AI/DX 적용성":"readiness", "실행 준비도":"readiness" };
+
+  /* === P0: 핵심문제는 성숙도가 아니라 Issue Burden (성장 장벽)으로 분리 === */
+  const ic=b.problems.length;
+  r.issueBurden = ic===0 ? {level:"측정 전",cls:"na",count:0,type:"burden"}
+    : ic>=4 ? {level:"높음",cls:"low",count:ic,type:"burden"}
+    : ic>=2 ? {level:"보통",cls:"mid",count:ic,type:"burden"}
+    : {level:"낮음",cls:"high",count:ic,type:"burden"};
+  // 주의: issueBurden은 종합 성숙도 계산에 포함하지 않는다.
+
+  // 종합 성숙도(maturity 영역만 평균 — readiness/burden 제외, 명세 P0)
+  const maturityKeys=Object.keys(r.metricTypes).filter(k=>r.metricTypes[k]==="maturity");
+  const mv=maturityKeys.map(k=>r.scores[k]).filter(x=>x!==null);
+  r.overallScore = mv.length? Math.round(mv.reduce((a,b)=>a+b,0)/mv.length) : null;
+  r.measuredAreas = Object.values(r.scores).filter(x=>x!==null).length;
+  r.totalAreas = Object.keys(r.scores).length; // 동적 — UI 숫자와 항상 일치(명세 40)
+
+  /* === P0: AI/DX Readiness (역량 전용, Opportunity와 분리) === */
+  r.metrics.dxReadiness = r.scores["AI/DX 적용성"]!==null ? {value:r.scores["AI/DX 적용성"],type:"readiness"} : {value:null,type:"readiness"};
+  r.metrics.dataFoundation = r.scores["데이터·시스템"]!==null ? {value:r.scores["데이터·시스템"],type:"maturity"} : {value:null,type:"maturity"};
+  r.metrics.executionReadiness = r.scores["실행 준비도"]!==null ? {value:r.scores["실행 준비도"],type:"readiness"} : {value:null,type:"readiness"};
+
+  /* === P0: DX Opportunity — 적용영역 개수는 '기회'이며 Readiness에 섞지 않음. Label로만 표현 === */
+  const oppN=r.applyAreas.length;
+  r.opportunity = oppN===0 ? {level:"측정 전",cls:"na",count:0,type:"opportunity"}
+    : oppN>=4 ? {level:"높음",cls:"high",count:oppN,type:"opportunity"}
+    : oppN>=2 ? {level:"보통",cls:"mid",count:oppN,type:"opportunity"}
+    : {level:"낮음",cls:"low",count:oppN,type:"opportunity"};
+  r.metrics.dxOpportunity = {level:r.opportunity.level,type:"opportunity"};
+  // 측정 커버리지(전체 성숙/준비 영역 중 산출 가능 비율)
+  const coverage = r.totalAreas? r.measuredAreas/r.totalAreas : 0;
+  let confFinal = (r.confidencePct/100) * (0.55 + coverage*0.45);
+  confFinal = Math.max(0, Math.min(0.92, confFinal));
+  r.confidencePct = Math.round(confFinal*100);
+  r.confDetail.coverage = Math.round(coverage*100);
+  // P0: '신뢰도'가 아니라 입력·근거 충실도(Data & Evidence Support)
+  r.evidenceSupport = { score:r.confidencePct, coverage:r.confDetail.coverage,
+    weightedFill:r.confDetail.weightedFill, unknown:r.confDetail.unknown||0,
+    level: r.confidencePct>=70?"충실":r.confidencePct>=45?"보통":"부족" };
+  r.judges["입력·근거 충실도"]= r.confidencePct>=70?{cls:"high",txt:"충실"}:r.confidencePct>=45?{cls:"mid",txt:"보통"}:{cls:"low",txt:"부족"};
+
+  /* --- 내부 메모 --- */
+  r.memo={
+    reliability:r.judges["입력·근거 충실도"].txt,
+    missing:r.missing,
+    askMore:r.missing.slice(0,6).map(m=>m+" 관련 구체 현황"),
+    emphasize:r.doNow.length?r.doNow[0].t+" 등 즉시 실행 과제":"추가 확인 필요",
+    caution:"AI 도입 효과 보장·매출 증가 단정 표현 금지. '추가 확인 필요' 항목 명시.",
+    risks:r.risks,
+    followup: r.judges["컨설팅 필요도"] && r.judges["컨설팅 필요도"].txt==="높음"
+      ? "후속 정밀 진단 및 실행 동행 컨설팅 제안 여지가 큽니다."
+      : "후속 컨설팅은 1차 실행 결과 점검 후 제안하는 것이 적합합니다.",
+    execGrade: exec?exec.txt:"추가 확인 필요"
+  };
+
+  return r;
+}
+
+/* =========================================================
+   RESULT ADAPTER (P1) — 표준 결과 계약. 향후 Growth365/중앙 DB 연동용.
+   analyze() 결과를 표준 스키마로 변환(원본 불변, source=rule).
+   ========================================================= */
+function actionPriority(t, matrix){
+  // 효과×노력 매트릭스 사분면 → P1/P2/P3/Monitor
+  if(matrix.Q1.some(x=>x.t===t.t)) return "P1";       // 즉시 실행
+  if(matrix.Q3.some(x=>x.t===t.t)) return "P2";       // 빠른 보완
+  if(matrix.Q2.some(x=>x.t===t.t)) return "P2";       // 핵심 과제(준비 필요)
+  if(matrix.Q4.some(x=>x.t===t.t)) return "P3";       // 후순위
+  return t.diff==="낮음"?"P1":"P2";
+}
+function toActionObject(t, area, matrix, timing){
+  const g=(area||{});
+  return {
+    actionId: "ACT-"+(t.t||"").slice(0,4).replace(/\s/g,"")+"-"+Math.abs((t.t||"").split("").reduce((a,c)=>a+c.charCodeAt(0),0)%10000),
+    area: t.area||"",
+    title: t.t||"",
+    description: t.d||"",
+    priority: actionPriority(t, matrix),
+    feasibility: g.can?g.can.t:"", need: g.need?g.need.t:"", importance: g.imp?g.imp.t:"",
+    expectedEffect: t.eff||"",
+    difficulty: t.diff||"",
+    prerequisite: t.pre||"",
+    kpi: { metric: t.eff||"", baseline: null, target: null }, // baseline/target은 실행 후 설정
+    timing: timing||"NOW",
+    source: "rule"
+  };
+}
+function buildStandardResult(r){
+  const gradeMap={}; (r.areaGrades||[]).forEach(a=>gradeMap[a.area]=a);
+  const actions=[
+    ...r.doNow.map(t=>toActionObject(t,gradeMap[t.area],r.matrix,"NOW")),
+    ...r.prepare.map(t=>toActionObject(t,gradeMap[t.area],r.matrix,"PREP"))
+  ];
+  const mv=(v,type)=>({value:(v===undefined?null:v),type});
+  return {
+    meta: {
+      toolId: TOOL_META.toolId,
+      diagnosisId: S.report.diagnosisId || "",
+      toolVersion: TOOL_META.toolVersion,
+      algorithmVersion: TOOL_META.algorithmVersion,
+      diagnosedAt: S.meta.diagnosedAt || "",
+      reportVersion: TOOL_META.reportVersion,
+      aiEnabled: TOOL_META.aiEnabled
+    },
+    company: { name:S.basic.name, type:S.basic.type, industry:S.basic.industry,
+      sectors:[...S.diag.sectors], revenue:S.basic.revenue, staff:S.basic.staff },
+    measurement: { measuredAreas:r.measuredAreas, totalAreas:r.totalAreas,
+      coverage:r.evidenceSupport.coverage, missing:[...r.missing] },
+    metrics: {
+      dxReadiness: mv(r.metrics.dxReadiness.value,"readiness"),
+      dataFoundation: mv(r.metrics.dataFoundation.value,"maturity"),
+      executionReadiness: mv(r.metrics.executionReadiness.value,"readiness"),
+      dxOpportunity: {level:r.opportunity.level, type:"opportunity"},
+      issueBurden: {level:r.issueBurden.level, type:"burden"}
+    },
+    evidence: { supportScore:r.evidenceSupport.score, level:S.report.evidenceLevel||"E1",
+      coverage:r.evidenceSupport.coverage },
+    issues: r.problems.map(p=>({text:p.t, description:p.d, fix:p.fix, source:"rule"})),
+    opportunities: (r.areaGrades||[]).map(a=>({area:a.area,
+      feasibility:a.can.t, need:a.need.t, importance:a.imp.t, source:"rule"})),
+    actions,
+    roadmap: { d30:roadmapData(r)[0], d90:roadmapData(r)[1], d180:roadmapData(r)[2] },
+    risks: (r.risks||[]).map(x=>({text:x, source:"rule"})),
+    limitations: [
+      "자기보고·단일시점 기반 진단으로 통계적 검증 이전 단계입니다.",
+      "외부 비교(업계 평균·백분위)는 제공하지 않습니다.",
+      "최종 판단은 컨설턴트 검토·확정이 필요합니다."
+    ],
+    provenance: { source:"rule", algorithmVersion:TOOL_META.algorithmVersion, generatedBy:"rule-engine" },
+    review: { status:S.report.reviewStatus||"not_reviewed", reviewer:S.report.consultant||"", reviewDate:S.report.reviewDate||"" }
+  };
+}
+
+/* Growth365 Adapter 준비(P1/P2) — 향후 라우터가 호출할 표준 진입점. 현재는 analyze() 위임 */
+function getToolMetadata(){ return {...TOOL_META}; }
+function runDiagnosis(){ const r=analyze(); return buildStandardResult(r); }
+function getStandardResult(){ return runDiagnosis(); }
+
+/* =========================================================
+   샘플 데이터 (가상기업 — 실제 기업 오해 방지)
+   ========================================================= */
+function loadSample(){
+  Object.assign(S.basic,{ name:"샘플푸드랩", industry:"음식·카페", biztype:"외식 소매",
+    type:"소상공인(소상인)", product:"수제 디저트·브런치", customer:"인근 직장인·가족 단위",
+    channel:"매장 방문, 배달앱", revenue:"연 1~3억", staff:"1~4인",
+    problems:["재방문 부족","고객관리 미흡","마케팅 미흡"], problemEtc:"" });
+  Object.assign(S.diag,{
+    sectors:["소매·외식"],
+    repeatChk:["일일 매출 정산","재고 발주","리뷰·SNS 관리"], manualChk:["종이 장부","엑셀 수기"],
+    crmSel:"연락처만 보유", mktChk:["SNS 비정기","배달앱 노출"],
+    repeat:"일일 정산·재고 확인을 매일 수기로 처리", manual:"정산·예약 장부를 종이/엑셀로 병행 기록",
+    crm:"단골 정보를 사장 개인 기억·메모에 의존", marketing:"인스타그램 비정기 게시, 별도 전략 없음",
+    data:"미흡", tools:"기초", aiexp:"없음", dxexp:"없음", will:"높음", capacity:"보통",
+    budget:"제한적", expert:"가능", note:"POS 매출 데이터는 축적되나 고객 데이터는 비체계적.",
+    risk:"고객 데이터 수집 시 개인정보 동의 방식 미정립" });
+  S.report.consultant=S.report.consultant||"";
+  STEP=2; render();
+  toast("샘플푸드랩 데이터를 불러왔습니다");
+}
+
+function resetAll(){
+  if(!confirm("입력한 모든 내용을 초기화할까요?")) return;
+  S.basic={ name:"",industry:"",biztype:"",type:"",product:"",customer:"",channel:"",revenue:"",staff:"",problems:[],problemEtc:"" };
+  S.diag={ sectors:[],repeatChk:[],manualChk:[],crmSel:"",mktChk:[],repeat:"",manual:"",crm:"",marketing:"",data:"",tools:"",aiexp:"",dxexp:"",will:"",capacity:"",budget:"",expert:"",note:"",risk:"" };
+  S.report.overrides={}; S.report.consultant="";
+  S.report.diagnosisId=""; S.report.evidenceLevel="E1"; S.report.reviewStatus="not_reviewed"; S.report.reviewDate="";
+  S.meta.diagnosedAt="";
+  STEP=0; render(); toast("초기화되었습니다");
+}
+
+/* ============ 렌더링은 3부에서 ============ */
+
+/* ---------- 스텝퍼 ---------- */
+function renderStepper(){
+  $("#stepper").innerHTML = STEPS.map((s,i)=>{
+    const cls = i===STEP?"active":(i<STEP?"done":"");
+    const num = i<STEP?'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>':(i+1);
+    return `<button class="step ${cls}" onclick="goStep(${i})"><span class="step-num">${num}</span>${s}</button>`;
+  }).join("");
+}
+function goStep(i){
+  if(i>0 && !filled(S.basic.name)){ toast("먼저 기업 기본정보를 입력하세요"); return; }
+  STEP=i; render(); window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- 입력 바인딩 ---------- */
+function bind(scope,key){ return `oninput="S.${scope}.${key}=this.value" onchange="S.${scope}.${key}=this.value"`; }
+function sel(scope,key,opts,ph){
+  return `<select ${bind(scope,key)}><option value="">${ph||"선택"}</option>`+
+    opts.map(o=>`<option value="${o}" ${S[scope][key]===o?"selected":""}>${o}</option>`).join("")+`</select>`;
+}
+function seg(scope,key,opts){
+  return `<div class="seg">`+opts.map(o=>
+    `<button class="${S[scope][key]===o?'on':''}" onclick="S.${scope}.${key}='${o}';render()">${o}</button>`).join("")+`</div>`;
+}
+function txt(scope,key,ph){ return `<input type="text" placeholder="${ph||''}" value="${esc(S[scope][key])}" ${bind(scope,key)}>`; }
+function area(scope,key,ph){ return `<textarea placeholder="${ph||''}" ${bind(scope,key)}>${esc(S[scope][key])}</textarea>`; }
+
+/* ---------- 화면 1: 기업 기본정보 ---------- */
+function screenBasic(){
+  const probChips = PROBLEM_OPTS.map(p=>
+    `<button class="chip ${S.basic.problems.includes(p)?'on':''}" onclick="toggleProblem('${p}')">${p}</button>`).join("");
+  return `<div class="panel" style="grid-column:1/-1;max-width:880px;margin:0 auto;width:100%">
+    <div class="panel-head"><span class="badge-step">STEP 1</span><h2>기업 기본정보</h2></div>
+    <p class="panel-sub">상담 대상 기업의 기본 정보를 입력합니다. 운영 중인 1인기업·소상공인·중소기업이 대상입니다.</p>
+
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>기본 정보<span class="hint">* 필수</span></div>
+      <div class="grid2">
+        <div class="field"><label>기업명<span class="req">*</span></label>${txt("basic","name","예) 샘플푸드랩")}</div>
+        <div class="field"><label>기업 유형<span class="req">*</span></label>${sel("basic","type",["1인기업","소상공인(소상인)","소상공인(소공인)","소기업","중소기업"],"유형 선택")}
+          <p class="tiny" style="margin-top:5px">소상인: 상업·서비스업 / 소공인: 제조·가공업(상시 10인 미만) / 소기업: 소상공인 초과~매출 기준 소기업 / 중소기업: 중기업 규모</p></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>업종</label>${txt("basic","industry","예) 음식·카페")}</div>
+        <div class="field"><label>업태</label>${txt("basic","biztype","예) 외식 소매")}</div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>주요 제품 또는 서비스</label>${txt("basic","product","예) 수제 디저트·브런치")}</div>
+        <div class="field"><label>주요 고객층</label>${txt("basic","customer","예) 인근 직장인·가족 단위")}</div>
+      </div>
+      <div class="grid3">
+        <div class="field"><label>주요 판매 채널</label>${txt("basic","channel","예) 매장, 배달앱")}</div>
+        <div class="field"><label>매출 구간</label>${sel("basic","revenue",["1억 미만","연 1~3억","연 3~10억","연 10~50억","연 50억 이상"])}</div>
+        <div class="field"><label>인력 규모</label>${sel("basic","staff",["1인","1~4인","5~9인","10~49인","50인 이상"])}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>현재 가장 큰 문제<span class="hint">복수 선택 가능</span></div>
+      <div class="chips">${probChips}</div>
+      ${S.basic.problems.includes("기타")?`<div class="field" style="margin-top:14px"><label>기타 — 직접 입력<span class="req">*</span></label>${txt("basic","problemEtc","구체적인 문제 상황을 입력하세요 (진단·분석·보고서에 반영됩니다)")}</div>`:""}
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-primary" style="flex:1;justify-content:center;padding:13px" onclick="goStep(1)">
+        다음: 컨설턴트 진단 입력
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>`;
+}
+function toggleProblem(p){
+  const i=S.basic.problems.indexOf(p);
+  if(i>=0) S.basic.problems.splice(i,1); else S.basic.problems.push(p);
+  render();
+}
+/* 체크칩(복수선택) — '해당 없음' 선택 시 다른 선택 해제, 반대도 동일 */
+function toggleChk(key,opt){
+  const arr=S.diag[key];
+  if(opt==="해당 없음" || opt==="안 함"){ S.diag[key]=arr.includes(opt)?[]:[opt]; }
+  else{
+    const clean=arr.filter(x=>x!=="해당 없음"&&x!=="안 함");
+    const i=clean.indexOf(opt);
+    if(i>=0) clean.splice(i,1); else clean.push(opt);
+    S.diag[key]=clean;
+  }
+  render();
+}
+function toggleSector(s){
+  const i=S.diag.sectors.indexOf(s);
+  if(i>=0) S.diag.sectors.splice(i,1); else S.diag.sectors.push(s);
+  // 업태 해제 시, 더 이상 유효하지 않은 체크 항목 정리
+  const valid={repeatChk:chkOpts("repeat"),manualChk:chkOpts("manual"),mktChk:chkOpts("mkt")};
+  ["repeatChk","manualChk","mktChk"].forEach(k=>{ S.diag[k]=S.diag[k].filter(x=>valid[k].includes(x)); });
+  render();
+}
+function sectorChips(){
+  return `<div class="chips">`+SECTORS.map(s=>
+    `<button class="chip ${S.diag.sectors.includes(s)?'on':''}" onclick="toggleSector('${s}')">${s}</button>`).join("")+`</div>`;
+}
+function chkChips(key,opts){
+  return `<div class="chips">`+opts.map((o,idx)=>
+    `<button class="chip sm ${S.diag[key].includes(o)?'on':''}" onclick="toggleChkIdx('${key}',${idx})" data-opts="${key}">${o}</button>`).join("")+`</div>`;
+}
+// 인덱스 기반 토글(항목명에 특수문자 있어도 안전)
+const _chkOptsCache={};
+function toggleChkIdx(key,idx){
+  const kindMap={repeatChk:"repeat",manualChk:"manual",mktChk:"mkt"};
+  const opts=chkOpts(kindMap[key]);
+  toggleChk(key,opts[idx]);
+}
+
+/* ---------- 화면 2: 컨설턴트 진단 입력 ---------- */
+function screenDiag(){
+  return `<div class="panel" style="grid-column:1/-1;max-width:880px;margin:0 auto;width:100%">
+    <div class="panel-head"><span class="badge-step">STEP 2</span><h2>컨설턴트 진단 입력</h2></div>
+    <p class="panel-sub">상담 중 파악한 내용을 구조화해 입력합니다. 입력이 구체적일수록 입력·근거 충실도가 올라갑니다. 모르는 항목은 비워 두면 ‘추가 확인 필요’로 표시되고 충실도에 반영됩니다.</p>
+
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>업태 유형<span class="hint">복수 선택 가능 · 항목이 업태에 맞게 추가됩니다</span></div>
+      ${sectorChips()}
+      ${S.diag.sectors.length===0?`<div class="ex" style="margin-top:10px">업태를 선택하면 제조·서비스·유통·수출 등 해당 업무 항목이 아래에 추가됩니다. 미선택 시 공통 항목만 표시됩니다.</div>`:""}
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>업무흐름<span class="hint">체크 + 메모 보완</span></div>
+      <div class="field"><label>반복업무 — 해당 항목 체크</label>${chkChips("repeatChk",chkOpts("repeat"))}
+        <div class="ex" style="margin-top:10px"><b>구체 메모(선택)</b> 빈도·소요시간 등을 적으면 보고서 서술이 풍부해집니다.</div>
+        ${area("diag","repeat","예) 매일 마감 후 수기 정산 30분 / 월 1회 생산계획 수립 / 수출 인보이스 건당 작성")}</div>
+      <div class="field"><label>수기업무 — 처리 방식 체크</label>${chkChips("manualChk",chkOpts("manual"))}
+        ${area("diag","manual","예) 작업일보 수기 기록, 무역서류 수작성, 입출고대장 수기")}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>고객·마케팅<span class="hint">체크 + 메모 보완</span></div>
+      <div class="field"><label>고객관리 수준 — 가장 가까운 단계 선택</label>
+        ${seg("diag","crmSel",CRM_OPT)}
+        <div class="seg-label">미관리 → 연락처만 → POS·앱 저장 → 엑셀 명단 → CRM·멤버십 순으로 성숙 (B2B는 거래처 관리 수준으로 해석)</div>
+        ${area("diag","crm","예) 단골은 사장 기억에 의존 / 거래처를 엑셀로 관리 / 해외 바이어 메일로만 관리")}</div>
+      <div class="field"><label>마케팅·영업 채널 — 현재 채널 체크</label>${chkChips("mktChk",chkOpts("mkt"))}
+        ${area("diag","marketing","예) 인스타 비정기 / B2B 전시·박람회 참가 / 해외 B2B 플랫폼 입점")}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>데이터·시스템 수준<span class="hint">‘모름’은 미입력과 구분되어 충실도에 반영</span></div>
+      <div class="grid2">
+        <div class="field"><label>데이터 보유 현황</label>${seg("diag","data",["미흡","기초","활용 가능","모름"])}
+          <div class="seg-label"><b>미흡</b>: 기록 거의 없음 · <b>기초</b>: POS/엑셀에 일부 축적 · <b>활용 가능</b>: 매출·고객 데이터를 정기 분석 · <b>모름</b>: 확인 필요</div></div>
+        <div class="field"><label>현재 사용하는 디지털 도구</label>${seg("diag","tools",["없음","기초","활발","모름"])}
+          <div class="seg-label"><b>없음</b>: 수기 위주 · <b>기초</b>: 엑셀·카톡·POS 정도 · <b>활발</b>: 예약·CRM·자동화 도구 사용</div></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>AI 활용 경험</label>${seg("diag","aiexp",["없음","있음","모름"])}
+          <div class="seg-label">챗GPT 등으로 문구·콘텐츠 작성, 자동 응대 등 시도 경험</div></div>
+        <div class="field"><label>DX/시스템 도입 경험</label>${seg("diag","dxexp",["없음","있음","모름"])}
+          <div class="seg-label">키오스크, 예약시스템, ERP, 자동 정산 등 도입·운영 경험</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>실행 역량</div>
+      <div class="grid3">
+        <div class="field"><label>대표자 실행 의지</label>${seg("diag","will",["낮음","보통","높음","모름"])}
+          <div class="seg-label"><b>높음</b>: 직접 배우려 함 / 시간 투자 의향</div></div>
+        <div class="field"><label>내부 인력 역량</label>${seg("diag","capacity",["낮음","보통","높음","모름"])}
+          <div class="seg-label"><b>보통</b>: 기본 PC·앱 사용 가능 수준</div></div>
+        <div class="field"><label>예산 여력</label>${seg("diag","budget",["없음","제한적","여유","모름"])}
+          <div class="seg-label"><b>제한적</b>: 월 수만원대 무료·저비용 위주</div></div>
+      </div>
+      <div class="field"><label>외부 전문가 활용 가능성</label>${seg("diag","expert",["어려움","가능","모름"])}
+        <div class="seg-label">컨설팅·외주·정부지원 전문가 매칭 등 외부 지원 활용 여지</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>메모·리스크</div>
+      <div class="field"><label>특이사항 메모</label>${area("diag","note","")}
+        <div class="ex"><b>예시</b> 2호점 출점 검토 중 / 대표가 1인 운영이라 시간 부족 / 시즌 매출 편차 큼 / 직원 이직 잦음</div></div>
+      <div class="field"><label>리스크 또는 추가 확인 필요 사항</label>${area("diag","risk","")}
+        <div class="ex"><b>예시</b> 고객 개인정보 수집 동의 절차 미정립 / 배달앱 의존도 높음 / 권리금·임대 계약 만료 임박 / 데이터 백업 체계 없음</div></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="goStep(0)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>이전</button>
+      <button class="btn btn-green" onclick="goStep(2)">
+        AI/DX 분석 생성
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>`;
+}
+
+/* ---------- 화면 3: 분석 결과 + 화면 4 보고서 (2단 분할) ---------- */
+function screenAnalysis(){ return analysisPanel()+reportPanel(); }
+function screenReport(){ return analysisPanel(true)+reportPanel(); }
+
+function analysisPanel(compact){
+  const r=analyze();
+  const judgeCards = Object.entries(r.judges).map(([k,v])=>{
+    const c=r.judgeComments&&r.judgeComments[k];
+    const ex=r.explain&&r.explain[k];
+    const exHtml = ex&&ex.length? `<details class="judge-why"><summary>근거 보기</summary><ul>${ex.map(e=>`<li><span class="${e.on?'':'off'}">${esc(e.label)}</span><b>${esc(e.value)}</b></li>`).join("")}</ul></details>`:"";
+    return `<div class="judge"><div class="lab">${k}</div>${v?`<span class="lvl ${v.cls}">${v.txt}</span>`:NA}${c?`<div class="judge-cmt">${esc(c)}</div>`:""}${exHtml}</div>`;
+  }).join("");
+  const probCards = r.problems.length? r.problems.map((p,i)=>
+    `<div class="prob"><div class="prob-n">${i+1}</div><div style="flex:1"><div class="prob-t">${esc(p.t)}</div><div class="prob-d">${esc(p.d)}</div>${p.fix?`<div class="prob-fix"><span class="fix-tag">개선방향</span>${esc(p.fix)}</div>`:""}</div></div>`).join("")
+    : `<p class="muted tiny">핵심 문제가 입력되지 않았습니다. STEP 1에서 선택하세요.</p>`;
+  const doNow = r.doNow.length? r.doNow.map(t=>taskHtml(t)).join("")
+    : `<p class="muted tiny">즉시 실행 과제 도출을 위해 추가 정보 입력이 필요합니다.</p>`;
+  const prep = r.prepare.length? r.prepare.map(t=>taskHtml(t)).join("") : `<p class="muted tiny">해당 없음 / 추가 확인 필요</p>`;
+  const areaTable = r.areaGrades.length? `<div class="area-tbl">`+r.areaGrades.map(a=>`
+      <div class="area-row ${a.prioCls}">
+        <div class="area-top"><span class="area-ico">${a.icon}</span><span class="area-nm">${esc(a.area)}</span>
+          <span class="area-grades">
+            <span class="gr ${a.can.c}"><span class="gl">가능</span>${a.can.t}</span>
+            <span class="gr ${a.need.c}"><span class="gl">필요</span>${a.need.t}</span>
+            <span class="gr ${a.imp.c}"><span class="gl">중요</span>${a.imp.t}</span>
+          </span>
+        </div>
+        <div class="area-cc">
+          <span class="ck">추천 채널</span><span class="cv">${esc(a.channel)}</span>
+          <span class="ck">추천 콘텐츠</span><span class="cv">${esc(a.content)}</span>
+        </div>
+      </div>`).join("")+`</div>` : NA;
+
+  return `<div class="panel left">
+    <div class="panel-head"><span class="badge-step">STEP 3</span><h2>AI/DX 분석 결과</h2></div>
+    <p class="panel-sub">입력 정보를 구조화한 분석 초안입니다. 모든 판정·점수는 입력값 기반이며, 측정 입력이 없는 영역은 ‘측정 불가/추가 확인 필요’로 표시됩니다.</p>
+
+    ${vizBlock(r)}
+
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>진단 판정 요약</div>
+      <div class="judge-grid">${judgeCards}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>핵심 문제 <span class="hint">최대 3개</span></div>
+      ${probCards}
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>AI/DX 적용 영역 — 가능·필요·중요 진단<span class="hint">영역별 채널·콘텐츠</span></div>
+      ${areaTable}
+      <div style="font-size:12px;font-weight:700;color:var(--green);margin:18px 0 10px">바로 실행 가능한 과제 (우선)</div>
+      ${doNow}
+      <div style="font-size:12px;font-weight:700;color:var(--amber);margin:16px 0 10px">사전 정비가 필요한 과제</div>
+      ${prep}
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>실행 우선순위 매트릭스<span class="hint">효과 × 노력</span></div>
+      ${matrixHtml(r)}
+      ${r.priorityOrder.length?`<div style="margin-top:16px">
+        <div style="font-size:12px;font-weight:700;color:var(--ink);margin-bottom:8px">권고 실행 순서</div>
+        <div class="prio-seq">${r.priorityOrder.map((t,i)=>`<div class="seq-item"><span class="seq-n">${i+1}</span><span class="seq-t">${esc(t.t)}</span><span class="seq-tag ${seqTagCls(t)}">${seqTagTxt(t)}</span></div>`).join("")}</div>
+      </div>`:""}
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>30·90·180일 실행 로드맵</div>
+      ${roadmapHtml(r)}
+      <div class="alert alert-ink" style="margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h0"/></svg><span>기술 도입 자체보다 <b>내재화</b> 중심. 단계별 실행 담당자 지정 또는 외부 지원 여부 사전 결정 권장${S.diag.expert==="가능"?" (외부 전문가 활용 가능으로 파악됨)":""}</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>리스크 및 유의사항</div>
+      ${r.risks.map(x=>`<div class="alert alert-amber" style="margin-bottom:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h0"/></svg><span>${esc(x)}</span></div>`).join("")}
+    </div>
+
+    <div class="card" style="background:#eef2f7;border-color:var(--line)">
+      <div class="card-title"><span class="dot" style="background:var(--ink)"></span>컨설턴트 검토 포인트</div>
+      <ul class="rp-list">${r.reviewPoints.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    </div>
+
+    ${r.missing.length?`<div class="alert alert-ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h0"/></svg>
+      <span><b>추가 확인 필요 항목</b><br>${r.missing.map(esc).join(" · ")}</span></div>`:""}
+
+    <div class="prov-bar">
+      <span class="prov-badge">규칙 기반 산출 (Rule-based)</span>
+      <span class="prov-meta">진단 ID ${S.report.diagnosisId||"—"} · 알고리즘 v${TOOL_META.algorithmVersion} · 업데이트 ${TOOL_META.lastUpdated}</span>
+    </div>
+
+    ${STEP===2?`<div class="nav-row">
+      <button class="btn btn-ghost" onclick="goStep(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>이전</button>
+      <button class="btn btn-green" onclick="goStep(3)">결과보고서 생성<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </div>`:""}
+  </div>`;
+}
+/* ---------- 보고서용 정적 SVG 레이더 (인쇄 안정) ---------- */
+function svgRadar(scores){
+  const labels=Object.keys(scores);
+  const vals=Object.values(scores).map(v=>v===null?0:v);
+  const n=labels.length, cx=150, cy=130, R=86;
+  const pt=(i,r)=>{ const ang=-Math.PI/2 + i*2*Math.PI/n; return [cx+r*Math.cos(ang), cy+r*Math.sin(ang)]; };
+  let grid="";
+  [0.25,0.5,0.75,1].forEach(g=>{
+    const p=labels.map((_,i)=>pt(i,R*g).join(",")).join(" ");
+    grid+=`<polygon points="${p}" fill="none" stroke="#E4E8ED" stroke-width="1"/>`;
+  });
+  let axes="",lab="";
+  labels.forEach((l,i)=>{
+    const [x,y]=pt(i,R); axes+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#E4E8ED" stroke-width="1"/>`;
+    const [lx,ly]=pt(i,R+18);
+    const anchor=Math.abs(lx-cx)<5?"middle":(lx>cx?"start":"end");
+    lab+=`<text x="${lx}" y="${ly+3}" font-size="10" font-weight="600" fill="#1C3A5E" text-anchor="${anchor}">${l}</text>`;
+  });
+  const poly=vals.map((v,i)=>pt(i,R*v/100).join(",")).join(" ");
+  const dots=vals.map((v,i)=>{const[x,y]=pt(i,R*v/100);return `<circle cx="${x}" cy="${y}" r="2.5" fill="#0E8A5F"/>`;}).join("");
+  return `<svg viewBox="0 0 300 270" width="100%" style="max-width:310px;display:block;margin:0 auto">
+    ${grid}${axes}
+    <polygon points="${poly}" fill="rgba(14,138,95,.16)" stroke="#0E8A5F" stroke-width="2"/>
+    ${dots}${lab}</svg>`;
+}
+
+/* ---------- 로드맵 공용(화면+보고서) ---------- */
+function roadmapData(r){
+  const exp = S.diag.expert==="가능";
+  return [
+    {c:"tl-d30",ph:"30일",sub:"정리 및 빠른 적용",items:["현재 업무흐름 정리","반복업무 1~2개 선정","데이터 기록 방식 정리","저비용 AI/DX 도구 적용 가능성 검토"]},
+    {c:"tl-d90",ph:"90일",sub:"반복 사용 및 업무 적용",items:["선택한 업무에 AI/DX 도구 적용","대표자·직원의 반복 사용","기본 매뉴얼 작성","고객관리 또는 업무자동화 시범 적용"]},
+    {c:"tl-d180",ph:"180일",sub:"표준화 및 내재화",items:["적용 결과 점검","내부 업무 표준화","데이터 활용 범위 확대","추가 업무 영역 확장 검토"]}
+  ];
+}
+function roadmapHtml(r){
+  return `<div class="tl">${roadmapData(r).map(p=>`<div class="tl-item"><div class="tl-badge ${p.c}">${p.ph}</div><div class="tl-body"><div class="ph">${p.ph}<small>${p.sub}</small></div><ul>${p.items.map(i=>`<li>${i}</li>`).join("")}</ul></div></div>`).join("")}</div>`;
+}
+
+/* ---------- 실행 우선순위 매트릭스 (2×2) ---------- */
+function seqTagCls(t){ return t.diff==="낮음"?"eff":"diff"; }
+function seqTagTxt(t){ return t.diff==="낮음"?"즉시 착수":"정비 필요"; }
+function matrixHtml(r){
+  const cell=(items)=>items.length
+    ? items.map(t=>`<div class="mx-task"><span class="mx-ico">${t.icon}</span>${esc(t.t)}</div>`).join("")
+    : `<div class="mx-empty">해당 없음</div>`;
+  const q=(key,label,sub,cls)=>`<div class="mx-cell ${cls}">
+    <div class="mx-q"><b>${label}</b><span>${sub}</span></div>
+    <div class="mx-items">${cell(r.matrix[key])}</div></div>`;
+  return `<div class="mx2">
+    <div class="mx-grid">
+      ${q("Q1","즉시 실행","효과 높음 · 노력 낮음","q1")}
+      ${q("Q2","핵심 과제","효과 높음 · 노력 높음","q2")}
+      ${q("Q3","빠른 보완","효과 낮음 · 노력 낮음","q3")}
+      ${q("Q4","후순위","효과 낮음 · 노력 높음","q4")}
+    </div>
+    <div class="mx-axis-x"><span>← 노력 낮음(쉬움)</span><span>노력 높음(어려움) →</span></div>
+    <div class="mx-legend">
+      <span><b>즉시 실행</b>: 효과 크고 착수 쉬움 — 먼저</span>
+      <span><b>핵심 과제</b>: 효과 크나 준비 필요 — 계획적으로</span>
+      <span><b>빠른 보완</b>: 부담 적어 틈틈이</span>
+      <span><b>후순위</b>: 여건 갖춰지면</span>
+    </div>
+  </div>`;
+}
+
+function taskHtml(t){
+  const cc = (t.channel||t.content)? `<div class="area-cc" style="margin-top:8px">
+    ${t.channel?`<span class="ck">채널</span><span class="cv">${esc(t.channel)}</span>`:""}
+    ${t.content?`<span class="ck">콘텐츠</span><span class="cv">${esc(t.content)}</span>`:""}</div>`:"";
+  return `<div class="task"><div class="task-ico">${t.icon}</div><div class="task-body">
+    <div class="t">${esc(t.t)}</div><div class="d">${esc(t.d)}</div>
+    <div class="task-meta"><span class="tag eff">기대효과 ${esc(t.eff)}</span><span class="tag diff">난이도 ${esc(t.diff)}</span><span class="tag">전제 ${esc(t.pre)}</span></div>
+    ${cc}
+  </div></div>`;
+}
+
+/* ---------- 시각화 블록 (수치화·인포그래픽) ---------- */
+function gradeOf(s){ if(s===null) return {g:"측정 불가",c:"na"}; return s>=75?{g:"우수",c:"high"}:s>=50?{g:"보통",c:"mid"}:{g:"개선 필요",c:"low"}; }
+function barColor(s){ return s>=75?"var(--green)":s>=50?"var(--amber)":"var(--red)"; }
+
+function vizBlock(r){
+  const bars=Object.entries(r.scores).map(([k,v])=>{
+    const tp=r.metricTypes&&r.metricTypes[k]==="readiness"?'<span class="mt-tag">준비도</span>':'<span class="mt-tag mat">성숙도</span>';
+    if(v===null) return `<div class="bar-row"><span class="nm"><span class="nm-t">${k}</span>${tp}</span><div class="bar-track"></div><span class="bar-na">측정불가</span></div>`;
+    return `<div class="bar-row"><span class="nm"><span class="nm-t">${k}</span>${tp}</span><div class="bar-track"><div class="bar-fill" style="width:${v}%;background:${barColor(v)}"></div></div><span class="vv">${v}</span></div>`;
+  }).join("");
+  const kpi=(label,v,unit,tip)=>`<div class="hero-kpi" title="${tip||''}"><div class="hk-v">${v!==null&&v!==undefined?v:"–"}<small>${unit||''}</small></div><div class="hk-l">${label}</div></div>`;
+  const dxR=r.metrics.dxReadiness.value, dataF=r.metrics.dataFoundation.value, execR=r.metrics.executionReadiness.value;
+  const es=r.evidenceSupport;
+  return `<div class="hero-multi">
+    <div class="hero-kpis">
+      ${kpi("AI/DX 준비도",dxR,"","현재 AI/DX를 도입할 역량 수준(readiness)")}
+      ${kpi("데이터 기반",dataF,"","데이터·시스템 성숙도(maturity)")}
+      ${kpi("실행 준비도",execR,"","실행 의지·인력·예산 기반 준비도(readiness)")}
+      ${kpi("근거 충실도",es.score,"","입력·근거의 충실도 — 통계적 신뢰도가 아님")}
+    </div>
+    <div class="hero-labels">
+      <div class="hl"><span class="hl-k">DX 적용 기회</span><span class="lvl ${r.opportunity.cls}">${r.opportunity.level}</span><span class="hl-sub">적용 가능 영역 ${r.opportunity.count}개</span></div>
+      <div class="hl"><span class="hl-k">문제 부담(Issue Burden)</span><span class="lvl ${r.issueBurden.cls}">${r.issueBurden.level}</span><span class="hl-sub">인식된 핵심문제 ${r.issueBurden.count}개</span></div>
+      <div class="hl"><span class="hl-k">측정 커버리지</span><span class="lvl ${es.coverage>=70?'high':es.coverage>=40?'mid':'low'}">${es.coverage}%</span><span class="hl-sub">${r.measuredAreas}/${r.totalAreas} 영역 측정</span></div>
+    </div>
+  </div>
+  <p class="tiny" style="margin:10px 0 16px;line-height:1.55">※ 준비도·성숙도·기회·문제부담은 <b>성격이 다른 지표</b>라 하나로 평균하지 않습니다. ‘근거 충실도’는 입력·측정의 충실한 정도이며 <b>통계적 신뢰도가 아닙니다</b>. 모든 값은 컨설턴트 입력 기반 룰 산출입니다.</p>
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>영역별 프로파일<span class="hint">성숙도·준비도 · 0~100</span></div>
+    <p class="tiny" style="margin:-4px 0 10px">※ 사업현황은 성숙도가 아닌 맥락 정보이므로 별도 ‘정보 완전성 ${r.infoCompleteness}%’로 표기합니다. 핵심문제는 성숙도가 아닌 ‘문제 부담’으로 분리했습니다.</p>
+    <div class="viz-row">
+      <div class="chart-box"><canvas id="radarChart"></canvas></div>
+      <div><div class="bars">${bars}</div></div>
+    </div>
+  </div>`;
+}
+
+let _charts=[];
+function destroyCharts(){ _charts.forEach(c=>{try{c.destroy()}catch(e){}}); _charts=[]; }
+function drawCharts(r){
+  if(typeof Chart==="undefined") return;
+  destroyCharts();
+  const labels=Object.keys(r.scores);
+  const data=Object.values(r.scores).map(v=>v===null?0:v);
+  const radar=document.getElementById("radarChart");
+  if(radar){
+    _charts.push(new Chart(radar,{type:"radar",data:{labels,datasets:[{
+      data, fill:true, backgroundColor:"rgba(14,138,95,.16)", borderColor:"#0E8A5F",
+      borderWidth:2, pointBackgroundColor:"#0E8A5F", pointRadius:3 }]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{
+          const orig=Object.values(r.scores)[c.dataIndex];
+          return orig===null?" 측정 불가":` ${orig}점`;}}}},
+        scales:{r:{min:0,max:100,ticks:{stepSize:25,font:{size:9},color:"#8A97A6",backdropColor:"transparent"},
+          pointLabels:{font:{size:11,weight:"600"},color:"#1C3A5E"},grid:{color:"#E4E8ED"},angleLines:{color:"#E4E8ED"}}}}}));
+  }
+}
+
+/* ---------- 보고서 미리보기 패널 ---------- */
+function reportPanel(){
+  const tabs=["표지·요약","현황·문제","적용성·과제","로드맵","후속·면책","내부메모"];
+  const tabbar=tabs.map((t,i)=>`<button class="report-tab ${RTAB===i?'on':''}" onclick="RTAB=${i};render()">${t}</button>`).join("");
+  return `<div class="panel">
+    <div class="panel-head no-print"><span class="badge-step">STEP 4</span><h2>결과보고서</h2>
+      <div style="margin-left:auto;display:flex;gap:8px" class="no-print">
+        <button class="btn btn-ghost" onclick="toggleEdit()">${EDIT?"✓ 편집 중":"✎ 편집"}</button>
+      </div>
+    </div>
+    <p class="panel-sub no-print">고객 전달용 보고서와 내부 메모는 분리되어 있습니다. 텍스트는 ‘편집’ 모드에서 직접 보정할 수 있습니다.</p>
+
+    <div class="card no-print" style="padding:14px 16px">
+      <div class="grid2">
+        <div class="field" style="margin:0"><label>담당 컨설턴트명</label>${txt("report","consultant","예) 홍길동 책임컨설턴트")}</div>
+        <div class="field" style="margin:0"><label>진단일</label><input type="text" value="${esc(S.report.date)}" oninput="S.report.date=this.value"></div>
+      </div>
+    </div>
+
+    <div class="report-wrap">
+      <div class="report-tabbar no-print">${tabbar}</div>
+      <div class="report-scroll ${EDIT?'edit-on':''}" id="reportScroll">${reportPages()}</div>
+    </div>
+
+    <div class="nav-row no-print">
+      <button class="btn btn-primary" onclick="doPrint()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>고객용 PDF</button>
+      <button class="btn btn-ghost" onclick="doPrintInternal()" title="고객보고서 + 내부메모 + 입력기록 전체"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>내부 PDF</button>
+      <button class="btn btn-green" onclick="doSave()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>저장</button>
+      <button class="btn btn-ghost" onclick="exportData()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>데이터 내보내기</button>
+      <button class="btn btn-ghost" onclick="doShare()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>공유</button>
+      <button class="btn btn-ghost" onclick="runSelfCheck()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>자가부검</button>
+    </div>
+  </div>`;
+}
+
+function ov(key,def){ return S.report.overrides[key]!==undefined?S.report.overrides[key]:def; }
+function editable(key,def){ return `<span class="editable" contenteditable="${EDIT}" data-k="${key}" onblur="S.report.overrides['${key}']=this.innerText">${esc(ov(key,def))}</span>`; }
+function toggleEdit(){ EDIT=!EDIT; render(); toast(EDIT?"편집 모드 — 보고서 텍스트를 클릭해 수정하세요":"편집 모드 종료"); }
+
+/* ---------- 보고서 페이지 (A4) ---------- */
+function reportPages(){
+  const r=analyze(), b=S.basic;
+  const dxR=r.metrics.dxReadiness.value, dataF=r.metrics.dataFoundation.value, execR=r.metrics.executionReadiness.value;
+  const FOOT=`<div class="a4-foot"><span>그로스벤처스 주식회사 · www.beconic.kr</span><span>${TOOL_META.toolName} v${TOOL_META.toolVersion} · ${S.report.diagnosisId||"AI/DX 진단"}</span></div>`;
+  const cons=filled(S.report.consultant)?esc(S.report.consultant):'<span class="muted">컨설턴트명 입력 필요</span>';
+  const keyMsg = r.doNow.length
+    ? `현재 확인된 정보 기준으로, 귀사는 ${r.applyAreas.slice(0,2).join("·")} 영역에서 AI/DX 적용 가능성이 우선적으로 확인됩니다. 다만 ${r.judges["데이터 활용도"]&&r.judges["데이터 활용도"].cls==="low"?"데이터가 체계적으로 축적되어 있지 않아, 고도화 분석보다 데이터 정리와 업무 표준화가 선행되는 것이 적합합니다.":"실행 여건을 고려한 단계적 적용이 적합합니다."}`
+    : `현재 입력된 정보만으로는 AI/DX 적용 영역을 확정하기 어렵습니다. 추가 상담을 통한 정보 보완이 필요합니다.`;
+
+  /* 페이지별 렌더 (탭/인쇄 모두 대응: 인쇄 시 전체, 화면은 선택 탭) */
+  const PRINT = window.__printing;
+  const show = i => PRINT || RTAB===i;
+
+  let out="";
+
+  /* P1 표지·요약 */
+  if(show(0)) out+=`<div class="a4">
+    <div class="rp-cover-logo">
+      <div class="logo-mark logo-img" style="width:42px;height:42px"><img src="${LOGO}" alt="그로스벤처스" /></div>
+      <div><b style="font-size:14px;font-weight:800;display:block">그로스벤처스 주식회사</b><span class="tiny">GrowthVentures Co., Ltd.</span></div>
+    </div>
+    <div class="rp-eyebrow">AI · DX DIAGNOSIS REPORT</div>
+    <h1 class="rp-h1">${esc(b.name||"기업명")} AI/DX 진단 결과보고서</h1>
+    <p class="rp-p">본 보고서는 상담 정보를 바탕으로 귀사의 AI/DX 준비도·적용 기회·실행 우선과제를 진단한 결과입니다.</p>
+    <div class="rp-summary">
+      <div class="tiny" style="font-weight:700;color:var(--green);margin-bottom:6px">종합 진단 요약</div>
+      <div class="rp-summary-key key">${editable("keyMsg",keyMsg)}</div>
+    </div>
+    <div class="kpi-row" style="grid-template-columns:repeat(4,1fr)">
+      <div class="kpi"><div class="v ${dxR===null?'':(dxR>=75?'g':dxR>=50?'a':'r')}">${dxR!==null?dxR:"–"}</div><div class="l">AI/DX 준비도</div></div>
+      <div class="kpi"><div class="v ${dataF===null?'':(dataF>=75?'g':dataF>=50?'a':'r')}">${dataF!==null?dataF:"–"}</div><div class="l">데이터 기반</div></div>
+      <div class="kpi"><div class="v ${execR===null?'':(execR>=75?'g':execR>=50?'a':'r')}">${execR!==null?execR:"–"}</div><div class="l">실행 준비도</div></div>
+      <div class="kpi"><div class="v ${r.evidenceSupport.score>=70?'g':r.evidenceSupport.score>=40?'a':'r'}">${r.evidenceSupport.score}</div><div class="l">근거 충실도</div></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+      <div class="rp-labelbox"><span class="lk">DX 적용 기회</span><span class="lvl ${r.opportunity.cls}">${r.opportunity.level}</span></div>
+      <div class="rp-labelbox"><span class="lk">문제 부담</span><span class="lvl ${r.issueBurden.cls}">${r.issueBurden.level}</span></div>
+      <div class="rp-labelbox"><span class="lk">측정 커버리지</span><span class="lvl ${r.evidenceSupport.coverage>=70?'high':r.evidenceSupport.coverage>=40?'mid':'low'}">${r.evidenceSupport.coverage}%</span></div>
+    </div>
+    <p class="tiny" style="margin-top:10px">※ 준비도·데이터 기반·실행 준비도는 성격이 다른 지표라 하나의 총점으로 평균하지 않습니다. ‘근거 충실도’는 입력·근거의 충실한 정도이며 통계적 신뢰도가 아닙니다(0~100, 자기보고 특성상 최대 92). 모든 값은 컨설턴트 입력 기반 룰 산출입니다.</p>
+    <div class="rp-meta">
+      <div class="row"><span>진단명</span><span>AI/DX 적용 가능성 진단</span></div>
+      <div class="row"><span>기업 유형</span><span>${esc(b.type||"추가 확인 필요")}</span></div>
+      <div class="row"><span>업종 / 업태</span><span>${esc(b.industry||"-")} / ${esc(b.biztype||"-")}</span></div>
+      <div class="row"><span>입력·근거 충실도</span><span>${r.judges["입력·근거 충실도"].txt}</span></div>
+      <div class="row"><span>진단일</span><span>${esc(S.report.date)}</span></div>
+      <div class="row"><span>담당 컨설턴트</span><span>${cons}</span></div>
+    </div>
+    ${FOOT}</div>`;
+
+  /* P2 현황·핵심문제 */
+  if(show(1)) out+=`<div class="a4">
+    <h2 class="rp-h2"><span class="nn">01</span>현재 상태와 핵심 문제</h2>
+    <div class="rp-sec"><div class="tiny" style="font-weight:700;margin-bottom:5px">사업 구조 요약</div>
+      <p class="rp-p">${editable("bizSummary",
+        `${esc(b.name||"본 기업")}은(는) ${esc(b.industry||"해당 업종")} 분야의 ${esc(b.type||"사업체")}${S.diag.sectors.length?`(${esc(S.diag.sectors.join("·"))} 업태)`:""}로, ${esc(b.product||"주요 제품/서비스")}을(를) ${esc(b.customer||"주요 고객")}에게 ${esc(b.channel||"판매 채널")}을(를) 통해 제공하고 있습니다.`)}</p></div>
+    <div class="rp-sec"><div class="tiny" style="font-weight:700;margin-bottom:5px">핵심 문제 (최대 3개)</div>
+      ${r.problems.length?`<ul class="rp-list">${r.problems.map(p=>`<li><b>${esc(p.t)}</b> — ${esc(p.d)}${p.fix?`<br><span style="color:var(--green);font-weight:700;font-size:11px">개선방향 </span><span style="font-size:12px;color:var(--ink-soft)">${esc(p.fix)}</span>`:""}</li>`).join("")}</ul>`:`<p class="rp-p muted">핵심 문제 추가 확인 필요</p>`}</div>
+    <div class="rp-sec" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div><div class="tiny" style="font-weight:700;margin-bottom:6px">현재 AI/DX 준비도</div>${r.judges["AI/DX 준비도"]?`<span class="lvl ${r.judges["AI/DX 준비도"].cls}">${r.judges["AI/DX 준비도"].txt}</span>`:NA}</div>
+      <div><div class="tiny" style="font-weight:700;margin-bottom:6px">데이터·시스템 수준</div>${r.judges["데이터 활용도"].na?NA:`<span class="lvl ${r.judges["데이터 활용도"].cls}">${r.judges["데이터 활용도"].txt}</span>`}</div>
+    </div>
+    <div class="rp-sec"><div class="tiny" style="font-weight:700;margin-bottom:8px">5대 영역 성숙도 프로파일 (사업현황 제외 · 0~100) <span style="font-weight:500;color:var(--slate-2)">· 사업현황 정보 완전성 ${r.infoCompleteness}%</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:center">
+        <div>${svgRadar(r.scores)}</div>
+        <div class="bars">${Object.entries(r.scores).map(([k,v])=> v===null
+          ? `<div class="bar-row"><span class="nm">${k}</span><div class="bar-track"></div><span class="bar-na">측정불가</span></div>`
+          : `<div class="bar-row"><span class="nm">${k}</span><div class="bar-track"><div class="bar-fill" style="width:${v}%;background:${barColor(v)}"></div></div><span class="vv">${v}</span></div>`).join("")}</div>
+      </div>
+    </div>
+    ${r.missing.length?`<div class="alert alert-amber" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h0"/></svg><span><b>추가 확인 필요 사항</b> — ${r.missing.map(esc).join(", ")}</span></div>`:""}
+    ${FOOT}</div>`;
+
+  /* P3 적용성·우선과제 */
+  if(show(2)){
+    const taskRow=(t,kind)=>`<div class="task" style="break-inside:avoid"><div class="task-ico" style="${kind==='prep'?'background:var(--amber-soft);color:var(--amber)':''}">${t.icon}</div><div class="task-body"><div class="t">${esc(t.t)}</div><div class="d">${esc(t.d)}</div><div class="task-meta"><span class="tag eff">기대효과(검증 전) ${esc(t.eff)}</span><span class="tag diff">난이도 ${esc(t.diff)}</span><span class="tag">전제 ${esc(t.pre)}</span></div></div></div>`;
+    const nowItems = r.doNow.length
+      ? r.doNow.map(t=>`<li><b>${esc(t.t)}</b> — ${esc((t.channel||"").split(",")[0]||"")} 등으로 즉시 착수 가능 <span style="color:var(--slate-2)">(전제: ${esc(t.pre)})</span></li>`).join("")
+      : "";
+    out+=`<div class="a4">
+      <h2 class="rp-h2"><span class="nn">02</span>AI/DX 적용 가능성과 우선 과제</h2>
+      ${r.doNow.length?`<div class="rp-sec" style="background:var(--green-soft);border:1px solid #bfe4d4;border-radius:10px;padding:14px 16px">
+        <div class="tiny" style="font-weight:800;color:var(--green);margin-bottom:7px">지금 바로 착수 가능한 실행 항목</div>
+        <p class="rp-p" style="margin-bottom:6px;font-size:12px">아래 항목은 현재 확인된 입력 기준으로 <b>별도 투자나 시스템 구축 없이 즉시 시작</b>할 수 있는 과제입니다. 기대효과는 실행·점검을 통해 확인하며, 본 보고서는 수치 효과를 예측하지 않습니다.</p>
+        <ul class="rp-list" style="margin-top:4px">${nowItems}</ul>
+      </div>`:""}
+      <div class="rp-sec"><div class="tiny" style="font-weight:700;margin-bottom:8px">AI/DX 적용 영역 — 가능·필요·중요 진단</div>
+        ${r.areaGrades.length? `<div class="area-tbl">`+r.areaGrades.map(a=>`
+          <div class="area-row ${a.prioCls}" style="break-inside:avoid">
+            <div class="area-top"><span class="area-ico">${a.icon}</span><span class="area-nm">${esc(a.area)}</span>
+              <span class="area-grades">
+                <span class="gr ${a.can.c}"><span class="gl">가능</span>${a.can.t}</span>
+                <span class="gr ${a.need.c}"><span class="gl">필요</span>${a.need.t}</span>
+                <span class="gr ${a.imp.c}"><span class="gl">중요</span>${a.imp.t}</span>
+              </span>
+            </div>
+            <div class="area-cc"><span class="ck">추천 채널</span><span class="cv">${esc(a.channel)}</span>
+              <span class="ck">추천 콘텐츠</span><span class="cv">${esc(a.content)}</span></div>
+          </div>`).join("")+`</div>` : `<p class="rp-p muted">추가 확인 필요</p>`}</div>
+      <div class="rp-sec"><div class="tiny" style="font-weight:700;color:var(--green);margin-bottom:8px">바로 실행 가능한 과제 (우선)</div>
+        ${r.doNow.length?r.doNow.map(t=>taskRow(t,'now')).join(""):'<p class="rp-p muted">추가 확인 필요</p>'}</div>
+      <div class="rp-sec"><div class="tiny" style="font-weight:700;color:var(--amber);margin-bottom:8px">사전 정비가 필요한 과제</div>
+        ${r.prepare.length?r.prepare.map(t=>taskRow(t,'prep')).join(""):'<p class="rp-p muted">해당 없음 / 추가 확인 필요</p>'}</div>
+      ${FOOT}</div>`;
+
+    // 우선순위 매트릭스 페이지
+    if(r.priorityOrder.length) out+=`<div class="a4">
+      <h2 class="rp-h2"><span class="nn">02</span>실행 우선순위 매트릭스</h2>
+      <p class="rp-p" style="margin-bottom:14px">도출된 과제를 <b>효과 × 노력</b> 기준으로 배치했습니다. 효과가 크고 노력이 적은 <b>즉시 실행(좌상단)</b> 과제부터 착수하는 것을 권장합니다.</p>
+      ${matrixHtml(r)}
+      <div style="margin-top:18px"><div class="tiny" style="font-weight:700;margin-bottom:8px">권고 실행 순서</div>
+        <div class="prio-seq">${r.priorityOrder.map((t,i)=>`<div class="seq-item" style="break-inside:avoid"><span class="seq-n">${i+1}</span><span class="seq-t">${esc(t.t)}</span><span class="seq-tag ${seqTagCls(t)}">${seqTagTxt(t)}</span></div>`).join("")}</div></div>
+      ${FOOT}</div>`;
+  }
+
+  /* P4 로드맵 */
+  if(show(3)){
+    out+=`<div class="a4">
+      <h2 class="rp-h2"><span class="nn">03</span>30·90·180일 실행 로드맵</h2>
+      <p class="rp-p" style="margin-bottom:16px">기술 도입 자체보다 <b>내재화</b>에 초점을 둔 단계적 로드맵입니다. 기업 규모와 실행 여력에 맞춰 조정될 수 있습니다.</p>
+      ${roadmapHtml(r)}
+      <div class="alert alert-ink" style="margin-top:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h0"/></svg><span>단계별 진행 시 내부 실행 담당자 지정 또는 외부 전문가 지원 여부를 사전에 결정하는 것을 권장합니다. ${S.diag.expert==="가능"?"(외부 전문가 활용 가능으로 파악됨)":""}</span></div>
+      ${FOOT}</div>`;
+  }
+
+  /* P5 후속·면책 */
+  if(show(4)) out+=`<div class="a4">
+    <h2 class="rp-h2"><span class="nn">04</span>후속 컨설팅 및 유의사항</h2>
+    <div class="rp-sec"><div class="tiny" style="font-weight:700;margin-bottom:6px">후속 컨설팅 제안 방향</div>
+      <p class="rp-p">${editable("followup", r.memo.followup)}</p></div>
+    <div class="rp-sec"><div class="tiny" style="font-weight:700;margin-bottom:6px">추가 검토 항목</div>
+      <ul class="rp-list">${(r.missing.length?r.missing:["현 단계 추가 검토 항목 없음"]).map(m=>`<li>${esc(m)}</li>`).join("")}</ul></div>
+    <div class="rp-sec"><div class="tiny" style="font-weight:700;margin-bottom:6px">리스크 및 유의사항</div>
+      <ul class="rp-list">${r.risks.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="disc"><b>면책 및 유의사항</b>
+      본 결과는 입력된 기업 정보와 컨설턴트 상담 내용을 바탕으로 구조화한 AI/DX 진단 초안입니다. 실제 실행 전에는 기업의 내부 상황, 예산, 인력, 데이터 보유 수준, 법률·보안·개인정보 이슈 등을 추가 검토해야 합니다. 본 결과는 투자, 법률, 세무, 노무, 인증, 시스템 구축에 대한 최종 의사결정을 대체하지 않습니다. 입력 정보가 불충분한 항목은 ‘추가 확인 필요’로 표시될 수 있습니다.</div>
+    <div class="method-box">
+      <div class="tiny" style="font-weight:700;margin-bottom:8px">진단 방법론</div>
+      <div class="method-grid">
+        <span>진단 방식</span><span>Rule-based (규칙 기반 산출)</span>
+        <span>AI 자동 점수화</span><span>미사용 (No AI-generated score)</span>
+        <span>데이터 출처</span><span>컨설턴트 입력 · 자가응답</span>
+        <span>근거 수준</span><span>${S.report.evidenceLevel} · ${EVIDENCE_LEVELS[S.report.evidenceLevel].label}</span>
+        <span>전문가 검토</span><span>${REVIEW_STATUS[S.report.reviewStatus]}${filled(S.report.reviewDate)?" ("+S.report.reviewDate+")":""}</span>
+        <span>진단 ID</span><span>${S.report.diagnosisId||"—"}</span>
+        <span>툴 · 알고리즘 버전</span><span>${TOOL_META.toolVersion} · ${TOOL_META.algorithmVersion}</span>
+        <span>최종 업데이트</span><span>${TOOL_META.lastUpdated}</span>
+      </div>
+    </div>
+    ${FOOT}</div>`;
+
+  /* 내부메모 (탭 5, 인쇄 제외) */
+  if((!PRINT && RTAB===5) || window.__internal) out+=`<div class="a4">
+    <div class="memo-banner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>내부 컨설턴트 전용 — 고객 전달 보고서에 포함되지 않습니다</div>
+    <h2 class="rp-h2" style="border-color:#2A1A0E"><span class="nn" style="background:#2A1A0E">M</span>내부 컨설턴트 메모</h2>
+    <div class="rp-meta" style="margin-top:6px">
+      <div class="row"><span>입력·근거 충실도</span><span>${r.memo.reliability}</span></div>
+      <div class="row"><span>실행 가능성 판단</span><span>${esc(r.memo.execGrade)}</span></div>
+      <div class="row"><span>컨설팅 필요도</span><span>${r.judges["컨설팅 필요도"]?r.judges["컨설팅 필요도"].txt:"추가 확인 필요"}</span></div>
+      <div class="row"><span>투자 필요성</span><span>${r.judges["투자 필요성"]?r.judges["투자 필요성"].txt:"추가 확인 필요"}</span></div>
+    </div>
+    <div class="rp-sec" style="margin-top:18px"><div class="tiny" style="font-weight:700;margin-bottom:5px">입력정보 부족 항목</div>
+      <p class="rp-p">${r.memo.missing.length?r.memo.missing.map(esc).join(" · "):"없음"}</p></div>
+    <div class="rp-sec"><div class="tiny" style="font-weight:700;margin-bottom:5px">추가 질문 목록</div>
+      <ul class="rp-list">${r.memo.askMore.length?r.memo.askMore.map(x=>`<li>${esc(x)}</li>`).join(""):"<li>없음</li>"}</ul></div>
+    <div class="rp-sec"><div class="tiny" style="font-weight:700;margin-bottom:5px">고객에게 강조할 포인트</div>
+      <p class="rp-p">${esc(r.memo.emphasize)}</p></div>
+    <div class="rp-sec"><div class="tiny" style="font-weight:700;margin-bottom:5px">조심해야 할 표현</div>
+      <p class="rp-p">${esc(r.memo.caution)}</p></div>
+    <div class="rp-sec"><div class="tiny" style="font-weight:700;margin-bottom:5px">후속 컨설팅 기회</div>
+      <p class="rp-p">${esc(r.memo.followup)}</p></div>
+    <div class="field"><label style="font-weight:700">컨설턴트 검토 의견</label>${area("diag","note","최종 검토 의견을 입력하세요 (메모에 반영)")}</div>
+    <div class="rp-sec" style="background:var(--paper);border-radius:10px;padding:14px 16px;margin-top:14px">
+      <div class="tiny" style="font-weight:700;margin-bottom:10px">근거 수준 · 전문가 검토 (내부 관리)</div>
+      <div class="grid2">
+        <div class="field"><label>근거 수준(Evidence Level)</label>
+          ${PRINT ? `<div class="seg-label" style="font-weight:600;color:var(--ink)">${S.report.evidenceLevel} — ${EVIDENCE_LEVELS[S.report.evidenceLevel].label}</div>`
+          : `<select class="inp" onchange="S.report.evidenceLevel=this.value;render()">${Object.entries(EVIDENCE_LEVELS).map(([k,v])=>`<option value="${k}" ${S.report.evidenceLevel===k?"selected":""}>${k} · ${v.label}</option>`).join("")}</select>`}
+          <div class="seg-label">${EVIDENCE_LEVELS[S.report.evidenceLevel].desc}</div></div>
+        <div class="field"><label>전문가 검토 상태</label>
+          ${PRINT ? `<div class="seg-label" style="font-weight:600;color:var(--ink)">${REVIEW_STATUS[S.report.reviewStatus]}${filled(S.report.reviewDate)?" · "+S.report.reviewDate:""}</div>`
+          : `<select class="inp" onchange="S.report.reviewStatus=this.value; if(this.value!=='not_reviewed'&&!S.report.reviewDate)S.report.reviewDate=new Date().toISOString().slice(0,10); render()">${Object.entries(REVIEW_STATUS).map(([k,v])=>`<option value="${k}" ${S.report.reviewStatus===k?"selected":""}>${v}</option>`).join("")}</select>`}
+          <div class="seg-label">검토자: ${filled(S.report.consultant)?esc(S.report.consultant):"컨설턴트명 미입력"} ${filled(S.report.reviewDate)?"· "+S.report.reviewDate:""}</div></div>
+      </div>
+      <div class="seg-label" style="margin-top:8px">진단 ID: ${S.report.diagnosisId||"—"} · 알고리즘 v${TOOL_META.algorithmVersion}</div>
+    </div>
+    </div>`;
+
+  if(window.__internal) out+=inputRecordHtml();
+  return out;
+}
+
+/* ---------- PDF / 저장 / 공유 / 자가부검 ---------- */
+function doPrint(){
+  window.__printing=true;
+  $("#reportScroll").innerHTML=reportPages();
+  setTimeout(()=>{ window.print(); window.__printing=false; render(); },120);
+}
+function snapshot(){ return JSON.stringify({meta:S.meta,basic:S.basic,diag:S.diag,report:S.report,savedAt:new Date().toISOString()}); }
+const LS_KEY="beconic_aidx_v1", LS_KEY_LEGACY="gven_wb";
+function doSave(){
+  try{ const s=snapshot(); localStorage.setItem(LS_KEY,s); localStorage.setItem(LS_KEY_LEGACY,s); toast("브라우저에 저장되었습니다 (입력·메모 포함)"); }
+  catch(e){ toast("저장에 실패했습니다"); }
+}
+function autoSave(){ try{ const s=snapshot(); localStorage.setItem(LS_KEY,s); localStorage.setItem(LS_KEY_LEGACY,s); }catch(e){} }
+/* 진단 입력 기록 페이지 (내부 보관용 — 컨설턴트 입력 원본) */
+function inputRecordHtml(){
+  const b=S.basic,d=S.diag;
+  const FOOT=`<div class="a4-foot"><span>그로스벤처스 주식회사 · www.beconic.kr</span><span>진단 입력 기록 (내부 보관용)</span></div>`;
+  const row=(k,v)=>`<div class="row"><span>${k}</span><span>${filled(v)?esc(v):'<span style="color:#aaa">미입력</span>'}</span></div>`;
+  const chkRow=(k,arr)=>`<div class="rec-block"><div class="rec-k">${k}</div><div class="rec-v">${arr&&arr.length?arr.map(x=>`<span class="rec-chip">${esc(x)}</span>`).join(""):'<span style="color:#aaa">미선택</span>'}</div></div>`;
+  const memoRow=(k,v)=>`<div class="rec-block"><div class="rec-k">${k}</div><div class="rec-v rec-memo">${filled(v)?esc(v):'<span style="color:#aaa">메모 없음</span>'}</div></div>`;
+  return `<div class="a4">
+    <div class="memo-banner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>내부 보관용 — 컨설턴트 입력 원본입니다 (고객 전달 보고서와 분리)</div>
+    <h2 class="rp-h2" style="border-color:#2A1A0E"><span class="nn" style="background:#2A1A0E">R</span>진단 입력 기록</h2>
+    <div class="tiny" style="font-weight:700;margin:14px 0 6px">기업 기본정보</div>
+    <div class="rp-meta" style="margin-top:0">
+      ${row("기업명",b.name)}${row("기업 유형",b.type)}${row("업종",b.industry)}${row("업태(세부)",b.biztype)}
+      ${row("제품·서비스",b.product)}${row("주요 고객",b.customer)}${row("판매 채널",b.channel)}${row("매출 구간",b.revenue)}
+      ${row("인력 규모",b.staff)}${row("핵심 문제",b.problems.join(", "))}
+    </div>
+    ${filled(b.problemEtc)?`<div class="rec-block"><div class="rec-k">기타 문제 상세</div><div class="rec-v rec-memo">${esc(b.problemEtc)}</div></div>`:""}
+    <div class="tiny" style="font-weight:700;margin:18px 0 6px">업태·업무흐름</div>
+    ${chkRow("업태 유형",d.sectors)}
+    ${chkRow("반복업무 체크",d.repeatChk)}${memoRow("반복업무 메모",d.repeat)}
+    ${chkRow("수기업무 체크",d.manualChk)}${memoRow("수기업무 메모",d.manual)}
+    <div class="tiny" style="font-weight:700;margin:18px 0 6px">고객·마케팅</div>
+    <div class="rec-block"><div class="rec-k">고객관리 수준</div><div class="rec-v">${filled(d.crmSel)?esc(d.crmSel):'<span style="color:#aaa">미선택</span>'}</div></div>
+    ${memoRow("고객관리 메모",d.crm)}
+    ${chkRow("마케팅·영업 채널",d.mktChk)}${memoRow("마케팅 메모",d.marketing)}
+    <div class="tiny" style="font-weight:700;margin:18px 0 6px">데이터·시스템 / 실행 역량</div>
+    <div class="rp-meta" style="margin-top:0">
+      ${row("데이터 보유",d.data)}${row("디지털 도구",d.tools)}${row("AI 활용 경험",d.aiexp)}${row("DX 도입 경험",d.dxexp)}
+      ${row("대표자 실행 의지",d.will)}${row("내부 인력 역량",d.capacity)}${row("예산 여력",d.budget)}${row("외부 전문가",d.expert)}
+    </div>
+    ${memoRow("특이사항 메모",d.note)}${memoRow("리스크·추가확인",d.risk)}
+    ${FOOT}</div>`;
+}
+/* 내부 보관용 PDF: 고객보고서 + 내부메모 + 입력기록 전체 출력 */
+function doPrintInternal(){
+  window.__printing=true; window.__internal=true;
+  $("#reportScroll").innerHTML=reportPages();
+  setTimeout(()=>{ window.print(); window.__printing=false; window.__internal=false; render(); },150);
+}
+/* 진단 데이터를 JSON 파일로 내보내기 (기기·브라우저 이동, 백업용) */
+function exportData(){
+  try{
+    if(!S.report.diagnosisId) S.report.diagnosisId=genDiagnosisId();
+    if(!S.meta.diagnosedAt) S.meta.diagnosedAt=new Date().toISOString();
+    // 표준 결과 계약 포함(향후 Growth365/중앙 DB 연동)
+    let standardResult=null; try{ standardResult=buildStandardResult(analyze()); }catch(e){}
+    const payload={ meta:S.meta, basic:S.basic, diag:S.diag, report:S.report,
+      standardResult, savedAt:new Date().toISOString(), schemaVersion:TOOL_META.schemaVersion };
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+    const a=document.createElement("a");
+    const nm=(S.basic.name||"진단").replace(/[^\wㄱ-힣]/g,"_");
+    a.href=URL.createObjectURL(blob);
+    a.download=`그로스벤처스_진단데이터_${nm}_${S.report.date}.json`;
+    a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    toast("진단 데이터 파일을 저장했습니다");
+  }catch(e){ toast("내보내기 실패"); }
+}
+/* Legacy JSON Migration (P2) — 구 스키마(basic/diag/report)도 오류 없이 로드 */
+function migrateLegacyData(p){
+  if(!p.meta){ p.meta={ toolId:TOOL_META.toolId, toolVersion:TOOL_META.toolVersion, algorithmVersion:TOOL_META.algorithmVersion, diagnosedAt:"" }; }
+  if(p.report && !p.report.diagnosisId) p.report.diagnosisId="";
+  if(p.report && !p.report.evidenceLevel) p.report.evidenceLevel="E1";
+  if(p.report && !p.report.reviewStatus) p.report.reviewStatus="not_reviewed";
+  if(p.report && p.report.reviewDate===undefined) p.report.reviewDate="";
+  // 구 diag 필드 보정(체크형 이전 버전 호환)
+  if(p.diag){ ["sectors","repeatChk","manualChk","mktChk"].forEach(k=>{ if(!Array.isArray(p.diag[k])) p.diag[k]=[]; });
+    if(p.diag.crmSel===undefined) p.diag.crmSel=""; }
+  return p;
+}
+/* JSON 파일 불러오기 */
+function importData(input){
+  const f=input.files&&input.files[0]; if(!f) return;
+  const fr=new FileReader();
+  fr.onload=()=>{ try{
+    let p=JSON.parse(fr.result);
+    p=migrateLegacyData(p); // 구 스키마 호환
+    if(p.meta) Object.assign(S.meta,p.meta);
+    if(p.basic) Object.assign(S.basic,p.basic);
+    if(p.diag) Object.assign(S.diag,p.diag);
+    if(p.report) Object.assign(S.report,p.report);
+    STEP=2; render(); toast("진단 데이터를 불러왔습니다");
+  }catch(e){ toast("파일 형식이 올바르지 않습니다"); } };
+  fr.readAsText(f); input.value="";
+}
+const APP_URL="https://beconic-diagnosis-ai-dx.netlify.app/";
+function doShare(){
+  // 배포 도메인에서 열렸으면 현재 주소, 아니면(로컬·미리보기) 정식 배포 URL 사용
+  const here=location.href.split("#")[0];
+  const url=/^https?:/.test(here)&&location.hostname.includes("beconic-diagnosis-ai-dx") ? here : APP_URL;
+  const shareData={title:"BECONIC AI/DX 진단 워크벤치", text:(filled(S.basic.name)?S.basic.name+" · ":"")+"AI/DX 진단 결과", url};
+  if(navigator.share){ navigator.share(shareData).catch(()=>{}); }
+  else{ navigator.clipboard?.writeText(url); toast("링크가 복사되었습니다"); }
+}
+function loadSaved(){
+  try{
+    let raw=localStorage.getItem(LS_KEY);
+    let fromLegacy=false;
+    if(!raw){ raw=localStorage.getItem(LS_KEY_LEGACY); if(raw) fromLegacy=true; }
+    if(!raw) return;
+    let p=JSON.parse(raw);
+    p=migrateLegacyData(p); // 구 스키마 자동 보강
+    if(p.meta) Object.assign(S.meta,p.meta);
+    if(p.basic) Object.assign(S.basic,p.basic); if(p.diag) Object.assign(S.diag,p.diag);
+    if(p.report) Object.assign(S.report,p.report);
+    if(p.savedAt) S._savedAt=p.savedAt;
+    if(fromLegacy){ try{ localStorage.setItem(LS_KEY,JSON.stringify(p)); }catch(e){} } // 새 키로 이관
+  }catch(e){}
+}
+
+function runSelfCheck(){
+  const r=analyze();
+  // 실제 코드 상태 기반 동적 점검(명세 41)
+  const live=[
+    {t:"기업명 입력", ok:filled(S.basic.name), d:filled(S.basic.name)?S.basic.name:"미입력"},
+    {t:"핵심문제 입력", ok:S.basic.problems.length>0, d:`${S.basic.problems.length}개`},
+    {t:"측정 커버리지", ok:r.evidenceSupport.coverage>=50, d:`${r.measuredAreas}/${r.totalAreas} 영역 · ${r.evidenceSupport.coverage}%`},
+    {t:"‘모름’ 항목 수", ok:(r.confDetail.unknown||0)===0, d:`${r.confDetail.unknown||0}개 (미입력과 구분 처리)`},
+    {t:"미입력 항목 수", ok:r.missing.length===0, d:`${r.missing.length}개`},
+    {t:"입력·근거 충실도", ok:r.evidenceSupport.score>=45, d:`${r.evidenceSupport.score}/100 (${r.evidenceSupport.level}) — 통계적 신뢰도 아님`},
+    {t:"전문가 검토", ok:false, d:"컨설턴트 최종 검토·확정 필요 (자동 검증 아님)"}
+  ];
+  const checks=[
+    {t:"지표 의미 분리(P0)", d:"준비도·성숙도·기회·문제부담을 성격별로 분리. 서로 다른 Semantic Type을 하나로 평균하지 않음. 핵심문제는 성숙도가 아닌 ‘문제 부담(Issue Burden)’으로 분리."},
+    {t:"Readiness/Opportunity 분리", d:"AI/DX 준비도(역량)와 DX 적용 기회(영역 수)를 분리. 적용영역 개수가 준비도 점수를 올리지 않음."},
+    {t:"실행 준비도 명칭", d:"의지·인력·예산 기반 지표를 ‘실행 우선순위’가 아닌 ‘실행 준비도(Execution Readiness)’로 정정. 실제 우선순위는 효과×노력 매트릭스가 결정."},
+    {t:"신뢰도 용어 정정", d:"‘진단 신뢰도 %’ 표현 제거 → ‘입력·근거 충실도(Data & Evidence Support)’로 변경. 통계적 신뢰도·정확도·확률 표현 미사용."},
+    {t:"상태값 표준", d:"VALID/UNKNOWN/MISSING/NOT_APPLICABLE 구분. 0점·미입력·모름·해당없음·측정불가를 같은 값으로 취급하지 않음."},
+    {t:"영역 수 정합성", d:`UI 표기와 실제 계산 영역 수 일치(동적 산출: 성숙/준비 ${r.totalAreas}개 영역). ‘5대/6대’ 고정 표기 제거.`},
+    {t:"할루시네이션 차단", d:`모든 판정·점수는 입력값 룰 기반. 미입력·모름 영역은 측정 제외(NA). 가짜 수치·벤치마크·출처 생성 0.`},
+    {t:"업태 라우팅", d:"8개 업태 복수선택 시 공통+업태별 업무 누적, 업태 특화 과제 차등 제시."},
+    {t:"실행 우선순위", d:"효과×노력 2×2 매트릭스(즉시실행/핵심/빠른보완/후순위) + 사분면 설명 + 번호형 권고 실행순서."},
+    {t:"저장·이관·PDF", d:"입력·메모 자동 저장, JSON 내보내기/불러오기, 고객용/내부용 PDF 분리."},
+    {t:"금지 표현", d:"‘반드시 성공/매출 증가/효율 30% 개선/확실’ 등 단정·수치 예측 미사용. ‘기대효과(검증 전)’ 유지. 면책·방법론 표기."},
+    {t:"툴 메타·진단 ID(P1)", d:`TOOL_META(${TOOL_META.toolId} v${TOOL_META.toolVersion})·진단 세션별 고유 ID(DG-AIDX-날짜-코드)·알고리즘 버전을 보고서 방법론·Footer에 표기.`},
+    {t:"근거 수준·전문가 검토(P1)", d:"Evidence Level E0~E4 선택, 전문가 검토 상태(미검토/검토완료/수정됨/확정)+검토일자 기록. 방법론 페이지·내부메모에 반영."},
+    {t:"표준 결과 계약·Action 표준화(P1)", d:"buildStandardResult()로 meta/metrics/actions/roadmap/provenance 표준 스키마 생성. Action은 priority(P1~P3)·feasibility·need·importance·kpi·source 표준 구조. 효과×노력 매트릭스와 P1~P3 연계."},
+    {t:"연동 준비·호환(P1/P2)", d:"getToolMetadata/runDiagnosis/getStandardResult 진입점 분리(Growth365 대비). JSON Export에 표준결과 포함, 구 스키마는 migrateLegacyData()로 자동 변환."},
+    {t:"저장 키 이관(P2)", d:"localStorage 새 표준 키(beconic_aidx_v1) 사용 + 구 키(gven_wb) 병행 저장. 구 키 데이터는 로드 시 새 키로 자동 이관."},
+    {t:"근거 투명성(P2)", d:"각 판정에 ‘근거 보기’로 어떤 입력에서 나왔는지 표시(Explainability). 결과 화면에 규칙 기반 산출(Provenance) 배지·진단 ID·버전·업데이트 일자 표기."}
+  ];
+  $("#scBody").innerHTML =
+    `<div class="tiny" style="font-weight:700;margin-bottom:8px;color:var(--ink)">현재 진단 상태 점검</div>`+
+    live.map(c=>`<div class="sc-item"><span class="sc-ok" style="color:${c.ok?'var(--green)':'var(--amber)'}">${c.ok?'✓':'!'}</span><div><div class="t">${c.t}</div><div class="d">${esc(c.d)}</div></div></div>`).join("")+
+    `<div class="tiny" style="font-weight:700;margin:16px 0 8px;color:var(--ink)">설계 원칙 점검 (P0 반영)</div>`+
+    checks.map(c=>`<div class="sc-item"><span class="sc-ok">✓</span><div><div class="t">${c.t}</div><div class="d">${esc(c.d)}</div></div></div>`).join("")+
+    `<div class="alert alert-amber" style="margin-top:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h0"/><circle cx="12" cy="12" r="10"/></svg><span><b>한계 / 유의</b><br>본 점검은 입력 상태와 설계 원칙 반영 여부를 표시할 뿐, 알고리즘의 통계적 타당성이나 보안이 검증되었음을 뜻하지 않습니다. 최종 판단은 컨설턴트 검토·확정이 필요합니다. 외부 비교(업계 평균·백분위)는 데이터 축적 전까지 제공하지 않습니다.</span></div>`;
+  $("#scModal").classList.add("show");
+}
+
+/* ---------- 메인 렌더 ---------- */
+function render(){
+  renderStepper();
+  const main=$("#main");
+  if(STEP<=1) main.className="main single"; else main.className="main";
+  if(STEP===0) main.innerHTML=screenBasic();
+  else if(STEP===1) main.innerHTML=screenDiag();
+  else if(STEP===2) main.innerHTML=screenAnalysis();
+  else main.innerHTML=screenReport();
+  if(STEP>=2){ requestAnimationFrame(()=>{ try{drawCharts(analyze());}catch(e){console.warn(e);} }); }
+  if(filled(S.basic.name)) autoSave();
+}
+
+loadSaved();
+const _hl=document.getElementById("hdrLogo"); if(_hl) _hl.src=LOGO;
+const _ver=document.querySelector(".topbar-ver"); if(_ver) _ver.textContent="v"+TOOL_META.toolVersion+" · "+TOOL_META.lastUpdated;
+render();
+</script>
+</script>
+</body>
+</html>
