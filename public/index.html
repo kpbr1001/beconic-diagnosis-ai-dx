@@ -23,19 +23,18 @@
 <meta name="twitter:description" content="중소기업·소상공인의 AI/DX 준비도·적용 기회·실행 우선과제를 진단합니다. by 그로스벤처스" />
 <meta name="twitter:image" content="https://beconic-diagnosis-ai-dx.netlify.app/og-image.png" />
 <meta name="robots" content="noindex, nofollow" />
-<meta name="theme-color" content="#0F2540" />
+<meta name="theme-color" content="#FFFFFF" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link rel="stylesheet" as="style" crossorigin
   href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" integrity="sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG" crossorigin="anonymous"></script>
 <style>
 :root{
-  --ink:#0F2540; --ink-soft:#1C3A5E; --green:#0B7A53; --green-soft:#E5F4EE;
-  --slate:#4A5969; --slate-2:#5F6D7D; --line:#E4E8ED; --line-2:#EEF1F5;
-  --paper:#F7F8FA; --white:#FFFFFF; --amber:#8F5A0C; --amber-soft:#FBF1E2;
-  --red:#B03C25; --red-soft:#FBEDEA;
-  --r:14px; --r-sm:10px; --sh:0 1px 2px rgba(15,37,64,.04),0 4px 16px rgba(15,37,64,.05);
-  --sh-lg:0 8px 30px rgba(15,37,64,.10);
+  --ink:#191F28; --ink-soft:#333D4B; --green:#00704A; --green-soft:#E3F8EE;
+  --slate:#4E5968; --slate-2:#5F6B7A; --line:#E5E8EB; --line-2:#EEF0F3;
+  --paper:#F5F6F8; --white:#FFFFFF; --amber:#8A5300; --amber-soft:#FFF3DC;
+  --red:#B8222F; --red-soft:#FFEEEE; --blue:#1B64DA; --sky:#E8F3FF; --page:#F2F4F6;
+  --r:24px; --r-sm:14px; --sh:none; --sh-lg:0 8px 30px rgba(25,31,40,.10);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -501,6 +500,102 @@ button.logo{background:none;border:0;padding:0;text-align:left;cursor:pointer;co
 .one-v{display:flex;gap:12px;margin-top:9px;background:var(--paper);border-radius:8px;padding:8px 13px;font-size:12px;line-height:1.5}.one-v b{white-space:nowrap}
 @media (max-width:800px){.rbar{flex-direction:column;align-items:stretch;gap:8px;top:56px;padding:8px 0}.pdf-act .btn{flex:1;justify-content:center;padding:9px 8px;font-size:13px}.rtab{padding:8px 11px;font-size:13.5px}}
 @media screen and (max-width:640px){.val,.kit{grid-template-columns:1fr}#sendChecks .chk{columns:1}.report-scroll{padding:10px}}
+/* ===== v2.0 화면 개편 ===== */
+/* 보고서(A4)는 화면 개편과 상관없이 기존 색과 글자 값을 그대로 쓴다 */
+.a4{
+  --ink:#0F2540; --ink-soft:#1C3A5E; --green:#0B7A53; --green-soft:#E5F4EE;
+  --slate:#4A5969; --slate-2:#5F6D7D; --line:#E4E8ED; --line-2:#EEF1F5;
+  --paper:#F7F8FA; --white:#FFFFFF; --amber:#8F5A0C; --amber-soft:#FBF1E2;
+  --red:#B03C25; --red-soft:#FBEDEA;
+  --r:14px; --r-sm:10px; --sh:0 1px 2px rgba(15,37,64,.04),0 4px 16px rgba(15,37,64,.05);
+  --sh-lg:0 8px 30px rgba(15,37,64,.10);
+  color:var(--ink);
+}
+/* 아래는 화면에만 적용한다. 인쇄는 기존 규칙만 쓴다 */
+@media screen{
+body{background:var(--page)}body.white{--page:#fff}
+button:focus-visible,summary:focus-visible{outline-color:var(--blue)}
+:is(input,select,textarea):focus{border-color:var(--blue)!important;box-shadow:0 0 0 3px var(--sky)!important}
+.topbar{background:var(--page);backdrop-filter:none;border:0}
+.topbar-in{max-width:1080px;padding:0 24px;height:64px;gap:12px}
+.logo{gap:9px;min-height:44px}.logo-mark{width:28px;height:28px;box-shadow:none}.logo-mark.logo-img{border:0;padding:0;background:none}.logo-txt b{font-size:17px;font-weight:700}
+.topbar-right{gap:4px}.hw{font-size:15px;font-weight:600;color:var(--slate);min-height:44px;padding:0 13px;border-radius:12px;white-space:nowrap}.hw:hover{background:var(--line-2)}
+.btn{font-size:15px;padding:12px 18px;border-radius:14px;min-height:44px;justify-content:center}
+.btn-green{background:var(--blue)}.btn-green:hover{background:#1957C2;filter:none}
+.btn-ghost,.pdf-act .btn-ghost,.nav-row .btn-ghost,.after details .btn{background:var(--sky);color:var(--blue);border-color:transparent}.btn-ghost:hover,.after details .btn:hover{background:#D7E9FF;color:var(--blue);box-shadow:none}
+.stepper{background:var(--page);border:0}.stepper-in{max-width:1080px;padding:0 24px;gap:6px}
+.step{padding:8px 14px 8px 8px;border:0;border-radius:99px;font-size:14px;min-height:44px}.step-num{background:var(--line);color:var(--slate)}
+.step.active{color:var(--blue);background:var(--sky)}.step.active .step-num,.step.done .step-num{background:var(--blue)}.step.done{color:var(--slate)}
+.main.single{max-width:760px}.main.home-w{display:block;max-width:none;padding:0}
+.badge-step{display:none}
+.panel-head h2{font-size:clamp(26px,4vw,34px);font-weight:800;letter-spacing:-.04em}.panel-sub{font-size:17px;margin-bottom:28px}
+.card,.report-wrap{border:0;box-shadow:none}.card{padding:28px}
+.card-title{font-size:20px;letter-spacing:-.03em}.card-title .dot{display:none}.card-title .hint{font-size:14px;letter-spacing:0}.card-title .req{margin-left:-5px}
+.white .card{padding:0;margin-bottom:44px}.white .card.fold{background:var(--paper);padding:22px 24px;margin-bottom:12px}.white .card.need{outline:2px solid var(--red);outline-offset:14px;border-radius:4px}
+.field label{font-size:15px}.tiny{font-size:13px}.seg-label,.ex{font-size:13.5px}
+:is(input:not([type=file]),select,textarea){font-size:16px}
+:is(input[type=text],input[type=number],input[type=date],select,textarea){padding:14px 16px;border-color:#D1D6DB;border-radius:14px}select{padding-right:36px}
+.q-top select{font-size:13px;padding:8px 28px 8px 12px;border-radius:10px}
+.chip,.chip.sm{font-size:15px;padding:11px 16px;min-height:44px;border-radius:14px;border-color:transparent;background:var(--page)}.white .chip{background:#F2F4F6}.chip:hover{border-color:#B0B8C1}
+.chip.on,.qo.on{background:var(--sky);color:var(--blue);border-color:var(--blue)}
+.qo{border-color:transparent;background:#F2F4F6;border-radius:12px;font-size:14px;min-height:48px}.qo:hover{border-color:#B0B8C1}
+.seg{background:#F2F4F6;flex-wrap:wrap}.seg button,.seg button:last-child.on{font-size:14px;min-height:44px;white-space:nowrap}.seg button.on,.seg button:last-child.on{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(25,31,40,.12)}
+.nav-row{background:var(--page)}.nav-row .btn{min-height:58px;font-size:17px;font-weight:700;border-radius:16px}.nav-row .btn-ghost{flex:0 0 auto;padding-left:26px;padding-right:26px}
+.qnav{border:0;top:64px}.qnav-n,.qnav-l button{font-size:14px}.qnav-l button{min-height:36px}.qnav-l button.done{background:var(--sky);color:var(--blue)}
+.alert-ink{background:var(--sky);color:var(--ink-soft);border:0}.alert-amber{border:0}.alert{font-size:15px;padding:16px 18px}
+.toast{background:#333D4B;border-radius:16px;font-size:15px;padding:15px 22px;width:max-content;max-width:calc(100vw - 40px)}
+/* 결과 */
+.rbar{background:var(--page);border:0;top:64px}.rtab{font-size:16px;padding:10px 16px;min-height:44px;border-radius:12px}
+.key-msg{font-size:clamp(20px,2.6vw,25px);line-height:1.5;letter-spacing:-.03em;font-weight:800}
+.hero-kpi{background:var(--paper);color:var(--ink);padding:18px}.hero-kpi .hk-l{color:var(--slate);font-size:14px}.hero-kpi .hk-v{font-size:34px}.hero-labels{border:0;background:var(--paper);padding:18px}.hl-k,.hl-sub{font-size:14px}
+.val>div,.hero-labels,.tcard,.judge,.area-row{border-color:transparent}.val>div,.tcard,.judge{background:var(--paper)}.val b{font-size:20px}.val span{font-size:14px}
+.a4 .val>div,.a4 .judge{border-color:var(--line);background:var(--white)}
+.seq-n{background:var(--sky);color:var(--blue);border-radius:10px;width:30px;height:30px;font-size:15px}.a4 .seq-n{background:var(--ink);color:#fff;border-radius:50%;width:22px;height:22px;font-size:12px}
+.top3 b,.tcard .seq-t{font-size:17px}.top3 p{font-size:15px}.result>.card .prob-t{font-size:17px}.result>.card :is(.prob-d,.prob-fix){font-size:15px}.result>.card .prob-fix{background:var(--sky)}.result>.card .fix-tag,.judge-why summary{color:var(--blue)}.a4 .judge-why summary{color:var(--green)}
+.result>.card .tl-d30{background:var(--blue)}.kit .btn{min-height:36px}.kit .pr{background:#fff}.a4 .kit .pr{background:var(--paper)}
+.report-tabbar{padding-top:8px;border:0}.report-tab{font-size:15px;min-height:44px}.report-tab.on{color:var(--blue);border-bottom-color:var(--blue)}
+/* 질문 하나씩 */
+.ask{max-width:640px;margin:0 auto;width:100%}
+.ask-top{display:flex;align-items:center;gap:16px;margin-bottom:36px}.ask-bar{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.ask-bar i{display:block;height:100%;border-radius:9px;background:var(--blue);transition:width .3s}.ask-all{font-size:14px;font-weight:600;color:var(--slate);min-height:44px;padding:0 12px;border-radius:12px}.ask-all:hover{background:#F2F4F6}
+.ask-k{font-size:15px;font-weight:700;color:var(--blue);margin-bottom:8px}.ask h2{font-size:clamp(26px,4.4vw,34px);line-height:1.36;font-weight:800;letter-spacing:-.045em;outline:0;text-wrap:balance}.ask h2 label{all:unset}
+.ask-s{font-size:16px;color:var(--slate);margin-top:10px}.ask-b{margin-top:30px;min-height:300px}.ask .q-field{padding:0;border:0}.ask .q-top{margin:16px 0 0}
+.ask .qopts{grid-template-columns:1fr;gap:9px;margin-top:30px}.ask .qo{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font-size:17px;padding:16px 20px;min-height:60px;border-radius:18px;color:var(--ink-soft)}.ask .qo::after{content:"";box-sizing:border-box;width:22px;height:22px;border-radius:50%;border:2px solid #B0B8C1;flex:none}.ask .qo.on{color:var(--blue)}.ask .qo.on::after{border:7px solid var(--blue)}
+.ask :is(.q-prev,.q-mig){font-size:14.5px;margin-top:14px}
+.ask-left{list-style:none;margin-bottom:28px}.ask-left button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;font-size:16px;font-weight:600;color:var(--ink-soft);background:#F2F4F6;border-radius:16px;padding:15px 18px;margin-bottom:8px;min-height:54px}.ask-left button::after{content:"답하기";color:var(--blue);white-space:nowrap}
+/* 메인 */
+.home{font-size:17px;letter-spacing:-.02em}.home *{min-width:0}.home .w{max-width:1080px;margin:0 auto;padding:0 24px}.home h1,.home h2{font-weight:800;letter-spacing:-.045em;margin:0}
+.cta{background:var(--blue);color:#fff;font-weight:700;font-size:18px;letter-spacing:-.02em;border-radius:16px;padding:16px 28px;min-height:58px}.cta:hover{background:#1957C2}.topbar .cta{font-size:15px;padding:0 18px;min-height:44px;border-radius:12px;margin-left:4px}
+.hm-hero{padding:72px 0 96px}.hm-hero .w,.hm-rt{display:grid;grid-template-columns:1fr 1.02fr;gap:56px;align-items:center}.hm-hero h1{font-size:clamp(31px,3.9vw,50px);line-height:1.22;white-space:nowrap}.hm-lead{font-size:clamp(17px,1.8vw,21px);color:var(--slate);margin-top:20px}
+.hm-pick{margin-top:32px;display:grid;gap:9px}.hm-pick button{display:flex;justify-content:space-between;align-items:center;text-align:left;background:#F2F4F6;border-radius:18px;padding:18px 20px;font-size:18px;font-weight:600;letter-spacing:-.02em;color:var(--slate);min-height:62px}.hm-pick button::after{content:"";box-sizing:border-box;width:22px;height:22px;border-radius:50%;border:2px solid #B0B8C1;flex:none}.hm-pick button[aria-pressed=true]{background:var(--sky);color:var(--blue)}.hm-pick button[aria-pressed=true]::after{border:7px solid var(--blue)}
+.hm-ord{background:#F2F4F6;border-radius:32px;padding:30px}.hm-ord>p{font-weight:700;margin-bottom:16px;display:flex;justify-content:space-between;gap:12px}.hm-ord>p span{font-size:14px;font-weight:400;color:var(--slate-2)}.hm-ord ol{list-style:none}
+.hm-ord li{background:#fff;border-radius:20px;padding:19px 20px;display:grid;grid-template-columns:38px 1fr auto;gap:14px;align-items:center;margin-top:9px}.hm-ord li>i{width:38px;height:38px;border-radius:13px;background:var(--sky);color:var(--blue);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:18px}.hm-ord li b{display:block;font-size:18px;line-height:1.4}.hm-ord li span{font-size:14.5px;color:var(--slate-2)}.hm-ord li em{font-style:normal;font-size:14px;font-weight:700;white-space:nowrap}
+.hm-ord li:first-child{background:var(--blue);color:#fff;padding:26px 22px;align-items:start}.hm-ord li:first-child>i{background:#fff}.hm-ord li:first-child b{font-size:23px;letter-spacing:-.04em}.hm-ord li:first-child span{color:#EAF2FF}
+.hm-wk{grid-column:1/-1;background:#1957C2;border-radius:14px;padding:13px 16px;font-size:15px;line-height:1.75}.hm-wk strong{display:block;font-size:14px;color:#DCEAFF;font-weight:600}
+.hm-ord .later{background:none;border:2px dashed #C5CBD2;margin-top:18px;color:var(--slate-2)}.hm-ord .later>i{background:none;color:inherit}.hm-ord .cta{width:100%;margin-top:20px}
+.hm-band{background:var(--ink);color:#fff;padding:96px 0}.hm-band h2{font-size:clamp(30px,4.6vw,52px);line-height:1.32}.hm-band p{color:#B0B8C1;margin-top:20px;font-size:clamp(17px,1.8vw,20px)}
+.hm-fl{display:grid;grid-template-columns:1fr 70px 150px;align-items:center}.hm-fl ul{list-style:none;display:grid;gap:10px}.hm-fl li{background:#2B333E;border-radius:14px;height:50px;padding:0 16px;font-size:16px;font-weight:600;display:flex;align-items:center}.hm-fl svg{width:70px;height:230px;display:block}.hm-fl div{background:var(--blue);border-radius:26px;height:150px;display:grid;place-content:center;text-align:center;font-weight:800;font-size:23px;line-height:1.35;letter-spacing:-.04em}
+.hm-3{padding:96px 0}.hm-3 .w{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.hm-3 b{display:block;font-size:clamp(34px,4vw,46px);font-weight:800;letter-spacing:-.05em;color:var(--blue);line-height:1.25}.hm-3 h3{margin-top:12px;font-size:22px;line-height:1.4}.hm-3 p{color:var(--slate);margin-top:8px;font-size:16px}
+@media (prefers-reduced-motion:no-preference){.hm-ord li{animation:up .35s both cubic-bezier(.2,.8,.3,1);animation-delay:calc(var(--n)*60ms)}@keyframes up{from{transform:translateY(18px);opacity:0}}}
+/* 푸터 */
+.foot{background:#F2F4F6;border-top:1px solid var(--line);color:var(--slate-2);padding:44px 0 40px;font-size:14.5px}.foot-in{max-width:1080px;padding:0 24px;display:block;font-size:inherit}.ft{display:flex;justify-content:space-between;gap:32px}.fb{display:flex;align-items:center;gap:10px;align-self:start}.fb b{font-size:17px;color:var(--ink);white-space:nowrap}.fb img{width:30px;height:30px}
+.ft dl{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:6px 16px}.ft dd{color:var(--slate);font-weight:500;margin-right:20px}.ft a{color:inherit;text-decoration:none}.ft a:hover{text-decoration:underline}.fv{display:flex;justify-content:space-between;gap:24px;border-top:1px solid #D1D6DB;margin-top:28px;padding-top:20px;font-size:13.5px}.foot-ver{white-space:nowrap;color:var(--slate);font-weight:700}
+/* 사용법·지난 진단 */
+#dlg{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:#fff;color:var(--ink)}
+.gb{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:2}.gb div{max-width:760px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:17px}
+.gd{max-width:760px;margin:0 auto;padding:56px 24px 72px;font-size:17px;letter-spacing:-.02em}.gd h2{font-size:clamp(30px,4.4vw,42px);line-height:1.32;font-weight:800;letter-spacing:-.04em}.gd h3{font-size:25px;font-weight:800;letter-spacing:-.035em;margin:64px 0 18px}.gd ol,.gd ul{list-style:none}
+.go li{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}.go li:first-child{border:0}.go i{width:34px;height:34px;border-radius:12px;background:var(--sky);color:var(--blue);display:grid;place-items:center;font-style:normal;font-weight:800}.gd li b,.gd dt b{display:block;font-size:18px}.gd li span,.gd dd{color:var(--slate);font-size:16px}
+.gs{display:grid;grid-template-columns:50fr 25fr 25fr;gap:4px;text-align:center;font-weight:700;font-size:16px}.gs div{padding:14px 4px;border-radius:12px;line-height:1.4}.gs small{display:block;font-weight:500;font-size:14px}.g1{background:var(--red-soft);color:var(--red)}.g2{background:var(--amber-soft);color:var(--amber)}.g3{background:var(--green-soft);color:var(--green)}
+.gd dl{margin-top:22px}.gd dl div{padding:15px 0;border-top:1px solid var(--line)}.dd{border-radius:24px;padding:26px 28px}.dd li{padding:9px 0 9px 32px;position:relative}.dd li::before{position:absolute;left:0;top:9px;font-weight:800}.do{background:var(--sky)}.do li::before{content:"✓";color:var(--blue)}.dn{background:#FFF1F1}.dn li::before{content:"✕";color:var(--red)}.gd .dd b{font-size:17px}.gd>.cta{width:100%;margin-top:56px}
+.g-links{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;margin-top:14px}
+#dlg .rec-row{padding:18px 0;font-size:17px}#dlg .rec-row>div:first-child{flex:1 1 240px}#dlg .rec-act{display:flex;gap:8px}#dlg .field{margin:24px 0 8px}.rec-del{color:var(--slate);min-height:44px;padding:0 10px;font-size:15px;font-weight:600;border-radius:12px}.rec-del:hover{background:#F2F4F6}
+@media (max-width:760px){.home .w,.topbar-in,.stepper-in,.foot-in,.gb div{padding-left:20px;padding-right:20px}.topbar .cta{display:none}.hw{padding:0 10px}
+  .hm-hero{padding:36px 0 56px}.hm-hero .w,.hm-rt{grid-template-columns:1fr;gap:36px}.hm-ord{margin:0 -20px;border-radius:0;padding:28px 20px}.hm-ord li{padding:16px;gap:12px}.hm-ord li:first-child{padding:22px 16px}.hm-ord li:first-child b{font-size:20px}.hm-ord li>em{grid-column:2;margin-top:-6px;color:var(--blue)}.hm-ord li:first-child>em{color:#fff}.hm-ord .later>em{color:inherit}
+  .hm-band,.hm-3{padding:64px 0}.hm-3 .w{grid-template-columns:1fr}.hm-fl{grid-template-columns:1fr 36px 104px}.hm-fl svg{width:36px}.hm-fl div{font-size:19px;height:120px;border-radius:22px}.hm-fl li{font-size:15px;padding:0 13px}
+  .ft,.fv{flex-direction:column;gap:18px}.ft dl{grid-template-columns:64px 1fr}.ft dd{margin:0}.gd{padding:36px 20px 56px}.gd h3{margin-top:48px;font-size:23px}.dd{padding:20px}
+  .steps-in .hw{display:none}.main:not(.home-w){padding:20px 20px 60px}.result .card{padding:22px 18px}.card.fold{padding:18px}.ask-top{margin-bottom:26px}.rbar{top:64px}.qnav{top:64px}}
+@media (min-width:761px) and (max-width:960px){.hm-hero .w,.hm-rt{grid-template-columns:1fr;gap:40px}.hm-hero{padding-top:48px}.hm-pick{grid-template-columns:1fr 1fr}.fv{flex-direction:column;gap:10px}}
+@media (max-width:359px){.home-top .logo-txt{display:none}.hm-hero h1{font-size:28px}}
+}
 /* ===== PRINT ===== */
 @media print{
   @page{size:A4 portrait;margin:14mm 0}
@@ -530,7 +625,7 @@ button.logo{background:none;border:0;padding:0;text-align:left;cursor:pointer;co
     <div class="topbar-in">
       <button class="logo" onclick="goHome()" aria-label="홈으로">
         <span class="logo-mark logo-img"><img id="hdrLogo" alt="" /></span>
-        <span class="logo-txt"><b>그로스벤처스</b><span>AI/DX 진단 워크벤치</span></span>
+        <span class="logo-txt"><b>그로스벤처스</b></span>
       </button>
       <input type="file" id="importFile" accept="application/json,.json" style="display:none" aria-label="진단 데이터 파일" onchange="importData(this)">
       <div class="topbar-right" id="topRight"></div>
@@ -548,10 +643,10 @@ button.logo{background:none;border:0;padding:0;text-align:left;cursor:pointer;co
   <!-- FOOTER -->
   <footer class="foot no-print">
     <div class="foot-in" id="footInfo"></div>
-    <div class="foot-disc">생성된 분석은 입력 정보를 정리한 초안입니다. 최종 결과보고서는 컨설턴트의 검토와 확정을 거쳐 제공합니다.</div>
   </footer>
 </div>
 
+<dialog id="dlg" class="no-print" aria-labelledby="dlgT"><div id="dlgIn"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -566,6 +661,8 @@ const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB5CAYAAADyOOV3
 let STEP = -1; // -1: 홈, 0~2: 진단 단계
 const STEPS = ["기업 정보","현황 진단","결과와 보고서"];
 let RTAB = 6; // 보고서 탭(6: 1페이지 요약, 0: 전체 보고서, 5: 내부 메모)
+let ASK="", ALL=false; // 현황 진단: 지금 보는 질문, 전체 보기 여부
+let DLG="", _pre=""; // 열린 창(guide: 사용법, past: 지난 진단), 메인에서 고른 고민
 let EDIT = false; // 보고서 인라인 편집 모드
 
 /* ============================================================
@@ -574,7 +671,7 @@ let EDIT = false; // 보고서 인라인 편집 모드
 const TOOL_META = {
   toolId: "BCN-DIA-AIDX-001",
   toolName: "BECONIC AI/DX 진단 워크벤치",
-  toolVersion: "1.9.1",
+  toolVersion: "2.0.0",
   schemaVersion: "1.5.0",
   questionVersion: "3.0.0",
   algorithmVersion: "3.1.0",
@@ -634,7 +731,7 @@ function newState(){ return {
 }; }
 const S = newState();
 /* 진단 전체 교체 — 앞 기업의 문구·ID·검토상태가 남지 않도록 항상 통째로 바꾼다 */
-function setState(n){ _memoKeep.clear(); FOLD.inner=false; FOLD.pub=!!n.diag.pub.kind; ["basic","diag","report","meta"].forEach(k=>{ S[k]=n[k]; }); VIEW=0; }
+function setState(n){ _memoKeep.clear(); FOLD.inner=false; FOLD.pub=!!n.diag.pub.kind; ["basic","diag","report","meta"].forEach(k=>{ S[k]=n[k]; }); VIEW=0; ASK=""; _pre=""; }
 
 /* 업태 유형 (복수 선택 — 공통 + 선택 업태별 항목 누적) */
 const SECTORS=["소매·외식","제조","서비스","유통·도매","수출","1차산업","IT·소프트웨어","지식서비스"];
@@ -919,7 +1016,7 @@ function aiPrompt(t){
 }
 async function copyPrompt(key){
   const x=analyze().priorityOrder.find(y=>y.task.key===key); if(!x) return;
-  try{ await navigator.clipboard.writeText(aiPrompt(x.task)); toast("AI 지시문을 복사했습니다. 고객 정보는 넣지 마세요"); }
+  try{ await navigator.clipboard.writeText(aiPrompt(x.task)); toast("AI 지시문을 복사했어요. 고객 정보는 넣지 마세요"); }
   catch(e){ const el=document.getElementById("pr-"+key); if(el){ const g=getSelection(), a=document.createRange(); a.selectNodeContents(el); g.removeAllRanges(); g.addRange(a); } toast("복사할 수 없어 글을 선택해 뒀습니다"); }
 }
 function kitHtml(t,copy){
@@ -980,7 +1077,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* 조사 자동 선택: 한글로 끝나지 않으면 병기 */
 function josa(w,a,b){ const c=String(w).trim().slice(-1).charCodeAt(0); return w+((c>=0xAC00&&c<=0xD7A3)?((c-0xAC00)%28?a:b):`${a}(${b})`); }
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
+function toast(m){const t=$("#toast");(DLG?$("#dlg"):document.body).append(t);t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
 function filled(v){return v && String(v).trim().length>0;}
 const NA = '<span class="lvl na">추가 확인 필요</span>';
 
@@ -1573,13 +1670,14 @@ function loadSample(){
     budgetAmt:"월 10만원 미만", expert:"가능", note:"POS 매출 데이터는 쌓이지만 단골 정보는 대표의 기억과 메모에 의존. 인스타그램은 비정기 게시.",
     riskPub:"고객 데이터 수집 시 개인정보 동의 방식 미정립" });
   S.meta.sample=true; STEP=2; render(); window.scrollTo(0,0);
-  toast("가상 기업 샘플입니다. 저장되지 않습니다");
+  toast("가상 기업 샘플이에요. 저장되지 않아요");
 }
 
-function newDiagnosis(name){
+function newDiagnosis(name,problem){
   flushSave(); setState(newState()); if(name) S.basic.name=name;
+  if(problem){ S.basic.problems=[problem]; S.basic.problemRank=[problem,"",""]; _pre=problem; }
   EDIT=false; RTAB=ONE; STEP=0; render(); window.scrollTo(0,0);
-  toast("새 진단을 시작합니다. 이전 진단은 홈에 있습니다");
+  if(problem) toast("고른 고민을 1순위로 넣어 뒀어요");
 }
 /* 기업명을 다른 이름으로 바꾸면 새 진단인지 확인 */
 let _nameAtFocus="";
@@ -1593,7 +1691,7 @@ function nameChanged(el){
 
 /* ============ 렌더링은 3부에서 ============ */
 
-/* ---------- 홈: 새 진단, 이어서 하기, 진단 목록 ---------- */
+/* ---------- 메인: 고민 고르기 ---------- */
 const HOME=-1, ONE=6; // ONE: 보고서의 1페이지 요약 탭
 function goHome(){
   flushSave(); EDIT=false;
@@ -1602,7 +1700,6 @@ function goHome(){
 }
 /* 남은 필수 입력이 있는 단계, 없으면 결과 화면 */
 function resumeStep(){ const x=blockers(2); return x?x.step:2; }
-function resume(){ STEP=resumeStep(); VIEW=0; render(); window.scrollTo(0,0); }
 function nextCheck(p){
   const d=p.report&&p.report.date, q=p.diag&&p.diag.q||{};
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||Object.values(q).filter(Boolean).length<2) return "";
@@ -1610,48 +1707,90 @@ function nextCheck(p){
   return i<0?`${RULES.phases[RULES.phases.length-1]}일 점검일 지남`:`${RULES.phases[i]}일 점검일 ${addDays(d,RULES.phases[i])}`;
 }
 function filterRecords(v){ const k=v.trim().toLowerCase(); document.querySelectorAll(".rec-row").forEach(e=>{ e.hidden=!!k&&!e.dataset.name.toLowerCase().includes(k); }); }
+/* 메인의 순서 예시는 샘플 기업의 답에 고민만 바꿔 넣은 실제 진단 결과다. 문항·산식·과제를 고치면 시험(메인)이 어긋난 곳을 알려 준다 */
+const PICK=(()=>{
+  const A=["매출 기록표 하나로 통일","매출을 합계로만 볼 수 있어서",0], B=["단골·거래처 명단 한 장으로 정리","단골을 기억으로 짐작하고 있어서",0], C=["자주 쓰는 문서 3종 양식 만들기","순서를 말로만 정해 둬서",0], D=["주력 채널 1개 꾸준히 운영","홍보를 생각날 때만 하고 있어서",1];
+  return [
+    {t:"단골이 다시 안 와요",p:"재방문 부족",o:[A,B]},
+    {t:"반복되는 일이 너무 많아요",p:"업무 비효율",o:[A,C,D]},
+    {t:"새 손님이 없어요",p:"신규고객 부족",o:[A,B,D]},
+    {t:"일할 사람이 부족해요",p:"인력 부족",o:[A,C,D]}];
+})();
+let PICKED=0;
+function pick(i){ PICKED=i; document.querySelectorAll(".hm-pick button").forEach((b,j)=>b.setAttribute("aria-pressed",i===j)); $("#hmOrd").innerHTML=orderHtml(); }
+function orderHtml(){
+  const due=i=>{ const [,m,d]=addDays(kstDate(),RULES.phases[i]).split("-"); return `${+m}월 ${+d}일까지`; };
+  return PICK[PICKED].o.map(([t,w,p],n)=>`<li style="--n:${n}"><i>${n+1}</i><div><b>${t}</b><span>${w}</span></div><em>${due(p)}</em>${n?"":`<div class="hm-wk"><strong>첫 주에 할 일</strong>5칸 기록표 만들기 → 적을 사람과 시각 정하기 → 어제 매출부터 적기</div>`}</li>`).join("")
+    +`<li class="later" style="--n:4"><i>…</i><div><b>새 AI 도구 결제</b><span>기록이 쌓인 다음에</span></div><em>나중에</em></li>`;
+}
 function screenHome(){
-  const list=Object.entries(readStore().items).filter(([,p])=>p&&typeof p==="object"&&p.basic&&typeof p.basic==="object").sort((a,b)=>String(b[1].savedAt).localeCompare(String(a[1].savedAt)));
-  const cur=hasContent()&&readStore().items[S.report.diagnosisId];
-  return `<div class="panel home">
-    <h1>AI/DX 진단</h1>
-    <p class="panel-sub">상담하면서 답을 고르면 실행 과제와 고객용 보고서가 만들어집니다.</p>
-    <div class="home-act">
-      <button class="btn btn-green" onclick="newDiagnosis()">새 진단 시작</button>
-      ${cur?`<button class="btn btn-ghost" onclick="resume()">이어서 하기: ${esc(S.basic.name||"이름 없음")}</button>`:""}
-    </div>
-    <div class="card"><div class="card-title"><span class="dot"></span>진단 목록<span class="hint">${list.length}건</span></div>
-      ${list.length>5?`<div class="field"><input type="text" aria-label="기업명으로 찾기" placeholder="기업명으로 찾기" oninput="filterRecords(this.value)"></div>`:""}
-      ${list.length?list.map(([id,p])=>{ const nm=String(p.basic&&p.basic.name||"이름 없음"), nc=nextCheck(p);
-        return `<div class="rec-row" data-name="${esc(nm)}"><div><b>${esc(nm)}</b><div class="tiny">진단일 ${esc(p.report&&p.report.date)}${nc?" · "+nc:""}</div></div><button class="btn btn-ghost" data-id="${esc(id)}" onclick="openRecord(this.dataset.id)">열기</button><button class="btn btn-ghost" data-id="${esc(id)}" onclick="rediagnose(this.dataset.id)" title="기업 정보를 이어받아 다시 진단하고 지난 결과와 비교">재진단</button><button class="btn btn-ghost" data-id="${esc(id)}" onclick="deleteRecord(this.dataset.id)">삭제</button></div>`; }).join(""):`<p class="muted">저장된 진단이 없습니다.</p>`}
-      <p class="tiny" style="margin-top:14px">진단은 이 브라우저에만 저장됩니다. 브라우저 기록을 지우면 함께 사라지니 중요한 진단은 보고서 보기의 ‘보관용 기능’에서 보관하세요.</p>
-    </div>
-    <div class="home-sub"><button onclick="document.getElementById('importFile').click()">내보낸 파일 불러오기</button><button onclick="loadSample()">샘플로 둘러보기</button></div>
+  return `<div class="home">
+  <section class="hm-hero"><div class="w"><div><h1>AX/DX 할 일은 많은데<br>뭐부터 해야 할까요?</h1><p class="hm-lead">요즘 가장 큰 고민을 골라보세요.<br>AI·디지털 전환, 할 일의 순서를 정해드려요.</p>
+    <div class="hm-pick" role="group" aria-label="요즘 가장 큰 고민">${PICK.map((x,i)=>`<button aria-pressed="${i===PICKED}" onclick="pick(${i})">${x.t}</button>`).join("")}</div></div>
+    <div class="hm-ord"><p>이 순서로 하세요<span>샘플 기업 기준</span></p><ol id="hmOrd" aria-live="polite">${orderHtml()}</ol><button class="cta" onclick="newDiagnosis('',PICK[PICKED].p)">우리 회사 순서 정하기</button></div></div></section>
+  <section class="hm-band"><div class="w hm-rt"><div><h2>고민은 달라도<br>첫걸음은 기록이었어요</h2><p>기록이 흩어진 샘플 기업은 네 고민 모두 기록 모으기가 1번이었어요. 자료가 없으면 비싼 AI를 사도 쓸 수 없으니까요.</p></div>
+    <div class="hm-fl"><ul><li>단골이 안 와요</li><li>일이 너무 많아요</li><li>새 손님이 없어요</li><li>사람이 부족해요</li></ul><svg viewBox="0 0 70 230" preserveAspectRatio="none" fill="none" stroke="#6B9BEF" stroke-width="2.5" aria-hidden="true"><path d="M4 25C45 25 30 115 70 115M4 85C40 85 35 115 70 115M4 145C40 145 35 115 70 115M4 205C45 205 30 115 70 115"/></svg><div>기록부터<br>모으기</div></div></div></section>
+  <section class="hm-3"><div class="w"><div><b>질문 ${QS.length}개</b><h3>답에서 이유를 찾아요</h3><p>왜 이 일이 먼저인지 직접 고른 답으로 설명해요.</p></div><div><b>감당할 만큼</b><h3>인력과 예산에 맞춰요</h3><p>직원 1~4명이면 새 과제는 한 번에 2개까지만 권해요.</p></div><div><b>90일</b><h3>멈출 때도 정해둬요</h3><p>계속할지, 고칠지, 멈출지 기준을 미리 드려요.</p></div></div></section>
   </div>`;
 }
+
+/* ---------- 창: 진단툴 사용법, 지난 진단 ---------- */
+const GUIDE=`<h2 id="dlgT">답을 고르면<br>할 일의 순서가 나와요</h2>
+<h3>진단 방법</h3><ol class="go"><li><i>1</i><div><b>기업 정보를 적어요</b><span>기업명, 기업 유형, 핵심 문제만 적으면 다음으로 갈 수 있어요.</span></div></li><li><i>2</i><div><b>질문 13개에 답해요</b><span>‘이렇게 하고 싶다’ 말고 지금 하는 그대로 고르세요. 모르면 ‘모름’을 골라도 돼요.</span></div></li><li><i>3</i><div><b>결과와 보고서를 확인해요</b><span>결과 요약, 실행 계획, 보고서 순서로 보고 PDF로 저장해요.</span></div></li></ol>
+<h3>결과 해석</h3><div class="gs"><div class="g1">개선 필요<small>0~49점</small></div><div class="g2">보통<small>50~74점</small></div><div class="g3">우수<small>75점 이상</small></div></div>
+<dl><div><dt><b>영역별 점수</b></dt><dd>업무흐름, 데이터, 고객, AI 활용, 성과, 실행 준비도를 따로 봐요. 다른 회사와 비교한 순위가 아니에요.</dd></div><div><dt><b>측정 불가</b></dt><dd>0점이 아니라 답이 부족하다는 뜻이에요. 질문에 더 답하면 점수가 나와요.</dd></div><div><dt><b>근거 충실도</b></dt><dd>답을 얼마나 채우고 확인했는지 보여줘요. 낮으면 자료를 보고 다시 답해 주세요.</dd></div><div><dt><b>예상 점수</b></dt><dd>계획을 모두 마쳤을 때 다시 계산한 점수예요. 매출이 오른다는 약속은 아니에요.</dd></div></dl>
+<h3>활용법</h3><ol class="go"><li><i>1</i><div><b>첫 회의에는 1페이지 요약</b><span>결론과 먼저 할 일을 함께 보고 담당자와 기한을 정하세요.</span></div></li><li><i>2</i><div><b>첫 주에는 실행 계획</b><span>첫 주에 할 일부터 하고, AI 지시문은 복사해서 쓰세요.</span></div></li><li><i>3</i><div><b>30·90·180일에는 다시 진단</b><span>지난 점수와 비교하고 계속할지, 고칠지, 멈출지 정하세요.</span></div></li></ol>
+<h3>해야 할 것</h3><ul class="dd do"><li><b>실제 자료를 보면서 답하기</b><span>매출표나 예약 기록을 옆에 두면 정확해져요.</span></li><li><b>시작하기 전 숫자 적어두기</b><span>지금 걸리는 시간과 건수가 있어야 나중에 비교할 수 있어요.</span></li><li><b>1번 과제부터 시작하기</b><span>정해진 순서대로 하고, 완료 기준을 채웠는지 확인하세요.</span></li><li><b>중요한 진단은 PDF로 보관하기</b><span>내용은 이 브라우저에만 저장돼서 기록을 지우면 사라져요.</span></li></ul>
+<h3>하지 말 것</h3><ul class="dd dn"><li><b>점수를 높이려고 좋게 답하지 않기</b><span>꼭 필요한 과제가 빠질 수 있어요.</span></li><li><b>과제를 한꺼번에 시작하지 않기</b><span>권한 개수만큼만 시작해야 끝까지 갈 수 있어요.</span></li><li><b>AI에 고객 정보 넣지 않기</b><span>이름, 연락처, 계약 내용, 비밀번호는 빼고 쓰세요.</span></li><li><b>결과만 보고 큰돈 쓰지 않기</b><span>투자나 계약, 지원사업 신청 전에는 전문가와 공고문을 확인하세요.</span></li></ul>`;
+function records(){ return Object.entries(readStore().items).filter(([,p])=>p&&typeof p==="object"&&p.basic&&typeof p.basic==="object").sort((a,b)=>String(b[1].savedAt).localeCompare(String(a[1].savedAt))); }
+function pastHtml(){
+  const list=records();
+  return `<h2 id="dlgT">지난 진단</h2><p class="ask-s">이 브라우저에만 저장돼요. 브라우저 기록을 지우면 함께 사라지니 중요한 진단은 PDF로 보관하세요.</p>
+    ${list.length>5?`<div class="field"><input type="text" aria-label="기업명으로 찾기" placeholder="기업명으로 찾기" oninput="filterRecords(this.value)"></div>`:""}
+    ${list.map(([id,p])=>{ const nm=String(p.basic.name||"이름 없음"), nc=nextCheck(p), f=n=>`data-id="${esc(id)}" onclick="${n}(this.dataset.id)"`;
+      return `<div class="rec-row" data-name="${esc(nm)}"><div><b>${esc(nm)}</b><div class="tiny">진단일 ${esc(p.report&&p.report.date)}${nc?" · "+nc:""}</div></div><div class="rec-act"><button class="btn btn-green" ${f("openRecord")}>열기</button><button class="btn btn-ghost" ${f("rediagnose")} title="기업 정보를 이어받아 다시 진단하고 지난 결과와 비교">재진단</button><button class="rec-del" ${f("deleteRecord")}>삭제</button></div></div>`; }).join("")}
+    <div class="g-links"><button class="hw" onclick="document.getElementById('importFile').click()">내보낸 파일 불러오기</button></div>`;
+}
+function fillDlg(){
+  $("#dlgIn").innerHTML=`<div class="gb"><div>${DLG==="past"?"지난 진단":"진단툴 사용법"}<button class="hw" onclick="closeDlg()">닫기</button></div></div><div class="gd">${DLG==="past"?pastHtml():GUIDE+`${STEP===HOME?`<button class="cta" onclick="newDiagnosis()">진단 시작하기</button><div class="g-links"><button class="hw" onclick="loadSample()">샘플 결과 보기</button><button class="hw" onclick="document.getElementById('importFile').click()">내보낸 파일 불러오기</button></div>`:""}`}</div>`;
+}
+/* 창을 열면 기록을 하나 쌓아 휴대폰의 뒤로 가기로도 닫히게 한다 */
+function openDlg(k){ DLG=k; fillDlg(); $("#dlg").showModal(); $("#dlg").scrollTop=0; document.body.style.overflow="hidden"; history.pushState({...history.state,dlg:k},""); }
+function closeDlg(){ if(history.state&&history.state.dlg) history.back(); else hideDlg(); }
+function hideDlg(){ DLG=""; document.body.append($("#toast")); if($("#dlg").open) $("#dlg").close(); $("#dlgIn").innerHTML=""; document.body.style.overflow=""; }
 /* 상단 표시: 지금 보는 기업과 저장 상태 */
 let _saveOk=true;
 function renderTop(){
   const home=STEP===HOME;
-  $("#topRight").innerHTML=home?"":`<div class="now"><b>${esc(S.meta.sample?"샘플 기업":S.basic.name||"새 진단")}</b><span class="${_saveOk?"":"bad"}">${S.meta.sample?"저장 안 함":!_saveOk?"저장 실패":hasContent()?"자동 저장됨":"입력 전"}</span></div><button class="btn btn-ghost" onclick="goHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/></svg>홈</button>`;
+  let past=0; try{ past=home?records().length:0; }catch(e){} // 기록을 못 읽어도 상단은 그린다
+  const how=`<button class="hw" onclick="openDlg('guide')">진단툴 사용법</button>`;
+  $(".topbar").classList.toggle("home-top",home); $("#topRight").classList.toggle("steps-in",!home);
+  $("#topRight").innerHTML=home?`${past?`<button class="hw" onclick="openDlg('past')">지난 진단</button>`:""}${how}<button class="cta" onclick="newDiagnosis()">진단 시작하기</button>`
+    :`<div class="now"><b>${esc(S.meta.sample?"샘플 기업":S.basic.name||"새 진단")}</b><span class="${_saveOk?"":"bad"}">${S.meta.sample?"저장 안 함":!_saveOk?"저장 실패":hasContent()?"자동 저장됨":"입력 전"}</span></div>${how}<button class="btn btn-ghost" onclick="goHome()">홈</button>`;
   $("#stepperNav").hidden=home;
 }
 /* 브라우저·휴대폰의 뒤로 가기가 툴을 벗어나지 않고 이전 화면으로 가게 한다 */
-function syncHistory(){ const h=history.state, n={step:STEP,view:STEP===2?VIEW:0}; if(!h||h.step===undefined) history.replaceState(n,""); else if(h.step!==n.step||(h.view||0)!==n.view) history.pushState(n,""); }
+function syncHistory(){
+  const h=history.state, n={step:STEP,view:STEP===2?VIEW:0,ask:STEP===1&&!ALL?ASK:""};
+  if(!h||h.step===undefined||h.dlg) history.replaceState(n,""); // 창에서 다른 화면으로 가면 창 기록을 그 화면으로 바꾼다
+  else if(h.step!==n.step||(h.view||0)!==n.view||(h.ask||"")!==n.ask) history.pushState(n,"");
+}
 const viewOf=h=>h.step===3?REPORT:VIEWS[h.view]?h.view:0; // v1.8의 4단계는 보고서 보기로 연다
 window.addEventListener("popstate",e=>{
+  if(DLG){ hideDlg(); return; }
   if(!e.state||e.state.step===undefined) return;
   const s=Math.min(e.state.step,2); VIEW=s===2?viewOf(e.state):0;
   flushSave(); EDIT=false;
   if(s===HOME){ goHome(); return; }
-  const x=blockers(s); STEP=x?x.step:s;
-  if(x) history.replaceState({step:STEP,view:0},"");
+  const x=blockers(s); STEP=x?x.step:s; clearTimeout(_adv); if(STEP===1&&e.state.ask){ ALL=false; ASK=e.state.ask; }
+  if(x||(STEP===1&&ALL)) history.replaceState({step:STEP,view:0,ask:""},"");
   render(); window.scrollTo(0,0);
 });
 
 /* ---------- 스텝퍼 ---------- */
 function renderFooter(){
-  $("#footInfo").innerHTML=`<b>${COMPANY.name}</b><span>${COMPANY.addr}</span><span>${COMPANY.tel}</span><span>${COMPANY.mail}</span><span>${COMPANY.web}</span><span class="foot-ver">버전 ${TOOL_META.toolVersion} · 업데이트 ${TOOL_META.lastUpdated}</span>`;
+  $("#footInfo").innerHTML=`<div class="ft"><div class="fb"><img src="${LOGO}" alt=""><b>${COMPANY.name}</b></div><dl><dt>주소</dt><dd>${COMPANY.addr}</dd><dt>전화</dt><dd><a href="tel:${COMPANY.tel}">${COMPANY.tel}</a></dd><dt>이메일</dt><dd><a href="mailto:${COMPANY.mail}">${COMPANY.mail}</a></dd><dt>홈페이지</dt><dd><a href="https://${COMPANY.web}" target="_blank" rel="noopener">${COMPANY.web}</a></dd></dl></div>
+    <div class="fv"><span>진단 결과는 입력한 답을 정리한 초안이며, 컨설턴트 검토를 거쳐 확정해요. 입력 내용은 이 브라우저에만 저장돼요.</span><span class="foot-ver">버전 ${TOOL_META.toolVersion} · 업데이트 ${TOOL_META.lastUpdated}</span></div>`;
 }
 function renderStepper(){
   $("#stepper").innerHTML = STEPS.map((s,i)=>{
@@ -1675,8 +1814,12 @@ function showNeed(x){
 }
 function goStep(i){
   const x=blockers(i);
-  if(x){ if(STEP!==x.step){ STEP=x.step; render(); window.scrollTo(0,0); } toast("먼저 입력하세요: "+x.items.join(", ")); showNeed(x); return; }
-  STEP=i; VIEW=0; render(); window.scrollTo(0,0);
+  if(x){
+    const a=x.step===1&&!ALL?askStart():ASK;
+    if(STEP!==x.step||a!==ASK){ STEP=x.step; ASK=a; render(); window.scrollTo(0,0); }
+    toast("먼저 입력해 주세요: "+x.items.join(", ")); showNeed(x); return;
+  }
+  STEP=i; VIEW=0; if(i===1) ASK=askStart(); render(); window.scrollTo(0,0);
 }
 
 /* ---------- 입력 바인딩 ---------- */
@@ -1694,13 +1837,14 @@ function area(scope,key,ph){ return `<textarea placeholder="${ph||''}" ${bind(sc
 
 /* ---------- 화면 1: 기업 기본정보 ---------- */
 function screenBasic(){
+  const moreN=["industry","biztype","product","customer","channel"].filter(k=>filled(S.basic[k])).length;
   const probChips = PROBLEM_OPTS.map(p=>
     `<button class="chip ${S.basic.problems.includes(p)?'on':''}" onclick="toggleProblem('${p}')">${p}</button>`).join("");
-  return `<div class="panel" style="grid-column:1/-1;max-width:880px;margin:0 auto;width:100%">
-    <div class="panel-head"><span class="badge-step">STEP 1</span><h2>기업 정보</h2></div>
-    <p class="panel-sub">상담 전에 아는 내용을 먼저 적고, 나머지는 상담하면서 채우세요. 입력한 내용은 자동으로 저장됩니다.</p>
+  return `<div class="panel" style="grid-column:1/-1;width:100%">
+    <div class="panel-head"><h2>어떤 회사인가요?</h2></div>
+    <p class="panel-sub">기업명, 기업 유형, 가장 큰 문제만 적으면 시작할 수 있어요.</p>
 
-    ${S.report.prev?`<div class="alert alert-ink" style="margin-bottom:16px"><span><b>${esc(S.report.prev.date)} 진단에 이은 재진단입니다.</b> 바뀐 기업 정보와 문제를 고친 뒤 문항에 새로 답하세요. 결과 화면에서 지난 점수와 비교해 드립니다.</span></div>`:""}
+    ${S.report.prev?`<div class="alert alert-ink" style="margin-bottom:16px"><span><b>${esc(S.report.prev.date)} 진단에 이은 재진단이에요.</b> 바뀐 기업 정보와 문제를 고친 뒤 질문에 새로 답해 주세요. 결과 화면에서 지난 점수와 비교해 드려요.</span></div>`:""}
     <div class="card">
       <div class="card-title"><span class="dot"></span>기본 정보<span class="hint">* 필수</span></div>
       <div class="grid2">
@@ -1709,6 +1853,21 @@ function screenBasic(){
       </div>
       <p class="tiny" style="margin:-8px 0 18px">소상인: 상업·서비스업 / 소공인: 제조·가공업(상시 10인 미만) / 소기업: 소상공인 초과~매출 기준 소기업 / 중소기업: 중기업 규모</p>
       <div class="grid2">
+        <div class="field"><label>인력 규모</label>${sel("basic","staff",OPT.staff)}</div>
+        <div class="field"><label>매출 구간</label>${sel("basic","revenue",OPT.revenue)}</div>
+      </div>
+      <p class="tiny">인력 규모를 고르면 감당할 만큼만 과제를 정해드려요.</p>
+    </div>
+
+    <div class="card" data-need="핵심 문제">
+      <div class="card-title"><span class="dot"></span>지금 가장 큰 문제<span class="req">*</span><span class="hint">여러 개 선택 가능</span></div>
+      <div class="chips">${probChips}</div>
+      ${S.basic.problems.length>1?`<div class="rank-row">${[0,1,2].slice(0,S.basic.problems.length).map(i=>`<div class="field" style="margin:0"><label>핵심 문제 ${i+1}순위</label><select onchange="setRank(${i},this.value)"><option value="">선택</option>${PROBLEM_OPTS.filter(p=>S.basic.problems.includes(p)).map(p=>`<option ${S.basic.problemRank[i]===p?"selected":""}>${p}</option>`).join("")}</select></div>`).join("")}</div><p class="tiny" style="margin-top:8px">사업에 영향이 큰 순서로 골라 주세요. 보고서의 핵심 문제도 이 순서로 나와요.</p>`:""}
+      ${S.basic.problems.includes("기타")?`<div class="field" data-need="기타 문제 내용" style="margin-top:14px"><label>기타 — 직접 입력<span class="req">*</span></label>${txt("basic","problemEtc","구체적인 문제 상황을 입력하세요 (진단·분석·보고서에 반영됩니다)")}</div>`:""}
+    </div>
+
+    ${fold("more","더 자세히 적기",moreN?`${moreN}개 작성함`:"선택 입력",`
+      <div class="grid2">
         <div class="field"><label>업종</label>${txt("basic","industry","예) 음식·카페")}</div>
         <div class="field"><label>세부 업태</label>${txt("basic","biztype","예) 외식 소매")}</div>
       </div>
@@ -1716,24 +1875,11 @@ function screenBasic(){
         <div class="field"><label>주요 제품 또는 서비스</label>${txt("basic","product","예) 수제 디저트·브런치")}</div>
         <div class="field"><label>주요 고객층</label>${txt("basic","customer","예) 인근 직장인·가족 단위")}</div>
       </div>
-      <div class="grid3">
-        <div class="field"><label>주요 판매 채널</label>${txt("basic","channel","예) 매장, 배달앱")}</div>
-        <div class="field"><label>매출 구간</label>${sel("basic","revenue",OPT.revenue)}</div>
-        <div class="field"><label>인력 규모</label>${sel("basic","staff",OPT.staff)}</div>
-      </div>
-    </div>
-
-    <div class="card" data-need="핵심 문제">
-      <div class="card-title"><span class="dot"></span>지금 가장 큰 문제<span class="req">*</span><span class="hint">여러 개 선택 가능</span></div>
-      <div class="chips">${probChips}</div>
-      ${S.basic.problems.length>1?`<div class="rank-row">${[0,1,2].slice(0,S.basic.problems.length).map(i=>`<div class="field" style="margin:0"><label>핵심 문제 ${i+1}순위</label><select onchange="setRank(${i},this.value)"><option value="">선택</option>${PROBLEM_OPTS.filter(p=>S.basic.problems.includes(p)).map(p=>`<option ${S.basic.problemRank[i]===p?"selected":""}>${p}</option>`).join("")}</select></div>`).join("")}</div><p class="tiny" style="margin-top:8px">사업에 미치는 영향이 큰 순서로 고르세요. 보고서의 핵심 문제 3개가 이 순서로 나옵니다.</p>`:""}
-      ${S.basic.problems.includes("기타")?`<div class="field" data-need="기타 문제 내용" style="margin-top:14px"><label>기타 — 직접 입력<span class="req">*</span></label>${txt("basic","problemEtc","구체적인 문제 상황을 입력하세요 (진단·분석·보고서에 반영됩니다)")}</div>`:""}
-    </div>
+      <div class="field"><label>주요 판매 채널</label>${txt("basic","channel","예) 매장, 배달앱")}</div>`)}
 
     <div class="nav-row">
       <button class="btn btn-ghost" onclick="goHome()">홈으로</button>
-      <button class="btn btn-green" onclick="goStep(1)">
-        다음: 현황 진단</button>
+      <button class="btn btn-green" onclick="goStep(1)">다음: 현황 진단</button>
     </div>
   </div>`;
 }
@@ -1782,7 +1928,12 @@ function toggleChkIdx(key,idx){
 
 /* ---------- 행동 기준 문항 ---------- */
 const dropHidden=d=>{ d.migrated=d.migrated.filter(k=>applies(QMAP[k],d.q)); }; // 숨은 문항은 확인을 요청하지 않는다
-function setQ(k,v){ S.diag.q[k]=S.diag.q[k]===v?"":v; S.diag.migrated=S.diag.migrated.filter(x=>x!==k); dropHidden(S.diag); render(); }
+function setQ(k,v){
+  const one=!ALL&&STEP===1;
+  S.diag.q[k]=S.diag.q[k]===v&&!one?"":v; S.diag.migrated=S.diag.migrated.filter(x=>x!==k); dropHidden(S.diag); render();
+  // 하나씩 볼 때는 답을 고르면 다음으로 넘긴다. 확인 방법을 함께 적는 중이면 기다린다
+  clearTimeout(_adv); if(one&&!FOLD.ev) _adv=setTimeout(()=>{ if(!ALL&&STEP===1&&ASK===k&&!DLG) askStep(1); },300);
+}
 function confirmQ(k){ S.diag.migrated=S.diag.migrated.filter(x=>x!==k); render(); }
 /* 문항 진행 상황 — 해당하는 문항만 세고, 영역으로 바로 이동 */
 const answered=q=>filled(S.diag.q[q.k]);
@@ -1793,36 +1944,98 @@ function qNav(){
 function jumpTo(id){ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:"smooth",block:"start"}); }
 function qLeft(){
   const l=QS.filter(q=>applies(q)&&!answered(q));
-  return l.length?`<div class="alert alert-ink left-note"><span>아직 답하지 않은 문항이 <b>${l.length}개</b> 있습니다. 그대로 진행해도 되지만, 답이 부족한 영역은 점수가 나오지 않습니다.</span><button class="btn btn-ghost" onclick="jumpTo('q-${l[0].k}')">빠진 문항으로</button></div>`:"";
+  return l.length?`<div class="alert alert-ink left-note"><span>아직 답하지 않은 질문이 <b>${l.length}개</b> 있어요. 이대로 진행해도 되지만, 답이 부족한 영역은 점수가 나오지 않아요.</span><button class="btn btn-ghost" onclick="jumpTo('q-${l[0].k}')">빠진 질문으로</button></div>`:"";
 }
-function qFields(dom){
-  return QS.filter(q=>q.dom===dom).map(q0=>{
+function qFields(dom){ return QS.filter(q=>q.dom===dom).map(q=>qField(q)).join(""); }
+function qField(q0,one){
     const q=qv(q0);
     if(!applies(q)) return `<div class="q-skip" id="q-${q.k}">${q.why}</div>`;
     const v=S.diag.q[q.k]||"", mig=S.diag.migrated.includes(q.k), pv=S.report.prev&&S.report.prev.q[q.k];
     const evSel=FOLD.ev||S.diag.ev[q.k]?`<select aria-label="${q.t} 확인 방법" onchange="S.diag.ev['${q.k}']=this.value;scheduleSave()"><option value="">확인: 전체와 같음</option>${Object.entries(EVIDENCE_LEVELS).map(([k,e])=>`<option value="${k}" ${S.diag.ev[q.k]===k?"selected":""}>확인: ${k} ${e.label}</option>`).join("")}</select>`:"";
-    return `<div class="field q-field" id="q-${q.k}"><div class="q-top"><label>${q.t}</label>${evSel}</div>${q.ex?`<div class="q-ex">예) ${q.ex}</div>`:""}
+    const head=one?`<h2 id="askT" tabindex="-1"><label>${q.t}</label></h2>${q.ex?`<p class="ask-s">예) ${q.ex}</p>`:""}${evSel?`<div class="q-top">${evSel}</div>`:""}`:`<div class="q-top"><label>${q.t}</label>${evSel}</div>${q.ex?`<div class="q-ex">예) ${q.ex}</div>`:""}`;
+    return `<div class="field q-field" id="q-${q.k}">${head}
       <div class="qopts">${q.o.map((o,i)=>`<button class="qo ${v===String(i)?"on":""}" onclick="setQ('${q.k}','${i}')">${o}</button>`).join("")}<button class="qo ${v==="모름"?"on":""}" onclick="setQ('${q.k}','모름')">모름</button></div>
       ${pv?`<div class="q-prev">지난 진단: ${pv==="모름"?"모름":q.o[+pv]}</div>`:""}
-      ${mig?`<div class="q-mig">이전 버전 답을 옮긴 값입니다. 맞으면 <button onclick="confirmQ('${q.k}')">확인</button>, 다르면 다시 고르세요.</div>`:""}</div>`;
-  }).join("");
+      ${mig?`<div class="q-mig">이전 버전 답을 옮긴 값이에요. 맞으면 <button onclick="confirmQ('${q.k}')">확인</button>, 다르면 다시 골라 주세요.</div>`:""}</div>`;
 }
+/* ---------- 질문 하나씩 보기 ---------- */
+let _adv=null;
+const qOpen=()=>QS.filter(q=>applies(q)&&!answered(q));
+/* 순서: 사업·반복업무를 먼저 묻고, 프로그램·채널·예산은 관련 문항 바로 앞뒤에서 묻는다 */
+function askPages(){
+  const d=S.diag, f=(l,b)=>`<div class="field"><label>${l}</label>${b}</div>`, q=k=>({id:k,q:QMAP[k]});
+  return [
+    {id:"biz",t:"어떤 사업을 하나요?",s:"여러 개 골라도 돼요. 고른 사업에 맞는 보기가 나와요.",b:()=>f("사업 종류",sectorChips())},
+    {id:"work",t:"매일 반복하는 일이 있나요?",s:"해당하는 것을 모두 골라 주세요.",b:()=>f("자주 하는 반복업무",chkChips("repeatChk",chkOpts("repeat")))+f("아직 손으로 처리하는 방식",chkChips("manualChk",chkOpts("manual")))},
+    {id:"wf",t:"그중 가장 자주 하는 일은요?",s:"대략이면 돼요. 나중에 줄어든 시간과 비교해요.",b:()=>f("가장 자주 하는 반복업무",txt("diag","wfName","예) 매일 매출 정산"))+wfNum()},
+    q("wfTime"),q("wfStd"),
+    {id:"prog",t:"지금 쓰는 프로그램을 골라 주세요",s:"여러 개 골라도 돼요.",b:()=>f("프로그램",chkChips("progChk",PROG_OPTS))+f("그 밖의 프로그램",txt("diag","progEtc","프로그램 이름 (선택 입력)"))},
+    q("dataUse"),q("dataPlace"),
+    {id:"mkt",t:"홍보나 영업은 어디서 하나요?",s:"지금 쓰는 채널을 모두 골라 주세요.",b:()=>f("홍보·영업 채널",chkChips("mktChk",chkOpts("mkt")))},
+    q("custList"),q("mktRun"),q("aiUse"),q("aiRule"),q("keepUse"),q("effect"),q("will"),q("owner"),q("capacity"),
+    {id:"money",t:"쓸 수 있는 금액과 도움을 알려 주세요",s:"점수에는 넣지 않고, 맞는 도구를 고르는 데만 써요.",b:()=>f("AI나 디지털 도구에 쓸 수 있는 금액",seg("diag","budgetAmt",BUDGET_AMT))+f("외부 전문가의 도움을 받을 수 있나요?",seg("diag","expert",OPT.diag.expert))},
+    {id:"end",end:true}
+  ].filter(p=>!p.q||applies(p.q));
+}
+/* 처음이면 첫 화면, 하던 중이면 빠진 첫 질문, 다 답했으면 마지막 화면 */
+function askStart(){ const l=qOpen(); return !QS.some(answered)?"biz":l.length?l[0].k:"end"; }
+function askGo(id){ clearTimeout(_adv); ASK=id; render(); window.scrollTo(0,0); const h=$("#askT"); if(h) h.focus({preventScroll:true}); }
+function askStep(n){ const P=askPages(), i=P.findIndex(p=>p.id===ASK)+n; if(i<0) goStep(0); else if(i>=P.length) goStep(2); else askGo(P[i].id); }
+function setAll(v){ clearTimeout(_adv); const k=ASK; ALL=v; if(!v) ASK=askStart(); render(); window.scrollTo(0,0); if(v&&QMAP[k]) jumpTo("q-"+k); }
+function screenAsk(){
+  const P=askPages(), i=P.findIndex(p=>p.id===ASK), p=P[i], qs=P.filter(x=>x.q), left=qOpen(), mig=S.diag.migrated.length;
+  const body=p.q?`<div class="ask-k">${p.q.dom} · 질문 ${qs.indexOf(p)+1}/${qs.length}</div>${qField(p.q,true)}`
+    :p.end?`<h2 id="askT" tabindex="-1">${left.length?`아직 답하지 않은 질문이 ${left.length}개 있어요`:"답을 모두 골랐어요"}</h2><p class="ask-s">${left.length?"이대로 결과를 봐도 되지만, 답이 부족한 영역은 점수가 나오지 않아요.":"결과를 보기 전에 남길 말이 있으면 적어 주세요."}</p>
+      <div class="ask-b">${mig?`<div class="alert alert-amber" style="margin-bottom:16px"><span><b>이전 버전 답 ${mig}개를 새 질문으로 옮겼어요.</b> 질문이 달라 정확하지 않을 수 있으니 하나씩 확인해 주세요. <button style="font-weight:700;text-decoration:underline;color:inherit" onclick="askGo('${S.diag.migrated[0]}')">확인하러 가기</button></span></div>`:""}${left.length?`<ul class="ask-left">${left.map(x=>`<li><button onclick="askGo('${x.k}')">${qv(x).t}</button></li>`).join("")}</ul>`:""}${diagFolds()}</div>`
+    :`<div class="ask-k">기본 확인</div><h2 id="askT" tabindex="-1">${p.t}</h2><p class="ask-s">${p.s}</p><div class="ask-b">${p.b()}</div>`;
+  return `<div class="panel ask">
+    <div class="ask-top"><div class="ask-bar" role="progressbar" aria-label="진행 정도" aria-valuemin="0" aria-valuemax="${P.length}" aria-valuenow="${i+1}"><i style="width:${Math.round((i+1)/P.length*100)}%"></i></div><button class="ask-all" onclick="setAll(true)">전체 보기</button></div>
+    ${body}
+    <div class="nav-row"><button class="btn btn-ghost" onclick="askStep(-1)">이전</button><button class="btn btn-green" onclick="askStep(1)">${p.end?"결과 보기":p.q&&!answered(p.q)?"건너뛰기":"다음"}</button></div>
+  </div>`;
+}
+function wfNum(){ const d=S.diag; return `<div class="grid2">
+        <div class="field"><label>그 일에 쓰는 시간(일주일 합계)</label><input type="number" min="0.5" max="168" step="0.5" inputmode="decimal" placeholder="예) 5" value="${esc(d.wfHours)}" oninput="S.diag.wfHours=this.value" onchange="setHours(this)"></div>
+        <div class="field"><label>그 일을 하는 사람의 시간당 인건비(원)</label><input type="number" min="1000" max="1000000" step="10" inputmode="numeric" placeholder="비우면 최저임금으로 계산" value="${esc(d.wage)}" oninput="S.diag.wage=this.value" onchange="setWage(this)"></div>
+      </div>`; }
 function setPub(k,v){ if(k==="kind") S.diag.pub={kind:v,stage:"",date:"",weak:[]}; else S.diag.pub[k]=v; render(); }
 function togglePubWeak(x){ const w=S.diag.pub.weak,i=w.indexOf(x); if(i>=0) w.splice(i,1); else w.push(x); render(); }
 
 /* ---------- 화면 2: 현황 진단 ---------- */
-const FOLD={why:false,matrix:false,stop:false,inner:false,ev:false,pub:false,memo:false}; // 접힌 칸의 펼침 상태(화면을 다시 그려도 유지)
+const FOLD={more:false,why:false,matrix:false,stop:false,inner:false,ev:false,pub:false,memo:false}; // 접힌 칸의 펼침 상태(화면을 다시 그려도 유지)
 function foldSet(k,el,redraw){ if(FOLD[k]===el.open) return; FOLD[k]=el.open; if(redraw) render(); }
 function fold(k,title,hint,body,redraw){
   return `<details class="card fold" id="fold-${k}" ${FOLD[k]?"open":""} ontoggle="foldSet('${k}',this,${!!redraw})"><summary class="card-title"><span class="dot"></span>${title}<span class="hint">${hint}</span></summary><div class="fold-b">${body}</div></details>`;
 }
-function screenDiag(){
+function diagFolds(){
   const d=S.diag, oldMemo=[["repeat","반복업무 메모"],["manual","수기업무 메모"],["crm","고객관리 메모"],["marketing","마케팅 메모"]].filter(([k])=>filled(d[k])||_memoKeep.has(k));
   oldMemo.forEach(([k])=>_memoKeep.add(k));
   const memoN=["note","riskPub","risk","repeat","manual","crm","marketing"].filter(k=>filled(d[k])).length;
-  return `<div class="panel" style="grid-column:1/-1;max-width:880px;margin:0 auto;width:100%">
-    <div class="panel-head"><span class="badge-step">STEP 2</span><h2>현황 진단</h2></div>
-    <p class="panel-sub">요즘 실제로 하는 모습에 가장 가까운 답을 고르세요. 모르면 ‘모름’을 고르면 됩니다. 모르는 답은 점수에 넣지 않습니다.</p>
+  return `${fold("memo","메모",memoN?`${memoN}개 작성함`:"선택 입력",`
+      <div class="field"><label>상담 메모</label>${area("diag","note","예) 2호점 준비 중 / 계절마다 매출 차이가 큼 / 직원이 자주 바뀜")}</div>
+      <div class="field"><label>고객 공개용 유의사항 (고객 보고서에 인쇄됨)</label>${area("diag","riskPub","예) 고객 개인정보 수집 동의 절차가 없음")}</div>
+      <div class="field"><label>내부용 리스크 메모 (고객 보고서에 나오지 않음)</label>${area("diag","risk","예) 임대 계약 만료 임박 / 의사결정자 간 의견 차이")}</div>
+      ${oldMemo.map(([k,t])=>`<div class="field"><label>${t} (이전 버전에서 작성)</label>${area("diag",k,"")}</div>`).join("")}`)}
+
+    ${fold("pub","공공 진단 결과",d.pub.kind?PUB[d.pub.kind].n:"받은 적이 있으면 입력",`
+      <div class="grid3">
+        <div class="field"><label>받은 진단</label><select onchange="setPub('kind',this.value)"><option value="">없음</option>${Object.entries(PUB).map(([k,v])=>`<option value="${k}" ${d.pub.kind===k?"selected":""}>${v.n}</option>`).join("")}</select></div>
+        ${PUB[d.pub.kind]?`<div class="field"><label>결과 단계</label><select onchange="setPub('stage',this.value)"><option value="">선택</option>${PUB[d.pub.kind].stages.map(x=>`<option ${d.pub.stage===x?"selected":""}>${x}</option>`).join("")}</select></div>
+        <div class="field"><label>받은 날짜</label><input type="date" value="${esc(d.pub.date)}" oninput="S.diag.pub.date=this.value"></div>`:""}
+      </div>
+      ${PUB[d.pub.kind]?`<div class="field"><label>낮게 나온 영역</label><div class="chips">${Object.keys(PUB[d.pub.kind].areas).map(x=>`<button class="chip sm ${d.pub.weak.includes(x)?"on":""}" onclick="togglePubWeak('${x}')">${x}</button>`).join("")}</div></div>`:""}
+      <p class="tiny">점수에는 반영하지 않고 보고서에 나란히 보여줍니다.</p>`)}
+
+    ${fold("ev","답변 확인 방법",`컨설턴트용 · ${S.report.evidenceLevel} ${EVIDENCE_LEVELS[S.report.evidenceLevel].label}`,`
+      <div class="field"><label>대부분의 답을 어떻게 확인했나요?</label><select onchange="S.report.evidenceLevel=this.value;render()">${Object.entries(EVIDENCE_LEVELS).map(([k,v])=>`<option value="${k}" ${S.report.evidenceLevel===k?"selected":""}>${k} · ${v.label}</option>`).join("")}</select>
+        <div class="seg-label">${EVIDENCE_LEVELS[S.report.evidenceLevel].desc}. 이 칸을 펼쳐 두면 문항마다 확인 방법을 따로 고를 수 있습니다.</div></div>`,true)}`;
+}
+function screenDiag(){
+  if(!ALL) return screenAsk();
+  const d=S.diag;
+  return `<div class="panel" style="grid-column:1/-1;width:100%">
+    <div class="panel-head"><h2>현황 진단 전체 보기</h2><button class="ask-all" style="margin-left:auto;white-space:nowrap" onclick="setAll(false)">하나씩 보기</button></div>
+    <p class="panel-sub">요즘 실제로 하는 모습에 가장 가까운 답을 골라 주세요. ‘모름’은 점수에 넣지 않아요.</p>
 
     ${d.migrated.length?`<div class="alert alert-amber" style="margin-bottom:14px"><span><b>이전 버전 답 ${d.migrated.length}개를 새 문항으로 옮겼습니다.</b> 문항이 달라 정확하지 않을 수 있으니 하나씩 확인하세요.</span></div>`:""}
     ${qNav()}
@@ -1836,11 +2049,8 @@ function screenDiag(){
       <div class="card-title"><span class="dot"></span>업무흐름</div>
       <div class="field"><label>자주 하는 반복업무를 모두 고르세요</label>${chkChips("repeatChk",chkOpts("repeat"))}</div>
       <div class="field"><label>아직 손으로 처리하는 방식을 모두 고르세요</label>${chkChips("manualChk",chkOpts("manual"))}</div>
-      <div class="grid2">
-        <div class="field"><label>가장 자주 하는 반복업무</label>${txt("diag","wfName","예) 매일 매출 정산")}</div>
-        <div class="field"><label>그 일에 쓰는 시간(일주일 합계)</label><input type="number" min="0.5" max="168" step="0.5" inputmode="decimal" placeholder="예) 5" value="${esc(d.wfHours)}" oninput="S.diag.wfHours=this.value" onchange="setHours(this)"><div class="seg-label">대략이면 됩니다. 나중에 줄어든 시간과 비교합니다.</div></div>
-        <div class="field"><label>그 일을 하는 사람의 시간당 인건비(원)</label><input type="number" min="1000" max="1000000" step="10" inputmode="numeric" placeholder="비워 두면 최저임금으로 계산" value="${esc(d.wage)}" oninput="S.diag.wage=this.value" onchange="setWage(this)"></div>
-      </div>
+      <div class="field"><label>가장 자주 하는 반복업무</label>${txt("diag","wfName","예) 매일 매출 정산")}</div>
+      ${wfNum()}
       ${qFields("업무흐름")}
     </div>
 
@@ -1875,24 +2085,7 @@ function screenDiag(){
       <div class="field"><label>외부 전문가의 도움을 받을 수 있나요?</label>${seg("diag","expert",OPT.diag.expert)}</div>
     </div>
 
-    ${fold("memo","메모",memoN?`${memoN}개 작성함`:"선택 입력",`
-      <div class="field"><label>상담 메모</label>${area("diag","note","예) 2호점 준비 중 / 계절마다 매출 차이가 큼 / 직원이 자주 바뀜")}</div>
-      <div class="field"><label>고객 공개용 유의사항 (고객 보고서에 인쇄됨)</label>${area("diag","riskPub","예) 고객 개인정보 수집 동의 절차가 없음")}</div>
-      <div class="field"><label>내부용 리스크 메모 (고객 보고서에 나오지 않음)</label>${area("diag","risk","예) 임대 계약 만료 임박 / 의사결정자 간 의견 차이")}</div>
-      ${oldMemo.map(([k,t])=>`<div class="field"><label>${t} (이전 버전에서 작성)</label>${area("diag",k,"")}</div>`).join("")}`)}
-
-    ${fold("pub","공공 진단 결과",d.pub.kind?PUB[d.pub.kind].n:"받은 적이 있으면 입력",`
-      <div class="grid3">
-        <div class="field"><label>받은 진단</label><select onchange="setPub('kind',this.value)"><option value="">없음</option>${Object.entries(PUB).map(([k,v])=>`<option value="${k}" ${d.pub.kind===k?"selected":""}>${v.n}</option>`).join("")}</select></div>
-        ${PUB[d.pub.kind]?`<div class="field"><label>결과 단계</label><select onchange="setPub('stage',this.value)"><option value="">선택</option>${PUB[d.pub.kind].stages.map(x=>`<option ${d.pub.stage===x?"selected":""}>${x}</option>`).join("")}</select></div>
-        <div class="field"><label>받은 날짜</label><input type="date" value="${esc(d.pub.date)}" oninput="S.diag.pub.date=this.value"></div>`:""}
-      </div>
-      ${PUB[d.pub.kind]?`<div class="field"><label>낮게 나온 영역</label><div class="chips">${Object.keys(PUB[d.pub.kind].areas).map(x=>`<button class="chip sm ${d.pub.weak.includes(x)?"on":""}" onclick="togglePubWeak('${x}')">${x}</button>`).join("")}</div></div>`:""}
-      <p class="tiny">점수에는 반영하지 않고 보고서에 나란히 보여줍니다.</p>`)}
-
-    ${fold("ev","답변 확인 방법",`컨설턴트용 · ${S.report.evidenceLevel} ${EVIDENCE_LEVELS[S.report.evidenceLevel].label}`,`
-      <div class="field"><label>대부분의 답을 어떻게 확인했나요?</label><select onchange="S.report.evidenceLevel=this.value;render()">${Object.entries(EVIDENCE_LEVELS).map(([k,v])=>`<option value="${k}" ${S.report.evidenceLevel===k?"selected":""}>${k} · ${v.label}</option>`).join("")}</select>
-        <div class="seg-label">${EVIDENCE_LEVELS[S.report.evidenceLevel].desc}. 이 칸을 펼쳐 두면 문항마다 확인 방법을 따로 고를 수 있습니다.</div></div>`,true)}
+    ${diagFolds()}
 
     ${qLeft()}
     <div class="nav-row">
@@ -1970,7 +2163,7 @@ function screenResult(){
   }
   const last=VIEW===REPORT;
   return `<div class="panel result">
-    <div class="panel-head no-print"><span class="badge-step">STEP 3</span><h2>결과와 보고서</h2></div>
+    <div class="panel-head no-print"><h2>${["결과가 나왔어요","이 순서로 하세요","보고서를 확인하세요"][VIEW]}</h2></div>
     <div class="rbar no-print"><div class="rtabs">${VIEWS.map((t,i)=>`<button class="rtab ${VIEW===i?"on":""}" aria-pressed="${VIEW===i}" onclick="goView(${i})">${t}</button>`).join("")}</div>
       <div class="pdf-act"><button class="btn btn-green" onclick="doPrint('one')">1페이지 요약 PDF</button><button class="btn btn-ghost" onclick="doPrint('full')">전체 보고서 PDF</button></div></div>
     ${views[VIEW]()}
@@ -2097,14 +2290,14 @@ function drawCharts(r){
   const radar=document.getElementById("radarChart");
   if(radar){
     _charts.push(new Chart(radar,{type:"radar",data:{labels,datasets:[{
-      data, fill:full, spanGaps:false, backgroundColor:"rgba(11,122,83,.16)", borderColor:"#0B7A53",
-      borderWidth:2, pointBackgroundColor:"#0B7A53", pointRadius:3 }]},
+      data, fill:full, spanGaps:false, backgroundColor:"rgba(27,100,218,.14)", borderColor:"#1B64DA",
+      borderWidth:2, pointBackgroundColor:"#1B64DA", pointRadius:3 }]},
       options:{responsive:true,maintainAspectRatio:false,
         plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{
           const orig=Object.values(r.scores)[c.dataIndex];
           return orig===null?" 측정 불가":` ${orig}점`;}}}},
-        scales:{r:{min:0,max:100,ticks:{stepSize:25,font:{size:9},color:"#8A97A6",backdropColor:"transparent"},
-          pointLabels:{font:{size:11,weight:"600"},color:"#1C3A5E"},grid:{color:"#E4E8ED"},angleLines:{color:"#E4E8ED"}}}}}));
+        scales:{r:{min:0,max:100,ticks:{stepSize:25,font:{size:9},color:"#5F6B7A",backdropColor:"transparent"},
+          pointLabels:{font:{size:11,weight:"600"},color:"#333D4B"},grid:{color:"#E5E8EB"},angleLines:{color:"#E5E8EB"}}}}}));
   }
 }
 
@@ -2133,7 +2326,7 @@ function reportView(r){
       <div class="report-tabbar no-print">${tabs.map(([i,t])=>`<button class="report-tab ${RTAB===i?"on":""}" onclick="RTAB=${i};render()">${t}</button>`).join("")}${RTAB===5?`<span class="report-tab inner">내부 메모 · 고객에게 보내지 않음</span>`:""}<button class="btn btn-ghost edit-btn" onclick="toggleEdit()">${EDIT?"편집 끝내기":"문구 편집"}</button></div>
       <div class="report-scroll ${EDIT?"edit-on":""}" id="reportScroll">${reportPages()}</div>
     </div>
-    <div class="after no-print"><p>전달한 뒤에는 30·90·180일 점검일에 홈의 진단 목록에서 <b>재진단</b>을 누르세요. 지난 결과와 비교할 수 있습니다.</p>
+    <div class="after no-print"><p>전달한 뒤에는 30·90·180일 점검일에 메인의 <b>지난 진단</b>에서 <b>재진단</b>을 눌러 주세요. 지난 결과와 비교할 수 있어요.</p>
       <details><summary>보관용 기능</summary><button class="btn btn-ghost" onclick="showMemo()">내부 메모 보기</button><button class="btn btn-ghost" onclick="printAs('internal')" title="고객 보고서, 내부 메모, 입력 기록 전체">내부 보관용 PDF</button><button class="btn btn-ghost" onclick="exportData()" title="다른 기기로 옮기거나 백업할 때">데이터 내보내기</button></details></div>`;
 }
 
@@ -2147,7 +2340,7 @@ function saveEdit(el){
   if(!t || t===_defs[k]) delete S.report.overrides[k]; else S.report.overrides[k]={text:t,base:_defs[k]};
   scheduleSave();
 }
-function restoreEdit(k){ delete S.report.overrides[k]; render(); toast("자동 문구로 되돌렸습니다"); }
+function restoreEdit(k){ delete S.report.overrides[k]; render(); toast("자동 문구로 되돌렸어요"); }
 function editable(key,def){
   _defs[key]=def;
   return `<span class="editable" contenteditable="${EDIT}" data-k="${key}" onblur="saveEdit(this)">${esc(ov(key,def))}</span>${isStale(key)?`<span class="no-print tiny" style="display:block;color:var(--red);margin-top:6px">입력이 바뀐 뒤 확인하지 않은 편집 문구입니다. <button style="text-decoration:underline;color:inherit;font-weight:700" onclick="restoreEdit('${key}')">자동 문구로 되돌리기</button></span>`:""}`;
@@ -2452,7 +2645,8 @@ function snapshot(){
 }
 let _saveTimer=null;
 /* 기업명을 적기 전이라도 입력한 내용이 있으면 보관한다 */
-function hasContent(){ const n=newState(); return ["basic","diag"].some(k=>JSON.stringify(S[k])!==JSON.stringify(n[k])); }
+function hasContent(){ const n=newState(); if(_pre&&S.basic.problems.join()===_pre){ n.basic.problems=[_pre]; n.basic.problemRank=[_pre,"",""]; } // 메인에서 고르기만 한 고민은 내용으로 보지 않는다
+  return ["basic","diag"].some(k=>JSON.stringify(S[k])!==JSON.stringify(n[k])); }
 function autoSave(){
   clearTimeout(_saveTimer); _saveTimer=null;
   try{
@@ -2461,29 +2655,30 @@ function autoSave(){
     x.items[id]=snapshot(); x.current=id; writeStore(x); return true;
   }catch(e){ return false; }
 }
-function scheduleSave(){ clearTimeout(_saveTimer); _saveTimer=setTimeout(()=>{ _saveOk=autoSave(); renderTop(); if(!_saveOk) toast("자동 저장에 실패했습니다. 데이터 내보내기로 백업하세요"); },1000); }
+function scheduleSave(){ clearTimeout(_saveTimer); _saveTimer=setTimeout(()=>{ _saveOk=autoSave(); renderTop(); if(!_saveOk) toast("자동 저장에 실패했어요. 데이터 내보내기로 보관해 주세요"); },1000); }
 function flushSave(){ if(document.activeElement&&document.activeElement.classList.contains("editable")) document.activeElement.blur(); return autoSave(); }
 function openRecord(id){
   flushSave(); const p=readStore().items[id]; if(!p) return;
-  try{ setState(cleanState(p)); }catch(e){ toast("기록을 열 수 없습니다"); return; }
+  try{ setState(cleanState(p)); }catch(e){ toast("기록을 열 수 없어요"); return; }
   EDIT=false; RTAB=ONE; STEP=resumeStep(); render(); window.scrollTo(0,0);
 }
 /* 실행 뒤 재진단: 기업 정보는 이어받고 문항은 비워 새로 확인한다. 지난 점수는 현재 산식으로 다시 계산해 비교한다 */
 function rediagnose(id){
   flushSave(); const p=readStore().items[id]; if(!p) return;
-  let c; try{ c=cleanState(p); }catch(e){ toast("기록을 열 수 없습니다"); return; }
+  let c; try{ c=cleanState(p); }catch(e){ toast("기록을 열 수 없어요"); return; }
   setState(c); const old=analyze(), n=newState();
   Object.assign(n.basic,JSON.parse(JSON.stringify(c.basic))); n.diag.sectors=[...c.diag.sectors]; n.report.consultant=c.report.consultant;
   n.report.prev={id:c.report.diagnosisId,date:c.report.date,old:!!c.diag.legacy,scores:{...old.scores},q:{...c.diag.q}};
   setState(n); EDIT=false; RTAB=ONE; STEP=0; render(); window.scrollTo(0,0);
-  toast("재진단을 시작합니다. 바뀐 기업 정보부터 확인하세요");
+  toast("재진단을 시작해요. 바뀐 기업 정보부터 확인해 주세요");
 }
 function deleteRecord(id){
   const x=readStore(), p=x.items[id]; if(!p) return;
   if(!confirm(`"${p.basic&&p.basic.name||"이름 없음"}" 진단을 이 브라우저에서 삭제할까요? 되돌릴 수 없습니다.`)) return;
   clearTimeout(_saveTimer); delete x.items[id]; if(x.current===id) x.current=""; writeStore(x);
   if(id===S.report.diagnosisId) setState(newState());
-  STEP=HOME; render(); toast("삭제했습니다");
+  STEP=HOME; if(!DLG) render(); else { renderTop(); if(records().length) fillDlg(); else closeDlg(); }
+  toast("삭제했어요");
 }
 /* v1.4 이하 답을 가장 가까운 단계로 옮긴다. 정확히 같은 문항이 아니므로 확인 대상으로 표시하고 원래 답도 보관 */
 const LEGACY={
@@ -2625,20 +2820,20 @@ function exportData(){
     a.href=URL.createObjectURL(blob);
     a.download=`그로스벤처스_진단데이터_${nm}_${S.report.date}.json`;
     a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-    toast("진단 데이터 파일을 저장했습니다");
+    toast("진단 파일을 저장했어요");
   }catch(e){ toast("내보내기 실패"); }
 }
 /* JSON 파일 불러오기 — 정리된 값만 새 기록으로 추가 */
 function importData(input){
   const f=input.files&&input.files[0]; if(!f) return;
-  if(f.size>2*1024*1024){ toast("파일이 너무 큽니다 (최대 2MB)"); input.value=""; return; }
+  if(f.size>2*1024*1024){ toast("파일이 너무 커요 (최대 2MB)"); input.value=""; return; }
   const fr=new FileReader();
   fr.onload=()=>{ try{
     const n=cleanState(JSON.parse(fr.result));
     flushSave();
     if(readStore().items[n.report.diagnosisId] && !confirm("같은 진단 ID의 기록이 이미 있습니다. 파일 내용으로 덮어쓸까요?")) return;
-    setState(n); EDIT=false; RTAB=ONE; STEP=resumeStep(); render(); window.scrollTo(0,0); toast("진단 데이터를 불러왔습니다");
-  }catch(e){ toast("파일 형식이 올바르지 않습니다"); } };
+    setState(n); EDIT=false; RTAB=ONE; STEP=resumeStep(); render(); window.scrollTo(0,0); toast("진단을 불러왔어요");
+  }catch(e){ toast("불러올 수 없는 파일이에요"); } };
   fr.readAsText(f); input.value="";
 }
 function loadSaved(){
@@ -2677,12 +2872,15 @@ function enhanceA11y(){
 function render(){
   const act=document.activeElement, main=$("#main");
   const sig=act&&(main.contains(act)||$("#stepper").contains(act))?(act.getAttribute("onclick")||act.getAttribute("onchange")):null;
+  if(DLG) hideDlg();
+  if(STEP===1&&!ALL&&!askPages().some(p=>p.id===ASK)) ASK=askStart();
   renderTop();
   // 새 화면을 다 만든 뒤에 한꺼번에 바꾼다. 만들다 오류가 나면 이전 화면과 겹치지 않게 안내 화면을 보인다
   let html;
   try{ renderStepper(); html=[screenHome,screenBasic,screenDiag,screenResult][STEP+1](); }
   catch(e){ console.error(e); html=`<div class="panel"><div class="card"><div class="card-title"><span class="dot"></span>화면을 만들지 못했습니다</div><p class="rp-p">저장된 진단은 그대로 있습니다. 새로고침해도 같으면 아래 회사 연락처로 알려 주세요.</p><div class="home-act" style="margin:16px 0 0"><button class="btn btn-green" onclick="location.reload()">새로고침</button><button class="btn btn-ghost" onclick="newDiagnosis()">새 진단 시작</button></div></div></div>`; }
-  main.className="main "+(STEP===2?"result-w":"single");
+  main.className="main "+(STEP===HOME?"home-w":STEP===2?"result-w":"single");
+  document.body.classList.toggle("white",STEP<1||(STEP===1&&!ALL));
   main.innerHTML=html;
   enhanceA11y();
   if(sig){ const el=[...document.querySelectorAll("#stepper button,#main button,#main select")].find(e=>(e.getAttribute("onclick")||e.getAttribute("onchange"))===sig); if(el) el.focus({preventScroll:true}); }
@@ -2698,9 +2896,10 @@ if("scrollRestoration" in history) history.scrollRestoration="manual";
 loadSaved();
 const _hl=document.getElementById("hdrLogo"); if(_hl) _hl.src=LOGO;
 renderFooter();
+$("#dlg").addEventListener("cancel",e=>{ e.preventDefault(); closeDlg(); }); $("#dlg").addEventListener("close",()=>{ if(DLG) closeDlg(); });
 { // 새로고침하면 보던 단계로, 새로 열면 홈으로
   const h=history.state&&history.state.step;
-  if(h>=0&&hasContent()){ const i=Math.min(h,2), x=blockers(i); STEP=x?x.step:i; if(STEP===2) VIEW=viewOf(history.state); }
+  if(h>=0&&hasContent()){ const i=Math.min(h,2), x=blockers(i); STEP=x?x.step:i; if(STEP===2) VIEW=viewOf(history.state); if(STEP===1) ASK=history.state.ask||""; }
 }
 render();
 </script>
