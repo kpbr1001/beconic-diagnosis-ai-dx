@@ -592,9 +592,31 @@ button:focus-visible,summary:focus-visible{outline-color:var(--blue)}
   .hm-hero{padding:36px 0 56px}.hm-hero .w,.hm-rt{grid-template-columns:1fr;gap:36px}.hm-ord{margin:0 -20px;border-radius:0;padding:28px 20px}.hm-ord li{padding:16px;gap:12px}.hm-ord li:first-child{padding:22px 16px}.hm-ord li:first-child b{font-size:20px}.hm-ord li>em{grid-column:2;margin-top:-6px;color:var(--blue)}.hm-ord li:first-child>em{color:#fff}.hm-ord .later>em{color:inherit}
   .hm-band,.hm-3{padding:64px 0}.hm-3 .w{grid-template-columns:1fr}.hm-fl{grid-template-columns:1fr 36px 104px}.hm-fl svg{width:36px}.hm-fl div{font-size:19px;height:120px;border-radius:22px}.hm-fl li{font-size:15px;padding:0 13px}
   .ft,.fv{flex-direction:column;gap:18px}.ft dl{grid-template-columns:64px 1fr}.ft dd{margin:0}.gd{padding:36px 20px 56px}.gd h3{margin-top:48px;font-size:23px}.dd{padding:20px}
-  .steps-in .hw{display:none}.main:not(.home-w){padding:20px 20px 60px}.result .card{padding:22px 18px}.card.fold{padding:18px}.ask-top{margin-bottom:26px}.rbar{top:64px}.qnav{top:64px}}
+  .main:not(.home-w){padding:20px 20px 60px}.result .card{padding:22px 18px}.card.fold{padding:18px}.ask-top{margin-bottom:26px}.rbar{top:64px}.qnav{top:64px}}
 @media (min-width:761px) and (max-width:960px){.hm-hero .w,.hm-rt{grid-template-columns:1fr;gap:40px}.hm-hero{padding-top:48px}.hm-pick{grid-template-columns:1fr 1fr}.fv{flex-direction:column;gap:10px}}
 @media (max-width:359px){.home-top .logo-txt{display:none}.hm-hero h1{font-size:28px}}
+/* ----- v2.0.1 헤더와 정렬선 -----
+   헤더·결과·푸터는 1032px, 입력·질문은 680px 한 줄에 맞춘다 */
+.topbar{background:#fff;border-bottom:1px solid var(--line)}.topbar-in{gap:14px;height:63px}
+.topbar .hw{background:#F2F4F6;color:var(--ink-soft);padding:0 16px}.topbar .hw:hover{background:var(--line)}.topbar .cta{margin:0}.topbar-right{gap:8px;flex-shrink:0}
+.now{text-align:left;border-left:1px solid #D1D6DB;padding-left:14px;max-width:170px;min-width:0}.now[hidden]{display:none}.now b{font-size:14px;font-weight:600}
+.stepper{background:#fff;border-bottom:1px solid var(--line)}.stepper-in{padding-top:8px;padding-bottom:8px}
+.main{padding:48px 24px 72px}.main.result-w{max-width:1080px}.main.single{max-width:728px}.ask{max-width:none}
+.panel-head{margin-bottom:8px}.panel-sub{margin-bottom:36px}.result>.panel-head{margin-bottom:14px}
+.ask-top{margin:-12px 0 28px}.ask-all{margin-right:-12px}.panel-head .ask-all{margin-right:-12px}
+.rbar{padding:12px 0;margin-bottom:12px}.rtabs{gap:6px}.pdf-act .btn{min-height:44px}
+.white .card-title .hint{margin-right:0}.white .nav-row,.result .nav-row,.panel .nav-row{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+.foot{margin:0}.ft dl{grid-template-columns:auto auto auto auto}.ft dd:nth-of-type(even){margin-right:0}
+.rtabs{flex:0 1 auto;margin-right:auto;background:#E5E8EB;border-radius:14px;padding:4px;gap:2px}.rtab{min-height:40px;padding:7px 18px;border-radius:11px}.rtab.on{background:#fff;color:var(--ink);font-weight:700}
+.qnav-l{gap:4px}.qnav-l button{font-size:13px;padding:6px 8px}.chart-box canvas{max-width:100%}.hero-multi>*,.hero-kpi,.viz-row>*{min-width:0}
+@media (min-width:1000px){ /* 넓은 화면에서는 단계를 헤더 가운데에 놓는다 */
+  .stepper:not([hidden]){position:sticky;top:0;z-index:51;height:63px;margin-top:-64px;margin-bottom:1px;background:none;border:0;pointer-events:none;display:flex;align-items:center;justify-content:center}
+  .stepper-in{width:auto;margin:0;padding:0;gap:2px;overflow:visible}.step{pointer-events:auto}
+}
+@media (max-width:760px){.main:not(.home-w){padding:28px 20px 56px}.topbar-in{gap:10px}.topbar .hw{padding:0 11px;font-size:14px}.topbar-right{gap:6px}
+  .steps-top .logo-txt{display:none}.now{padding-left:10px;flex:1}.stepper-in{justify-content:space-between;gap:0;padding-left:14px;padding-right:14px}.step{padding:0 10px 0 6px;gap:7px;font-size:13.5px}.ask-top{margin:-8px 0 20px}.panel-sub{margin-bottom:28px;font-size:16px}
+  .rbar{padding:10px 0}.rtabs{margin:0}.rtab{flex:1;padding:7px 6px;font-size:15px}body:not(.white) .main .card{padding:22px 18px}.ft dl{grid-template-columns:64px 1fr}}
+@media (max-width:359px){.step{font-size:12.5px;padding:0 6px 0 3px;gap:5px}.step-num{width:20px;height:20px}.stepper-in{padding-left:12px;padding-right:12px}.now span:not(.bad){display:none}.result .card{padding:20px 14px}}
 }
 /* ===== PRINT ===== */
 @media print{
@@ -627,6 +649,7 @@ button:focus-visible,summary:focus-visible{outline-color:var(--blue)}
         <span class="logo-mark logo-img"><img id="hdrLogo" alt="" /></span>
         <span class="logo-txt"><b>그로스벤처스</b></span>
       </button>
+      <div class="now" id="topNow" hidden></div>
       <input type="file" id="importFile" accept="application/json,.json" style="display:none" aria-label="진단 데이터 파일" onchange="importData(this)">
       <div class="topbar-right" id="topRight"></div>
     </div>
@@ -671,7 +694,7 @@ let EDIT = false; // 보고서 인라인 편집 모드
 const TOOL_META = {
   toolId: "BCN-DIA-AIDX-001",
   toolName: "BECONIC AI/DX 진단 워크벤치",
-  toolVersion: "2.0.0",
+  toolVersion: "2.0.1",
   schemaVersion: "1.5.0",
   questionVersion: "3.0.0",
   algorithmVersion: "3.1.0",
@@ -1764,9 +1787,12 @@ function renderTop(){
   const home=STEP===HOME;
   let past=0; try{ past=home?records().length:0; }catch(e){} // 기록을 못 읽어도 상단은 그린다
   const how=`<button class="hw" onclick="openDlg('guide')">진단툴 사용법</button>`;
-  $(".topbar").classList.toggle("home-top",home); $("#topRight").classList.toggle("steps-in",!home);
+  $(".topbar").classList.toggle("home-top",home); $(".topbar").classList.toggle("steps-top",!home); $("#topRight").classList.toggle("steps-in",!home);
   $("#topRight").innerHTML=home?`${past?`<button class="hw" onclick="openDlg('past')">지난 진단</button>`:""}${how}<button class="cta" onclick="newDiagnosis()">진단 시작하기</button>`
-    :`<div class="now"><b>${esc(S.meta.sample?"샘플 기업":S.basic.name||"새 진단")}</b><span class="${_saveOk?"":"bad"}">${S.meta.sample?"저장 안 함":!_saveOk?"저장 실패":hasContent()?"자동 저장됨":"입력 전"}</span></div>${how}<button class="btn btn-ghost" onclick="goHome()">홈</button>`;
+    :`${how}<button class="hw" onclick="goHome()">홈</button>`;
+  // 진단 중인 기업과 저장 상태. 아직 적은 것이 없으면 비워 둔다
+  const now=$("#topNow"); now.hidden=home||!(S.meta.sample||hasContent());
+  now.innerHTML=now.hidden?"":`<b>${esc(S.meta.sample?"샘플 기업":S.basic.name||"새 진단")}</b><span class="${_saveOk?"":"bad"}">${S.meta.sample?"저장 안 함":_saveOk?"자동 저장됨":"저장 실패"}</span>`;
   $("#stepperNav").hidden=home;
 }
 /* 브라우저·휴대폰의 뒤로 가기가 툴을 벗어나지 않고 이전 화면으로 가게 한다 */

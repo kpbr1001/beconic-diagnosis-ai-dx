@@ -174,6 +174,19 @@ async 메인(b){const p=await mk(b,{home:1,one:1});const st=()=>p.evaluate(()=>S
  await p.getByRole('button',{name:'지난 진단'}).click();await p.getByRole('button',{name:'열기'}).click();ok('지난 진단에서 열기',await st()===0&&await open()===0&&await p.evaluate(()=>S.basic.name)==='메인상사');await p.goBack();ok('열고 뒤로 가면 메인',await st()===-1);
  for(const w of[320,375,768,1440]){await p.setViewportSize({width:w,height:800});const bad=[];for(const k of['guide','past']){bad.push(await p.evaluate(k=>{openDlg(k);const d=document.querySelector('#dlg'),x=d.scrollWidth>d.clientWidth;hideDlg();return x},k))}bad.push(await p.evaluate(()=>{const e=document.querySelector('.topbar-in');return e.scrollWidth>e.clientWidth||document.documentElement.scrollWidth>innerWidth}));ok(w+'px 메인·창 넘침 없음',!bad.some(Boolean),bad)}
  ok('스크립트 오류 없음(메인)',!p.errs.length,p.errs)},
+async 정렬(b){const p=await mk(b,{home:1,one:1});
+ for(const w of[1440,1024,768,375,320]){await p.setViewportSize({width:w,height:800});const bad=await p.evaluate(()=>{const o=[],R=e=>e.getBoundingClientRect(),q=s=>[...document.querySelectorAll(s)].filter(e=>e.offsetParent),near=(a,b)=>Math.abs(a-b)<1.5;
+  for(const k of['home','basic','biz','dataUse','end','all','r0','r1','r2']){loadSample();S.basic.name='이름이 아주 긴 기업의 구로디지털단지 지점';ALL=k==='all';VIEW=0;if(k==='home')goHome();else if(k==='basic'){STEP=0;render()}else if(k==='all'){STEP=1;render()}else if(k[0]==='r'){STEP=2;goView(+k[1])}else{STEP=1;askGo(k)}
+   const L=R(q('.logo')[0]),B=q('#topRight button').map(R),F=R(q('.ft')[0]),r=Math.max(...B.map(x=>x.right)),I=q('.topbar .logo,.topbar .now,#topRight button,#stepper .step').map(R);
+   if(getComputedStyle(document.querySelector('.topbar')).borderBottomWidth!=='1px')o.push(k+' 헤더 구분선');
+   if(!B.every(x=>x.height===44&&near(x.top+22,L.top+L.height/2)))o.push(k+' 버튼 높이·중심');
+   if(!near(L.left,F.left)||!near(r,F.right))o.push(k+' 헤더와 푸터 끝선');
+   if(k[0]==='r'&&(!near(R(q('.result')[0]).left,L.left)||!near(R(q('.result')[0]).right,r)))o.push(k+' 결과 끝선');
+   if(I.some((x,i)=>I.slice(i+1).some(y=>x.left<y.right-1&&y.left<x.right-1&&x.top<y.bottom-1&&y.top<x.bottom-1)))o.push(k+' 헤더 겹침');
+   if(I.some(x=>x.left<0||x.right>innerWidth)||document.documentElement.scrollWidth>innerWidth)o.push(k+' 넘침')}
+  const W=['basic','dataUse'].map(k=>{ALL=false;if(k==='basic'){STEP=0;render()}else{STEP=1;askGo(k)}return R(q('.panel')[0]).width});if(!near(...W))o.push('입력·질문 폭 '+W);return o});ok(w+'px 헤더·본문·푸터 정렬',!bad.length,bad)}
+ await p.setViewportSize({width:1440,height:800});await p.evaluate(()=>newDiagnosis());ok('적은 것이 없으면 상태 표시를 비움',!await p.locator('.now').isVisible());await p.getByLabel('기업명').fill('가나');await p.waitForTimeout(1200);ok('적으면 기업명과 저장 상태 표시',(await p.locator('.now').innerText()).replace(/\s+/g,' ')==='가나 자동 저장됨');await p.setViewportSize({width:320,height:700});ok('좁은 화면에서도 저장 실패는 보임',await p.evaluate(()=>{_saveOk=false;renderTop();const e=document.querySelector('.now .bad');return!!e.offsetParent&&e.textContent==='저장 실패'}));
+ ok('스크립트 오류 없음(정렬)',!p.errs.length,p.errs)},
 async 질문(b){const p=await mk(b,{one:1});const ask=()=>p.evaluate(()=>ASK),T=()=>p.locator('#askT').innerText();
  await p.getByLabel('기업명').fill('질문상사');await p.getByLabel('기업 유형').selectOption('소기업');await p.getByRole('button',{name:'매출 정체'}).click();await p.getByRole('button',{name:'다음: 현황 진단'}).click();
  ok('질문을 하나씩 보여 줌',await ask()==='biz'&&await p.locator('.qopts').count()===0);const nx=()=>p.locator('.nav-row .btn-green').click();
