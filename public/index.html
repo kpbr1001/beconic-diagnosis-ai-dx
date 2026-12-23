@@ -411,6 +411,19 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
   .chip.sm{font-size:12px;padding:6px 10px}
 }
 
+/* ===== v1.5 ===== */
+.qopts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.qo{padding:9px 8px;border:1px solid var(--line);border-radius:8px;font-size:12.5px;font-weight:600;line-height:1.35;color:var(--slate);background:#fff;word-break:keep-all}
+.qo:last-child{border-style:dashed}.qo.on{background:var(--ink);color:#fff;border-color:var(--ink);border-style:solid}
+.q-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin-top:6px;font-size:11.5px;color:var(--slate)}
+.q-meta select{width:auto;max-width:100%;padding:4px 26px 4px 8px;font-size:11.5px}
+.q-mig{margin-top:6px;font-size:12px;color:var(--amber);font-weight:600}.q-mig button{text-decoration:underline;color:inherit;font-weight:800}
+.plan{border-top:1px solid var(--line-2);padding:9px 0;break-inside:avoid}.plan:first-child{border-top:none;padding-top:2px}
+.plan-t{font-size:11.5px;font-weight:700;color:var(--slate)}.plan-d{font-size:13px;font-weight:700;margin:1px 0 4px}
+.plan dl{display:grid;grid-template-columns:62px 1fr;gap:2px 8px;margin:0;font-size:12px}.plan dt{color:var(--slate)}.plan dd{margin:0}
+.src-tbl{width:100%;border-collapse:collapse;font-size:11px;line-height:1.45}.src-tbl th{text-align:left;background:var(--paper)}.src-tbl td,.src-tbl th{padding:5px 7px;border-bottom:1px solid var(--line-2);vertical-align:top}.src-tbl tr{break-inside:avoid}
+@media (max-width:700px){.qopts{grid-template-columns:1fr 1fr}}
+
 /* ===== v1.4 ===== */
 .viz-row>*{min-width:0}
 button:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
@@ -438,7 +451,8 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--green);outlin
   .a4{box-shadow:none;margin:0;max-width:none;width:100%;padding:0 16mm;
     page-break-after:always;break-after:page}
   .a4:last-child{page-break-after:auto}
-  .card,.task,.prob,.tl-item,.rp-sec,.judge{break-inside:avoid;page-break-inside:avoid}
+  .tl-body .ph,.plan-t{break-after:avoid}
+  .card,.task,.prob,.rp-sec,.judge{break-inside:avoid;page-break-inside:avoid}
   .rp-h2{break-after:avoid}
 }
 </style>
@@ -455,7 +469,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--green);outlin
         </div>
       </div>
       <span class="topbar-tag">내부 컨설턴트 전용</span>
-      <span class="topbar-ver" title="툴 버전 · 최종 업데이트">v1.4.0 · 2026-12-23</span>
+      <span class="topbar-ver" title="툴 버전 · 최종 업데이트">v1.5.0 · 2026-12-23</span>
       <div class="topbar-right">
         <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importData(this)">
         <button class="btn btn-ghost" onclick="document.getElementById('importFile').click()" title="저장한 진단 데이터 파일(JSON) 불러오기" aria-label="데이터 불러오기">
@@ -543,12 +557,12 @@ let EDIT = false; // 보고서 인라인 편집 모드
 const TOOL_META = {
   toolId: "BCN-DIA-AIDX-001",
   toolName: "BECONIC AI/DX 진단 워크벤치",
-  toolVersion: "1.4.0",
-  schemaVersion: "1.1.0",
-  questionVersion: "1.1.0",
-  algorithmVersion: "1.3.0",
+  toolVersion: "1.5.0",
+  schemaVersion: "1.2.0",
+  questionVersion: "2.0.0",
+  algorithmVersion: "2.0.0",
   promptVersion: null,
-  reportVersion: "1.4.0",
+  reportVersion: "1.5.0",
   lastUpdated: "2026-12-23",
   engineFamily: ["DIA"],
   aiEnabled: false,
@@ -579,9 +593,8 @@ function kstDate(d){ return new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seou
 function newState(){ return {
   basic:{ name:"", industry:"", biztype:"", type:"", product:"", customer:"",
           channel:"", revenue:"", staff:"", problems:[], problemRank:["","",""], problemEtc:"" },
-  diag:{ sectors:[], repeatChk:[], manualChk:[], crmSel:"", mktChk:[],
-         repeat:"", manual:"", crm:"", marketing:"", data:"", tools:"", aiexp:"",
-         dxexp:"", will:"", capacity:"", budget:"", expert:"", note:"", riskPub:"", risk:"" },
+  diag:{ sectors:[], repeatChk:[], manualChk:[], mktChk:[], q:{}, ev:{}, budgetAmt:"", pub:{kind:"",stage:"",date:"",weak:[]}, migrated:[], legacy:null,
+         repeat:"", manual:"", crm:"", marketing:"", expert:"", note:"", riskPub:"", risk:"" },
   report:{ consultant:"", date:kstDate(), overrides:{}, reviewNote:"",
            diagnosisId:genDiagnosisId(), evidenceLevel:"E1", reviewStatus:"not_reviewed", reviewDate:"" },
   meta:{ toolId:TOOL_META.toolId, toolVersion:TOOL_META.toolVersion, algorithmVersion:TOOL_META.algorithmVersion, diagnosedAt:"" }
@@ -641,14 +654,109 @@ function chkOpts(kind){ // kind: 'repeat'|'manual'|'mkt'
   return base;
 }
 
+/* ============================================================
+   v1.5 문항 — 느낌이 아니라 확인 가능한 행동·기록을 묻는다 (0~3단계)
+   src: K=기보 AX혁신지수 영역, S=소상공인 디지털 수준진단 분야, P=개인정보위 안내서, O=자체 기준
+   ============================================================ */
+const QS=[
+ {k:"wfTime",dom:"업무흐름",t:"가장 잦은 반복업무에 주 몇 시간 쓰는지 아나요?",o:["파악한 적 없음","어림으로 답함","1주 이상 재 봄","재 본 뒤 줄인 기록 있음"],src:"SO"},
+ {k:"wfStd",dom:"업무흐름",t:"반복업무의 순서와 양식이 정해져 있나요?",o:["사람마다 다름","말로만 정해짐","문서·양식이 있음","양식을 정기적으로 고침"],src:"O"},
+ {k:"dataUse",dom:"데이터·시스템",t:"최근 3개월 매출을 품목·서비스별로 볼 수 있나요?",o:["볼 수 없음","합계만 볼 수 있음","품목별 파일이 있음","매월 보고 의사결정에 씀"],src:"KSO"},
+ {k:"dataPlace",dom:"데이터·시스템",t:"업무 기록은 주로 어디에 남나요?",o:["종이·기억","개인 PC·휴대폰","공용 파일·프로그램","프로그램끼리 자동 연결"],src:"KSO"},
+ {k:"custList",dom:"고객·마케팅",t:"재구매 고객·거래처를 바로 뽑을 수 있나요?",o:["뽑을 수 없음","기억·연락처로 짐작","명단에서 뽑음","구매 이력으로 나눠 연락함"],src:"SO"},
+ {k:"mktRun",dom:"고객·마케팅",t:"홍보·영업 활동을 어떻게 하고 있나요?",o:["하지 않음","생각날 때","정해진 주기로","주기적으로 하고 반응 수치 확인"],src:"SO"},
+ {k:"aiUse",dom:"AI 활용",t:"지난 한 달 업무에 AI를 얼마나 썼나요?",o:["쓰지 않음","1~3회 써 봄","매주 특정 업무에 씀","업무 절차에 포함됨"],src:"KSO"},
+ {k:"aiRule",dom:"AI 활용",t:"AI에 고객정보를 넣지 않는 기준이 있나요?",o:["기준 없음","말로만 정함","문서로 정함","문서로 정하고 교육·점검"],src:"PO"},
+ {k:"keepUse",dom:"활용·성과",t:"최근 2년 안에 도입한 디지털 도구를 지금도 쓰나요?",o:["도입한 적 없음","대부분 쓰지 않음","일부만 씀","계속 씀"],src:"KO"},
+ {k:"effect",dom:"활용·성과",t:"도입한 도구의 효과를 확인했나요?",o:["도입한 적 없음","확인하지 않음","시간·건수를 비교함","비교해 확대·중단을 정함"],src:"KO"},
+ {k:"will",dom:"실행 준비도",t:"대표가 앞으로 한 달 동안 낼 수 있는 시간은?",o:["낼 수 없음","월 1~2시간","주 1시간","주 2시간 이상, 일정 확정"],src:"KO"},
+ {k:"owner",dom:"실행 준비도",t:"AI/DX를 맡은 사람이 있나요?",o:["없음","대표가 틈날 때","담당자 지정","담당자가 월 1회 이상 점검"],src:"KO"},
+ {k:"capacity",dom:"실행 준비도",t:"실무자가 새 도구를 어떻게 익히나요?",o:["익히기 어려움","옆에서 도와주면 가능","설명서를 보고 혼자","다른 사람에게 알려줌"],src:"KO"},
+ {k:"budgetPlan",dom:"실행 준비도",t:"올해 AI/DX 예산이 정해져 있나요?",o:["정하지 않음","필요할 때 지출","연간 금액 확정","과제별로 나누고 집행 확인"],src:"KO"}
+];
+const QMAP=Object.fromEntries(QS.map(q=>[q.k,q]));
+const DOMS=["업무흐름","데이터·시스템","고객·마케팅","AI 활용","활용·성과","실행 준비도"];
+const BUDGET_AMT=["없음","월 10만원 미만","월 10~50만원","월 50만원 이상","모름"];
+/* 출처 — 확인 방식과 확인일을 함께 표기한다 */
+const SRC_DATE="2026-12-23";
+const SOURCES={
+ K:{n:"기보 AX혁신지수",w:"4개 영역 구성 참고",how:"언론 보도로 확인, 세부 지표명은 비공개",u:"https://www.sentv.co.kr/article/view/sentv202611160017"},
+ S:{n:"소상공인 디지털 수준진단",w:"5개 분야 구성 참고",how:"언론 보도로 확인, 공식 문항 미대조",u:"https://www.segye.com/newsView/20261215507334"},
+ P:{n:"개인정보보호위원회 생성형 AI 개인정보 처리 안내서(2025.8)",w:"AI 이용 시 개인정보 기준 필요성 참고",how:"정부 정책 뉴스로 확인",u:"https://www.korea.kr/news/policyNewsView.do?newsId=148947194"},
+ O:{n:"BECONIC 자체 기준",w:"단계 구분, 점수(0·33·67·100), 등급 경계(50·75), 근거 수준 계수",how:"실제 진단 사례로 검증하기 전의 잠정 기준",u:""}
+};
+/* 공공 진단 대응표 — 영역 이름 기준 */
+const PUB={
+ kibo:{n:"기보 AX혁신지수",stages:["기초","준비","구축","확산","선도"],areas:{"전략·의지":["실행 준비도"],"자원·조직":["실행 준비도"],"기술·데이터":["데이터·시스템","AI 활용"],"활용·성과":["활용·성과"]}},
+ sbiz:{n:"소상공인 디지털 수준진단",stages:["초보","보통","우수"],areas:{"고객접점·거래관리":["고객·마케팅"],"온라인 홍보·고객관리":["고객·마케팅"],"운영·경영관리":["데이터·시스템","업무흐름"],"AI·디지털 활용역량":["AI 활용"],"업종별 핵심운영":["업무흐름"]}}
+};
+/* ============================================================
+   v1.5 과제 설계 — 규모(A 1~4인 / B 5~49인 / C 50인 이상)와 예산(0~3)에 따라 달라진다
+   t: 규모별 과제명, tool: 예산별 권장 도구, kpi: 기준값, s: 30·90·180일 [할 일, 완료 기준]
+   {s}는 규모별 적용 범위로 바뀐다
+   ============================================================ */
+const PLAN={
+ "고객관리":{t:["단골 명단 한 장으로 정리","고객명단 통합과 재구매 안내","고객관리 시스템(CRM) 시범 도입"],hard:1,kpi:"재구매 고객 비율",
+  tool:["스프레드시트, 카카오톡 채널 무료 기능","스프레드시트 + 메시지 발송비","월 구독형 고객관리 도구","구독형 CRM + 판매·상담 프로그램 연결"],
+  s:[["동의 문구를 정하고 흩어진 고객 연락처를 한곳에 모으기","동의 여부가 표시된 고객 명단 1개"],["재구매 안내를 정해진 주기로 보내고 반응 기록","발송일과 반응 기록 4회 이상"],["반응이 좋은 안내를 표준으로 정하기","표준 문구와 발송 주기 문서"]]},
+ "마케팅":{t:["주력 채널 1개 꾸준히 운영","채널별 콘텐츠 제작 주기 만들기","콘텐츠 제작·승인 절차 표준화"],kpi:"문의·예약 건수",
+  tool:["AI 무료 기능, 채널 기본 도구","AI 유료 1개 계정","AI 유료 계정 + 디자인 도구","제작 도구 + 소액 광고 시험"],
+  s:[["주력 채널 1개와 금지 표현을 정하고 첫 콘텐츠 발행","발행 계획표와 첫 콘텐츠 4건"],["정한 주기로 발행하고 반응 수치 기록","8주 연속 발행 기록"],["반응이 좋은 형식만 남기고 제작 절차 정리","제작 절차서와 채널별 반응 비교표"]]},
+ "업무자동화":{t:["가장 잦은 반복업무 1개 줄이기","반복업무 2개 자동화","부서 공통업무 자동화 시범"],kpi:"해당 업무 주당 처리 시간",
+  tool:["양식·스프레드시트 자동 계산","스프레드시트 + 알림 발송비","월 구독형 자동화 도구","자동화 도구 + 사용 중인 프로그램 연결"],
+  s:[["{s}의 처리 시간을 1주간 재고 순서 정리","처리 순서표와 1주 측정 기록"],["한 업무를 자동화해 기존 방식과 함께 운영","4주 운영 기록과 오류 목록"],["새 방식으로 바꾸고 줄어든 시간 확인","도입 전후 시간 비교표"]]},
+ "문서작성":{t:["자주 쓰는 문서 3종 양식 만들기","문서 양식 통일과 AI 초안 활용","전사 문서 표준과 AI 작성 기준"],kpi:"문서 1건당 작성 시간",
+  tool:["문서 도구 무료 양식, AI 무료 기능","AI 유료 1개 계정","AI 유료 계정 + 공용 문서함","문서관리 도구 + AI 업무용 계정"],
+  s:[["자주 쓰는 문서를 모아 대표 양식 3종 만들기","확정된 양식 3종"],["새 문서를 양식과 AI 초안으로 작성","양식 사용 기록 10건 이상"],["불필요한 항목을 줄이고 보관 위치 통일","개정한 양식과 보관 규칙"]]},
+ "상담응대":{t:["자주 묻는 질문 답변 정리","응대 문구 통일과 자동응답","상담 기준서와 자동응답 시범"],kpi:"첫 답변까지 걸리는 시간",
+  tool:["채널 자동응답 무료 기능","채널 자동응답 + 메시지 발송비","월 구독형 상담 도구","상담 도구 + 고객 이력 연결"],
+  s:[["2주간 문의를 기록하고 많은 질문 10개 고르기","질문 10개와 확정 답변"],["답변을 채널 자동응답에 등록하고 빠진 질문 보완","자동응답 작동 확인과 보완 기록"],["불만 응대 기준과 넘겨받는 사람 정하기","응대 기준서"]]},
+ "데이터관리":{t:["매출 기록표 하나로 통일","매출·고객 기록 기준 통일","부서별 데이터 기준과 책임자 정하기"],kpi:"빠짐없이 기록된 날의 비율",
+  tool:["스프레드시트 공용 기록표","스프레드시트 + 저장 공간","판매 프로그램 자료 자동 내려받기","통합 현황판 구축 검토"],
+  s:[["기록할 항목과 저장 위치를 정하고 기록 시작","기록 항목표와 2주 연속 기록"],["월 1회 품목별 매출을 보고 결정 1건 남기기","월간 점검 기록 2회"],["쓰지 않는 항목을 빼고 기록 기준 확정","확정한 기록 기준서"]]},
+ "생산관리":{t:["작업일지 휴대폰 기록으로 바꾸기","작업·품질 기록 디지털 전환","생산 현황 관리 시스템 시범 라인"],kpi:"불량률 또는 납기 준수율",
+  tool:["온라인 양식, 스프레드시트","스프레드시트 + QR 코드 출력","월 구독형 생산기록 도구","생산관리 시스템(MES) 견적 비교"],
+  s:[["{s}의 작업일지·검사 항목을 디지털 양식으로 만들기","확정 양식과 1주 시험 기록"],["모든 작업일을 디지털로 기록하고 불량 원인 분류","4주 연속 기록과 불량 원인표"],["기록을 바탕으로 개선 1건 실행","개선 전후 수치 비교"]]},
+ "물류관리":{t:["재고 기록표와 발주 시점 정하기","입출고 기록과 발주 기준 통일","창고·재고 시스템 시범 운영"],kpi:"재고 오차율",
+  tool:["스프레드시트 재고표","스프레드시트 + 바코드 앱","월 구독형 재고관리 도구","창고관리 시스템 견적 비교"],
+  s:[["주력 품목부터 이름·단위를 통일하고 실제 재고 확인","주력 품목 재고표와 실사 결과"],["입출고를 당일 기록하고 발주 시점 적용","4주 기록과 품절 발생 목록"],["안 팔리는 재고를 정하고 처리 기준 만들기","재고 처리 기준과 오차 비교"]]},
+ "무역관리":{t:["수출서류 양식과 바이어 명단 정리","수출서류 자동 작성과 바이어 관리","수출 업무 통합 관리 시범"],kpi:"서류 1건당 작성 시간",
+  tool:["서류 양식, AI 번역 무료 기능","AI 유료 1개 계정","월 구독형 거래처 관리 도구","수출서류·거래처 통합 시스템 검토"],
+  s:[["송장·포장명세서 양식과 바이어 명단을 하나로 정리","확정 서류 양식과 바이어 명단"],["실제 수출 건에 적용하고 오류 기록","적용 서류와 오류 목록"],["국가별 필요한 서류와 응대 문구 정리","국가별 점검표"]]},
+ "일정관리":{t:["예약·일정 한곳에서 관리","예약과 인력 배치 통합","부서별 일정·인력 배치 시스템 시범"],hard:1,kpi:"예약 누락·중복 건수",
+  tool:["온라인 달력, 예약 무료 기능","예약 도구 + 알림 발송비","월 구독형 일정관리 도구","예약·근무·정산 연결"],
+  s:[["흩어진 예약을 한 달력으로 모으고 변경 규칙 정하기","통합 달력과 변경 규칙"],["확정·알림 메시지를 자동으로 보내기","4주 누락·중복 기록"],["바쁜 시간에 맞춰 인력 배치 조정","조정 전후 비교표"]]},
+ "영농관리":{t:["영농일지 휴대폰으로 기록","생육·출하 기록 통합","생산·출하 이력 관리 시스템 시범"],kpi:"출하 이력 기록률",
+  tool:["온라인 양식, 스프레드시트","스프레드시트 + 저장 공간","월 구독형 영농기록 앱","환경 측정 장비 연결 검토"],
+  s:[["기록 항목과 주기를 정하고 하루 1회 기록","확정 양식과 2주 기록"],["출하·선별 내역을 생육 기록과 연결","출하 건별 이력 기록"],["작기별 수량·품질을 비교해 다음 계획에 반영","작기 비교표"]]},
+ "개발운영":{t:["요청·이슈 한곳에 기록","이슈·배포 기록 절차 만들기","개발·운영 관리 체계 표준화"],kpi:"요청 처리까지 걸리는 기간",
+  tool:["이슈 관리 도구 무료 요금제","이슈 관리 도구 + AI 1개 계정","이슈·문서 도구 유료 요금제","이슈·배포·장애 알림 연결"],
+  s:[["진행 중인 요청을 한곳에 모으고 우선순위 표시","정리된 요청 목록"],["배포마다 변경 내용과 점검 결과 기록","배포 기록 4회 이상"],["반복된 문제의 원인과 예방 조치 정리","재발 방지 목록"]]},
+ "지식산출":{t:["제안서·보고서 기본 양식 만들기","산출물 양식과 상담 기록 공유","지식자료 관리 체계 시범"],hard:1,kpi:"산출물 1건당 작성 시간",
+  tool:["문서 도구 무료 양식, AI 무료 기능","AI 유료 1개 계정","AI 유료 계정 + 공용 자료함","지식관리 도구 + AI 업무용 계정"],
+  s:[["잘된 산출물 3건에서 공통 목차 뽑기","표준 목차와 기본 양식"],["새 작업에 양식과 AI 초안을 쓰고 수정 내용 기록","적용 산출물 5건 이상"],["자주 쓰는 문장·사례를 공용 자료로 정리","공용 자료함과 갱신 담당"]]}
+};
+PLAN["데이터 정비"]=PLAN["데이터관리"];
+const TIERS={A:{n:"소규모(1~4인)",s:"가장 잦은 업무 1개",max:2},B:{n:"중간 규모(5~49인)",s:"담당자가 맡은 업무",max:3},C:{n:"조직형(50인 이상)",s:"시범 부서 1곳",max:4}};
+/* 규모 판정: 인력 기준, 매출 50억 이상이면 한 단계 위. 인력을 모르면 기업 유형으로 추정 */
+function tierOf(b){
+  let i=b.staff?({"1인":0,"1~4인":0,"5~9인":1,"10~49인":1,"50인 이상":2})[b.staff]:({"소기업":1,"중소기업":2})[b.type]??(b.type?0:1);
+  if(b.revenue==="연 50억 이상") i=Math.min(2,i+1);
+  return "ABC"[i];
+}
+function buildTask(key,base,ctx){
+  const p=PLAN[key]; if(!p) return base;
+  const i="ABC".indexOf(ctx.tier);
+  return {...base,key,t:p.t[i],diff:(i===2&&p.hard)?"보통":base.diff,tool:p.tool[ctx.budget],kpi:p.kpi,owner:ctx.owner,
+    steps:p.s.map(x=>({do:x[0].replace("{s}",TIERS[ctx.tier].s),done:x[1]}))};
+}
+
 /* 선택지 정의 — 화면과 불러오기 검사가 같은 목록을 쓴다 */
 const OPT={ type:["1인기업","소상공인(소상인)","소상공인(소공인)","소기업","중소기업"],
   revenue:["1억 미만","연 1~3억","연 3~10억","연 10~50억","연 50억 이상"], staff:["1인","1~4인","5~9인","10~49인","50인 이상"],
-  diag:{ data:["미흡","기초","활용 가능","모름"], tools:["없음","기초","활발","모름"], aiexp:["없음","있음","모름"], dxexp:["없음","있음","모름"],
-    will:["낮음","보통","높음","모름"], capacity:["낮음","보통","높음","모름"], budget:["없음","제한적","여유","모름"], expert:["어려움","가능","모름"] } };
+  diag:{ expert:["어려움","가능","모름"], budgetAmt:BUDGET_AMT } };
 
 /* 체크형 옵션 정의 (기본값 — sectors 미선택 시 공통만) */
-const CRM_OPT=["미관리","연락처만 보유","POS·앱에 저장","엑셀 명단","CRM·멤버십 운영"];
 
 const PROBLEM_OPTS = ["매출 정체","신규고객 부족","재방문 부족","고객관리 미흡","마케팅 미흡","업무 비효율",
   "수기작업 과다","비용 부담","인력 부족","데이터 부족","시스템 부재","기타"];
@@ -661,15 +769,6 @@ function josa(w,a,b){ const c=String(w).trim().slice(-1).charCodeAt(0); return w
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
 function filled(v){return v && String(v).trim().length>0;}
 const NA = '<span class="lvl na">추가 확인 필요</span>';
-
-/* 3단계 라벨 헬퍼: 입력 옵션값을 등급으로 매핑. 입력 없으면 NA */
-function lvl3(v,lowVals,midVals,highVals,lowTxt,midTxt,highTxt){
-  if(!filled(v)) return {cls:"na",txt:"추가 확인 필요",na:true};
-  if(lowVals.includes(v)) return {cls:"low",txt:lowTxt};
-  if(midVals.includes(v)) return {cls:"mid",txt:midTxt};
-  if(highVals.includes(v)) return {cls:"high",txt:highTxt};
-  return {cls:"na",txt:"추가 확인 필요",na:true};
-}
 
 /* =========================================================
    진단 엔진 — 모든 판정은 입력값 기반 룰. 미입력은 NA.
@@ -693,12 +792,10 @@ function analyze(){
     if(v==="해당 없음"||v==="안 함") return "NOT_APPLICABLE";
     return "VALID";
   };
-  // 점수 산출에 쓸 수 있는 값인가(VALID만 측정에 포함)
-  const isValid=(v)=>vstatus(v)==="VALID";
 
   /* --- 미입력(추가 확인 필요) 수집 --- */
   const checkBasic = {name:"기업명",industry:"업종",type:"기업 유형",problems:"핵심 문제",
-    product:"주요 제품/서비스",channel:"판매 채널",revenue:"매출 구간"};
+    product:"주요 제품/서비스",channel:"판매 채널",revenue:"매출 구간",staff:"인력 규모"};
   Object.entries(checkBasic).forEach(([k,label])=>{
     const v=b[k]; if(Array.isArray(v)?v.length===0:!filled(v)) r.missing.push(label);
   });
@@ -712,14 +809,14 @@ function analyze(){
   const diagChecks=[
     [chkFilled(d.repeatChk)||filled(d.repeat),"반복업무"],
     [chkFilled(d.manualChk)||filled(d.manual),"수기업무"],
-    [filled(d.crmSel)||filled(d.crm),"고객관리 방식"],
     [chkFilled(d.mktChk)||filled(d.marketing),"마케팅 운영"],
-    [filled(d.data),"데이터 보유"],[filled(d.tools),"디지털 도구"],
-    [filled(d.will),"대표자 실행 의지"],[filled(d.budget),"예산 여력"],[filled(d.capacity),"내부 인력 역량"]
+    [filled(d.budgetAmt),"쓸 수 있는 금액"],
+    ...QS.map(q=>[filled(d.q[q.k]),q.t])
   ];
   diagChecks.forEach(([ok,label])=>{ if(!ok) r.missing.push(label); });
   // '모름' 표기 항목 수집(신뢰도 반영용)
-  r.unknownCount = ["data","tools","aiexp","dxexp","will","capacity","budget","expert"].filter(k=>d[k]==="모름").length;
+  const lv=k=>{ const v=d.q[k]; return ["0","1","2","3"].includes(v)?+v:null; }; // 0~3단계, 미입력·모름은 null
+  r.unknownCount = [...QS.map(q=>d.q[q.k]),d.budgetAmt,d.expert].filter(v=>v==="모름").length;
 
   // 체크값 헬퍼: '해당 없음'/'안 함' 제외한 실질 체크 여부
   const hasChk=(arr,...exclude)=>arr.some(x=>!exclude.includes(x));
@@ -727,7 +824,8 @@ function analyze(){
   const manualActive=hasChk(d.manualChk,"해당 없음");
   const mktNone = d.mktChk.includes("안 함");
   const mktActive = hasChk(d.mktChk,"안 함","해당 없음");
-  const crmLow = ["미관리","연락처만 보유"].includes(d.crmSel);
+  const crmLow = lv("custList")!==null && lv("custList")<=1;
+  const mktLow = lv("mktRun")!==null && lv("mktRun")<=1;
 
   /* =========================================================
      영역별 성숙도·준비도 점수 (0~100) — 입력값 기반 가산식.
@@ -742,63 +840,34 @@ function analyze(){
     const avg=measured.reduce((s,p)=>s+p.val,0)/measured.length;
     return Math.round(avg*100);
   }
-  const map=(v,table)=>({got:known(v),val:table[v]??0});
-  const has=v=>({got:known(v),val:known(v)?1:0});
-  const hasSoft=v=>({got:filled(v),val:filled(v)?0.6:0});
-
   // 정보 완전성(기재율) — 성숙도가 아닌 입력 충실도. 신뢰도 맥락 지표로 분리 표기.
   const bizFields=[b.product,b.customer,b.channel,b.revenue,b.industry];
   r.infoCompleteness = Math.round(bizFields.filter(filled).length/bizFields.length*100);
 
   // 성숙도 5대 영역(사업현황 제외 — '좋다/나쁘다'로 평가할 성질이 아닌 맥락 정보)
-  // 업무흐름: 반복·수기 체크가 많을수록 수작업 부담 큼(성숙도↓). 체크 없으면 메모/도구로 보조.
-  const manualLoad = (repeatActive?d.repeatChk.filter(x=>x!=="해당 없음").length:0)
-                   + (manualActive?d.manualChk.filter(x=>x!=="해당 없음").length:0);
-  const flowMeasured = repeatActive||manualActive||d.repeatChk.includes("해당 없음")||d.manualChk.includes("해당 없음")||filled(d.repeat)||filled(d.manual);
-  const flowVal = manualLoad>=4?0.25 : manualLoad>=2?0.4 : manualLoad===1?0.55 : 0.7; // 수작업 많을수록 낮음
+  // 업무 체크칸은 과제 선정에만 쓰고 점수에는 넣지 않는다(많이 고를수록 점수가 떨어지는 왜곡 방지)
   const levelOf=v=>v>=75?"high":v>=50?"mid":"low"; // 등급 기준은 점수·판정·색상 공통
-  r.scores={
-    "업무흐름": scoreOf([
-      {got:flowMeasured, val:flowMeasured?flowVal:0},
-      map(d.tools,{"없음":0.3,"기초":0.55,"활발":0.9})
-    ]),
-    "데이터·시스템": scoreOf([
-      map(d.data,{"미흡":0.3,"기초":0.6,"활용 가능":0.95}),
-      map(d.tools,{"없음":0.2,"기초":0.55,"활발":0.9}),
-      map(d.dxexp,{"없음":0.35,"있음":0.8}),
-      {got:isValid(d.crmSel), val:({"미관리":0.2,"연락처만 보유":0.4,"POS·앱에 저장":0.6,"엑셀 명단":0.7,"CRM·멤버십 운영":0.95})[d.crmSel]??0}
-    ]),
-    "AI/DX 적용성": scoreOf([
-      map(d.aiexp,{"없음":0.4,"있음":0.85}),
-      map(d.tools,{"없음":0.3,"기초":0.6,"활발":0.9}),
-      map(d.dxexp,{"없음":0.4,"있음":0.85})
-    ]),
-    "실행 준비도": scoreOf([
-      map(d.will,{"낮음":0.3,"보통":0.6,"높음":0.95}),
-      map(d.capacity,{"낮음":0.3,"보통":0.6,"높음":0.9}),
-      map(d.budget,{"없음":0.25,"제한적":0.55,"여유":0.9})
-    ])
-  };
-  /* --- 판정 (라벨형) — '모름'은 측정 제외 --- */
-  // 의지가 '낮음'이면 역량·예산이 좋아도 '조건부 가능'을 넘지 않는다
-  if(d.will==="낮음" && r.scores["실행 준비도"]>74) r.scores["실행 준비도"]=74;
+  const qPart=q=>({got:lv(q.k)!==null,val:(lv(q.k)||0)/3});
+  r.scores=Object.fromEntries(DOMS.map(dom=>[dom,scoreOf(QS.filter(q=>q.dom===dom).map(qPart))]));
+  // 대표가 시간을 낼 수 없으면 역량·예산이 좋아도 '조건부 가능'을 넘지 않는다
+  if(lv("will")===0 && r.scores["실행 준비도"]>74) r.scores["실행 준비도"]=74;
   // AI/DX 준비도: 점수와 같은 산식에서 등급을 만든다
-  const rs=r.scores["AI/DX 적용성"];
+  const rs=scoreOf(QS.filter(q=>["AI 활용","활용·성과"].includes(q.dom)).map(qPart));
   const prep = rs===null?null:{cls:levelOf(rs),txt:{low:"낮음",mid:"보통",high:"높음"}[levelOf(rs)]};
   r.judges["AI/DX 준비도"]=prep;
 
   // 데이터 활용도 (모름이면 NA)
-  r.judges["데이터 활용도"]= known(d.data)? lvl3(d.data,["미흡"],["기초"],["활용 가능"],"미흡","기초","활용 가능")
-    : {cls:"na",txt:"추가 확인 필요",na:true};
+  const du=lv("dataUse");
+  r.judges["데이터 활용도"]= du===null?{cls:"na",txt:"추가 확인 필요",na:true}:du===0?{cls:"low",txt:"미흡"}:du===1?{cls:"mid",txt:"기초"}:{cls:"high",txt:"활용 가능"};
   // 실행 가능성: 대표 의지 + 인력 역량 + 예산
   const xs=r.scores["실행 준비도"];
   const exec = xs===null?null:{cls:levelOf(xs),txt:{low:"낮음",mid:"조건부 가능",high:"즉시 가능"}[levelOf(xs)]};
   r.judges["실행 가능성"]=exec;
   // 투자 필요성: 시스템부재/도구없음일수록 높음 (해석상)
   let inv=null;
-  if(known(d.tools)||b.problems.length){
-    const sysGap=b.problems.includes("시스템 부재")||d.tools==="없음";
-    inv=sysGap?{cls:"high",txt:"높음"}:(d.tools==="활발"?{cls:"low",txt:"낮음"}:{cls:"mid",txt:"중간"});
+  if(lv("dataPlace")!==null||b.problems.length){
+    const sysGap=b.problems.includes("시스템 부재")||lv("dataPlace")===0;
+    inv=sysGap?{cls:"high",txt:"높음"}:(lv("dataPlace")===3?{cls:"low",txt:"낮음"}:{cls:"mid",txt:"중간"});
   }
   r.judges["투자 필요성"]=inv;
   // 컨설팅 필요도
@@ -820,14 +889,14 @@ function analyze(){
      ========================================================= */
   // (a) 가중 입력 충실도: 항목별 가중치
   const W = {
-    name:1, industry:1, type:1.5, problems:2, product:1, channel:1, revenue:1.5,
-    data:2.5, tools:2, will:2, capacity:1.5, budget:1.5, repeatChk:1.2, manualChk:1.2, crmSel:1.5, mktChk:1
+    name:1, industry:1, type:1.5, problems:2, product:1, channel:1, revenue:1.5, staff:1.5,
+    ...Object.fromEntries(QS.map(q=>[q.k,1])), budgetAmt:1.5, repeatChk:1.2, manualChk:1.2, mktChk:1
   };
   let wSum=0, wGot=0;
   const got = k => {
     if(k==="problems") return b.problems.length>0;
     if(["repeatChk","manualChk","mktChk"].includes(k)) return chkFilled(d[k])||filled(d[{repeatChk:"repeat",manualChk:"manual",mktChk:"marketing"}[k]]);
-    if(k==="crmSel") return filled(d.crmSel)||filled(d.crm);
+    if(QMAP[k]) return lv(k)!==null;
     if(b[k]!==undefined) return filled(b[k]);
     return known(d[k]); // 진단 항목은 '모름'을 미충족으로 간주(보수적)
   };
@@ -836,10 +905,13 @@ function analyze(){
 
   // (b) 근거 수준 계수: 말로만 들었는지, 자료·데이터로 확인했는지 반영
   //     (내부 잠정값 — 실제 진단 사례가 쌓이면 재조정)
-  const evidenceFactor = {E0:0.45,E1:0.65,E2:0.78,E3:0.88,E4:0.92}[S.report.evidenceLevel]||0.65;
+  //     문항에 근거 수준을 따로 고르면 그 값을, 아니면 전체 근거 수준을 쓴다
+  const EVF={E0:0.45,E1:0.65,E2:0.78,E3:0.88,E4:0.92}, evBase=EVF[S.report.evidenceLevel]||0.65;
+  const evs=QS.filter(q=>lv(q.k)!==null).map(q=>EVF[d.ev[q.k]]||evBase);
+  const evidenceFactor = evs.length?evs.reduce((a,x)=>a+x,0)/evs.length:evBase;
 
   // (c) 결측 핵심항목 패널티
-  const coreKeys=["problems","data","tools","will","revenue","type"];
+  const coreKeys=["problems","dataUse","custList","will","revenue","staff"];
   const coreMiss=coreKeys.filter(k=>!got(k)).length;
   const corePenalty = 1 - coreMiss*0.06;
 
@@ -884,13 +956,13 @@ function analyze(){
 
   /* === Explainability (P2): 각 판정이 어떤 입력에서 나왔는지 근거 나열 === */
   const ev=(label,v)=>({label, value: v==="모름"?"모름(측정 제외)":(filled(v)?v:"미입력"), on:known(v)});
+  const qev=k=>({label:QMAP[k].t, value:lv(k)!==null?QMAP[k].o[lv(k)]:(d.q[k]==="모름"?"모름(측정 제외)":"미입력"), on:lv(k)!==null});
   r.explain={
-    "AI/DX 준비도": [ev("디지털 도구",d.tools), ev("AI 활용 경험",d.aiexp), ev("DX 도입 경험",d.dxexp)],
-    "데이터 활용도": [ev("데이터 보유",d.data), ev("고객관리 수준",d.crmSel)],
-    "실행 준비도": [ev("대표자 실행 의지",d.will), ev("내부 인력 역량",d.capacity), ev("예산 여력",d.budget)],
-    "실행 가능성": [ev("대표자 실행 의지",d.will), ev("내부 인력 역량",d.capacity), ev("예산 여력",d.budget)],
+    "AI/DX 준비도": ["aiUse","aiRule","keepUse","effect"].map(qev),
+    "데이터 활용도": ["dataUse","dataPlace"].map(qev),
+    "실행 가능성": ["will","owner","capacity","budgetPlan"].map(qev),
     "컨설팅 필요도": [{label:"핵심 문제 수",value:b.problems.length+"개",on:b.problems.length>0}, {label:"AI/DX 준비도",value:prep?prep.txt:"측정 불가",on:!!prep}, {label:"실행 가능성",value:exec?exec.txt:"측정 불가",on:!!exec}],
-    "투자 필요성": [ev("디지털 도구",d.tools), {label:"시스템 부재 문제",value:b.problems.includes("시스템 부재")?"있음":"없음",on:true}],
+    "투자 필요성": [qev("dataPlace"), {label:"시스템 부재 문제",value:b.problems.includes("시스템 부재")?"있음":"없음",on:true}],
     "DX 적용 기회": [{label:"적용 가능 영역 수",value:r.applyAreas.length+"개",on:true}, {label:"주요 영역",value:r.applyAreas.slice(0,3).join(", ")||"—",on:r.applyAreas.length>0}],
     "문제 부담": [{label:"인식된 핵심문제 수",value:b.problems.length+"개",on:true}, {label:"문제 목록",value:b.problems.join(", ")||"—",on:b.problems.length>0}]
   };
@@ -1007,8 +1079,10 @@ function analyze(){
   if(d.repeatChk.includes("리뷰·SNS 관리")) add("마케팅");
   if(d.repeatChk.some(x=>["고객·거래처 응대","CS 응대","고객 문의 대응"].includes(x))) add("상담응대");
   if(manualActive || filled(d.manual)){add("문서작성");add("업무자동화");}
-  if(crmLow || filled(d.crm)) add("고객관리");
-  if(mktNone || mktActive || filled(d.marketing)) add("마케팅");
+  if(crmLow) add("고객관리");
+  if(mktNone || mktLow) add("마케팅");
+  if([0,1].includes(lv("dataUse"))||lv("dataPlace")===0) add("데이터관리");
+  if(lv("wfTime")===0||lv("wfStd")===0) add("업무자동화");
 
   /* 업태별 특화 과제 매핑 (방식 B) */
   if(d.sectors.includes("제조")){ add("생산관리");
@@ -1029,7 +1103,17 @@ function analyze(){
   if(picked.size===0 && b.problems.length===0){ /* 입력 부족 */ }
   else if(picked.size===0) add("상담응대");
 
-  const tasks=[...picked].map(k=>TASK_LIB[k]);
+  /* 규모·예산·실행 여건 → 과제 내용, 도구, 담당, 동시 진행 수 */
+  const tier=tierOf(b), solo=b.staff==="1인"||(!b.staff&&b.type==="1인기업");
+  const budget={"없음":0,"월 10만원 미만":1,"월 10~50만원":2,"월 50만원 이상":3}[d.budgetAmt]??0;
+  const help=d.expert==="가능"&&(lv("capacity")===0||lv("capacity")===1)?" + 외부 전문가":"";
+  const owner=(tier==="A"?(solo?"대표":"대표, 직원 1명 보조"):tier==="B"?"업무 담당자, 확인은 대표":"시범 부서 책임자, 확인은 담당 임원")+help;
+  let maxNow=solo?1:TIERS[tier].max;
+  if(lv("capacity")===0) maxNow=Math.max(1,maxNow-1);
+  if(lv("will")===0) maxNow=1;
+  r.ctx={tier,tierName:TIERS[tier].n,budget,budgetText:filled(d.budgetAmt)&&d.budgetAmt!=="모름"?d.budgetAmt:"미확인(무료 기준)",owner,maxNow,
+    needOwner:tier!=="A"&&!(lv("owner")>=2)};
+  const tasks=[...picked].map(k=>buildTask(k,TASK_LIB[k],r.ctx));
   r.applyAreas=[...new Set(tasks.map(t=>t.area))];
 
   /* --- 적용 영역별 가능·필요·중요 등급 (입력값 기반 룰) ---
@@ -1054,16 +1138,16 @@ function analyze(){
   // 업태 선택으로 도출된 특화 영역 → 해당 업태의 핵심이므로 필요/중요 가중
   const sectorCoreAreas=["생산관리","물류·재고관리","수출·무역관리","일정·인력관리","생산·출하관리","개발·운영관리","지식·산출물 관리"];
   const G=v=>v>=2?{t:"높음",c:"high"}:v>=1?{t:"보통",c:"mid"}:{t:"낮음",c:"low"};
-  const dataReady = d.data==="활용 가능"?2:d.data==="기초"?1:0;
-  const toolReady = d.tools==="활발"?2:d.tools==="기초"?1:0;
+  const dataReady = lv("dataUse")||0;
   r.areaGrades = r.applyAreas.map(area=>{
     const t=tasks.find(x=>x.area===area);
     let can=(t.diff==="낮음"?2:1);
     if(area==="데이터관리"||area==="업무자동화") can = t.diff==="낮음"?2 : (dataReady>=1?1:0)+1;
-    can=Math.min(2,can);
+    if(lv("capacity")===0) can-=1; // 도구를 익히기 어려우면 가능성을 한 단계 낮춤
+    can=Math.max(0,Math.min(2,can));
     const matched=(problemAreaMap[area]||[]).filter(p=>b.problems.includes(p)).length;
     const isSectorCore=sectorCoreAreas.includes(area);
-    const sideEvidence = area==="고객관리"?(filled(d.crm)||crmLow):area==="마케팅"?(filled(d.marketing)||mktNone||mktActive):(filled(d.repeat)||repeatActive);
+    const sideEvidence = area==="고객관리"?crmLow:area==="마케팅"?(mktNone||mktLow):(filled(d.repeat)||repeatActive);
     let need = matched>=2?2:matched===1?1:(isSectorCore?2:(sideEvidence?1:0)); // 업태 핵심영역은 필요도 높음
     const coreImp=["고객관리","마케팅","데이터관리"].includes(area)||isSectorCore;
     let imp = (matched>=1?1:0) + (coreImp?1:0);
@@ -1077,12 +1161,12 @@ function analyze(){
   r.areaGrades.forEach(a=>{ a.prioCls = a.prioScore>=5?"prio-top":a.prioScore>=3?"prio-mid":""; });
 
   /* 데이터 활용도/실행가능성으로 즉시 vs 사전정비 분기 */
-  const dataLow = d.data==="미흡" || !known(d.data) || ["미관리","연락처만 보유"].includes(d.crmSel);
+  const dataLow = du===null || du===0 || lv("dataPlace")===0 || (du===1&&(lv("dataPlace")||0)<=1);
   // 0단계 선행 과제: 데이터가 부족하면 다른 과제보다 먼저. 매트릭스에는 넣지 않는다.
   r.gate=null;
   if(dataLow && tasks.length){
-    r.gate = tasks.find(t=>t.area==="데이터관리") || {area:"데이터 정비",icon:"P",t:"고객·매출 데이터 정리 선행",
-      d:"다른 과제에 앞서 데이터 수집·기록 체계를 먼저 정비합니다.",eff:"이후 과제 토대",diff:"보통",pre:"기록 항목 정의"};
+    r.gate = tasks.find(t=>t.area==="데이터관리") || buildTask("데이터 정비",{area:"데이터 정비",icon:"P",t:"",
+      d:"다른 과제에 앞서 데이터 수집·기록 체계를 먼저 정비합니다.",eff:"이후 과제 토대",diff:"보통",pre:"기록 항목 정의"},r.ctx);
   }
   tasks.forEach(t=>{
     if(t===r.gate) return;
@@ -1104,21 +1188,21 @@ function analyze(){
     const impScore=g?(lvlVal2[g.imp.c]+lvlVal2[g.need.c]):2; // 0~4
     const highImpact = impScore>=3;
     const highEffort = t.diff!=="낮음";
-    const item={t:t.t, area:t.area, icon:t.icon, eff:t.eff, diff:t.diff};
+    const item={task:t, t:t.t, area:t.area, icon:t.icon, eff:t.eff, diff:t.diff};
     if(highImpact && !highEffort) r.matrix.Q1.push(item);
     else if(highImpact && highEffort) r.matrix.Q2.push(item);
     else if(!highImpact && !highEffort) r.matrix.Q3.push(item);
     else r.matrix.Q4.push(item);
   });
   // 권고 실행 순서: 0단계(있을 때) → Q1 → Q3 → Q2 → Q4
-  r.priorityOrder=[...(r.gate?[{t:r.gate.t,area:r.gate.area,icon:r.gate.icon,eff:r.gate.eff,diff:r.gate.diff,gate:true}]:[]),...r.matrix.Q1,...r.matrix.Q3,...r.matrix.Q2,...r.matrix.Q4];
+  r.priorityOrder=[...(r.gate?[{task:r.gate,t:r.gate.t,area:r.gate.area,icon:r.gate.icon,eff:r.gate.eff,diff:r.gate.diff,gate:true}]:[]),...r.matrix.Q1,...r.matrix.Q3,...r.matrix.Q2,...r.matrix.Q4];
 
   /* --- 리스크 / 유의 --- */
   r.internalRisks=[]; // 고객 보고서에 절대 넣지 않는 항목
   if(filled(d.risk)) r.internalRisks.push(d.risk);
   if(filled(d.riskPub)) r.risks.push(d.riskPub);
   if(r.applyAreas.includes("고객관리")) r.risks.push("고객 데이터 활용 시 개인정보 수집·이용 동의 절차 확인이 필요합니다.");
-  if(d.will==="낮음") r.internalRisks.push("대표자 실행 의지가 낮게 파악되어, 도입 전 내부 공감대 형성이 선행되어야 합니다.");
+  if(lv("will")===0) r.internalRisks.push("대표가 시간을 낼 수 없다고 답해, 도입 전 내부 공감대 형성이 선행되어야 합니다.");
   if(!r.risks.length) r.risks.push("현재 확인된 정보 기준 중대한 리스크는 식별되지 않았으나, 실행 전 추가 검토가 필요합니다.");
 
   /* --- 컨설턴트 검토 포인트 --- */
@@ -1127,8 +1211,8 @@ function analyze(){
   r.reviewPoints.push("도출된 과제는 초안입니다. 기업 예산·인력에 맞춰 우선순위를 최종 확정하세요.");
 
   /* === P0: Semantic Type 부여 — 성격이 다른 지표는 절대 함께 평균하지 않음 === */
-  r.metricTypes={ "업무흐름":"maturity", "데이터·시스템":"maturity",
-    "AI/DX 적용성":"readiness", "실행 준비도":"readiness" };
+  r.metricTypes={ "업무흐름":"maturity","데이터·시스템":"maturity","고객·마케팅":"maturity",
+    "AI 활용":"readiness","활용·성과":"readiness","실행 준비도":"readiness" };
 
   /* === P0: 핵심문제는 성숙도가 아니라 Issue Burden (성장 장벽)으로 분리 === */
   const ic=b.problems.length;
@@ -1146,7 +1230,7 @@ function analyze(){
   r.totalAreas = Object.keys(r.scores).length; // 동적 — UI 숫자와 항상 일치(명세 40)
 
   /* === P0: AI/DX Readiness (역량 전용, Opportunity와 분리) === */
-  r.metrics.dxReadiness = r.scores["AI/DX 적용성"]!==null ? {value:r.scores["AI/DX 적용성"],type:"readiness"} : {value:null,type:"readiness"};
+  r.metrics.dxReadiness = rs!==null ? {value:rs,type:"readiness"} : {value:null,type:"readiness"};
   r.metrics.dataFoundation = r.scores["데이터·시스템"]!==null ? {value:r.scores["데이터·시스템"],type:"maturity"} : {value:null,type:"maturity"};
   r.metrics.executionReadiness = r.scores["실행 준비도"]!==null ? {value:r.scores["실행 준비도"],type:"readiness"} : {value:null,type:"readiness"};
 
@@ -1169,6 +1253,19 @@ function analyze(){
     level: r.confidencePct>=70?"충실":r.confidencePct>=45?"보통":"부족" };
   r.judges["입력·근거 충실도"]= r.confidencePct>=70?{cls:"high",txt:"충실"}:r.confidencePct>=45?{cls:"mid",txt:"보통"}:{cls:"low",txt:"부족"};
 
+  /* --- 공공 진단 결과와 나란히 보기 (점수에는 반영하지 않음) --- */
+  r.pub=null;
+  if(PUB[d.pub.kind]){
+    const P=PUB[d.pub.kind];
+    r.pub={name:P.n,stage:d.pub.stage,date:d.pub.date,rows:Object.entries(P.areas).map(([area,doms])=>{
+      const weak=d.pub.weak.includes(area), sc=doms.map(k=>r.scores[k]).filter(x=>x!==null);
+      const avg=sc.length?Math.round(sc.reduce((a,x)=>a+x,0)/sc.length):null;
+      return {area,doms,weak,avg,note:!weak?"":avg===null?"이번 진단에서 확인 필요":avg>=75?"두 결과가 다름, 다시 확인":avg<50?"두 진단 모두 보완 필요":"공공 진단에서 더 낮게 나옴"};
+    })};
+    r.pub.rows.filter(x=>x.note.startsWith("두 결과가 다름")).forEach(x=>r.reviewPoints.push(`공공 진단에서 낮게 나온 ‘${x.area}’가 이번 진단에서는 ${x.avg}점입니다. 답변 근거를 다시 확인하세요.`));
+  }
+  if(r.ctx.budget===0&&r.ctx.tier==="C") r.reviewPoints.push("조직 규모에 비해 쓸 수 있는 금액이 없거나 확인되지 않았습니다. 무료 시범 뒤 예산을 정하는 순서로 안내하세요.");
+
   /* --- 내부 메모 --- */
   r.memo={
     reliability:r.judges["입력·근거 충실도"].txt,
@@ -1178,7 +1275,7 @@ function analyze(){
     caution:"AI 도입 효과 보장·매출 증가 단정 표현 금지. '추가 확인 필요' 항목 명시.",
     risks:r.internalRisks,
     followup: !cons ? "핵심 문제와 역량 항목을 더 확인한 뒤 제안 방향을 정하세요."
-      : d.will==="낮음" ? "도움이 필요한 상태지만 대표 의지가 낮습니다. 작은 과제 1개로 효과를 먼저 보여준 뒤 제안하세요."
+      : lv("will")===0 ? "도움이 필요한 상태지만 대표가 시간을 내기 어렵습니다. 작은 과제 1개로 효과를 먼저 보여준 뒤 제안하세요."
       : cons.cls==="high" ? "후속 정밀 진단 및 실행 동행 컨설팅 제안 여지가 큽니다."
       : cons.cls==="mid" ? "우선 과제 실행 단계의 부분 동행을 제안하기 적합합니다."
       : "후속 컨설팅은 1차 실행 결과 점검 후 제안하는 것이 적합합니다.",
@@ -1217,7 +1314,8 @@ function toActionObject(t, area, matrix, timing){
     expectedEffect: t.eff||"",
     difficulty: t.diff||"",
     prerequisite: t.pre||"",
-    kpi: { metric: t.eff||"", baseline: null, target: null }, // baseline/target은 실행 후 설정
+    owner: t.owner||"", tool: t.tool||"", steps: (t.steps||[]).map(x=>({...x})),
+    kpi: { metric: t.kpi||t.eff||"", baseline: null, target: null }, // baseline/target은 실행 후 설정
     timing: timing||"NOW",
     source: "rule"
   };
@@ -1241,7 +1339,10 @@ function buildStandardResult(r){
       aiEnabled: TOOL_META.aiEnabled
     },
     company: { name:S.basic.name, type:S.basic.type, industry:S.basic.industry,
-      sectors:[...S.diag.sectors], revenue:S.basic.revenue, staff:S.basic.staff },
+      sectors:[...S.diag.sectors], revenue:S.basic.revenue, staff:S.basic.staff, tier:r.ctx.tier, budget:r.ctx.budgetText },
+    questions: { version:TOOL_META.questionVersion, answers:QS.map(q=>({id:q.k,domain:q.dom,level:/^[0-3]$/.test(S.diag.q[q.k]||"")?+S.diag.q[q.k]:null,evidence:S.diag.ev[q.k]||S.report.evidenceLevel})) },
+    publicDiagnosis: r.pub,
+    domainScores: {...r.scores},
     measurement: { measuredAreas:r.measuredAreas, totalAreas:r.totalAreas,
       coverage:r.evidenceSupport.coverage, missing:[...r.missing] },
     metrics: {
@@ -1257,7 +1358,7 @@ function buildStandardResult(r){
     opportunities: (r.areaGrades||[]).map(a=>({area:a.area,
       feasibility:a.can.t, need:a.need.t, importance:a.imp.t, source:"rule"})),
     actions,
-    roadmap: { d30:roadmapData(r)[0], d90:roadmapData(r)[1], d180:roadmapData(r)[2] },
+    roadmap: (([d30,d90,d180])=>({d30,d90,d180}))(roadmapExport(r)),
     risks: (r.risks||[]).map(x=>({text:x, source:"rule", visibility:"public"})),
     internalRisks: (r.internalRisks||[]).map(x=>({text:x, source:"rule", visibility:"internal"})),
     limitations: [
@@ -1287,11 +1388,11 @@ function loadSample(){
   Object.assign(S.diag,{
     sectors:["소매·외식"],
     repeatChk:["일일 매출 정산","재고 발주","리뷰·SNS 관리"], manualChk:["종이 장부","엑셀 수기"],
-    crmSel:"연락처만 보유", mktChk:["SNS 비정기","배달앱 노출"],
+    mktChk:["SNS 비정기","배달앱 노출"],
     repeat:"일일 정산·재고 확인을 매일 수기로 처리", manual:"정산·예약 장부를 종이/엑셀로 병행 기록",
     crm:"단골 정보를 사장 개인 기억·메모에 의존", marketing:"인스타그램 비정기 게시, 별도 전략 없음",
-    data:"미흡", tools:"기초", aiexp:"없음", dxexp:"없음", will:"높음", capacity:"보통",
-    budget:"제한적", expert:"가능", note:"POS 매출 데이터는 축적되나 고객 데이터는 비체계적.",
+    q:{wfTime:"1",wfStd:"1",dataUse:"1",dataPlace:"1",custList:"1",mktRun:"1",aiUse:"0",aiRule:"0",keepUse:"2",effect:"1",will:"3",owner:"1",capacity:"1",budgetPlan:"1"},
+    budgetAmt:"월 10만원 미만", expert:"가능", note:"POS 매출 데이터는 축적되나 고객 데이터는 비체계적.",
     riskPub:"고객 데이터 수집 시 개인정보 동의 방식 미정립" });
   STEP=2; render();
   toast("샘플푸드랩 데이터를 불러왔습니다");
@@ -1429,12 +1530,29 @@ function toggleChkIdx(key,idx){
   toggleChk(key,opts[idx]);
 }
 
+/* ---------- 행동 기준 문항 ---------- */
+function setQ(k,v){ S.diag.q[k]=S.diag.q[k]===v?"":v; S.diag.migrated=S.diag.migrated.filter(x=>x!==k); render(); }
+function confirmQ(k){ S.diag.migrated=S.diag.migrated.filter(x=>x!==k); render(); }
+function qFields(dom){
+  return QS.filter(q=>q.dom===dom).map(q=>{
+    const v=S.diag.q[q.k]||"", mig=S.diag.migrated.includes(q.k);
+    return `<div class="field q-field"><label>${q.t}</label>
+      <div class="qopts">${q.o.map((o,i)=>`<button class="qo ${v===String(i)?"on":""}" onclick="setQ('${q.k}','${i}')">${o}</button>`).join("")}<button class="qo ${v==="모름"?"on":""}" onclick="setQ('${q.k}','모름')">모름</button></div>
+      <div class="q-meta"><span>참고: ${[...q.src].map(x=>SOURCES[x].n).join(", ")}</span>
+        <select aria-label="${q.t} 근거 수준" onchange="S.diag.ev['${q.k}']=this.value;scheduleSave()"><option value="">근거: 전체 설정 따름</option>${Object.entries(EVIDENCE_LEVELS).map(([k,e])=>`<option value="${k}" ${S.diag.ev[q.k]===k?"selected":""}>근거: ${k} ${e.label}</option>`).join("")}</select></div>
+      ${mig?`<div class="q-mig">이전 버전 답을 옮긴 값입니다. 맞으면 <button onclick="confirmQ('${q.k}')">확인</button>, 다르면 다시 고르세요.</div>`:""}</div>`;
+  }).join("");
+}
+function setPub(k,v){ if(k==="kind") S.diag.pub={kind:v,stage:"",date:"",weak:[]}; else S.diag.pub[k]=v; render(); }
+function togglePubWeak(x){ const w=S.diag.pub.weak,i=w.indexOf(x); if(i>=0) w.splice(i,1); else w.push(x); render(); }
+
 /* ---------- 화면 2: 컨설턴트 진단 입력 ---------- */
 function screenDiag(){
   return `<div class="panel" style="grid-column:1/-1;max-width:880px;margin:0 auto;width:100%">
     <div class="panel-head"><span class="badge-step">STEP 2</span><h2>컨설턴트 진단 입력</h2></div>
     <p class="panel-sub">상담 중 파악한 내용을 구조화해 입력합니다. 메모 길이는 점수에 영향을 주지 않으며, 근거 수준이 높을수록 충실도가 올라갑니다. 모르는 항목은 비워 두면 ‘추가 확인 필요’로 표시되고 충실도에 반영됩니다.</p>
 
+    ${S.diag.migrated.length?`<div class="alert alert-amber" style="margin-bottom:14px"><span><b>이전 버전 답 ${S.diag.migrated.length}개를 새 문항으로 옮겼습니다.</b> 문항이 달라 정확하지 않을 수 있으니 하나씩 확인하세요.</span></div>`:""}
     <div class="card">
       <div class="card-title"><span class="dot"></span>업태 유형<span class="hint">복수 선택 가능 · 항목이 업태에 맞게 추가됩니다</span></div>
       ${sectorChips()}
@@ -1442,52 +1560,48 @@ function screenDiag(){
     </div>
 
     <div class="card">
-      <div class="card-title"><span class="dot"></span>업무흐름<span class="hint">체크 + 메모 보완</span></div>
+      <div class="card-title"><span class="dot"></span>업무흐름<span class="hint">체크칸은 과제 선정에만 사용</span></div>
       <div class="field"><label>반복업무 — 해당 항목 체크</label>${chkChips("repeatChk",chkOpts("repeat"))}
-        <div class="ex" style="margin-top:10px"><b>구체 메모(선택)</b> 빈도·소요시간 등을 적어 두면 내부 입력 기록에 남습니다.</div>
-        ${area("diag","repeat","예) 매일 마감 후 수기 정산 30분 / 월 1회 생산계획 수립 / 수출 인보이스 건당 작성")}</div>
+        ${area("diag","repeat","예) 매일 마감 후 수기 정산 30분 / 월 1회 생산계획 수립")}</div>
       <div class="field"><label>수기업무 — 처리 방식 체크</label>${chkChips("manualChk",chkOpts("manual"))}
-        ${area("diag","manual","예) 작업일보 수기 기록, 무역서류 수작성, 입출고대장 수기")}</div>
+        ${area("diag","manual","예) 작업일보 수기 기록, 입출고대장 수기")}</div>
+      ${qFields("업무흐름")}
     </div>
 
     <div class="card">
-      <div class="card-title"><span class="dot"></span>고객·마케팅<span class="hint">체크 + 메모 보완</span></div>
-      <div class="field"><label>고객관리 수준 — 가장 가까운 단계 선택</label>
-        ${seg("diag","crmSel",CRM_OPT)}
-        <div class="seg-label">미관리 → 연락처만 → POS·앱 저장 → 엑셀 명단 → CRM·멤버십 순으로 성숙 (B2B는 거래처 관리 수준으로 해석)</div>
-        ${area("diag","crm","예) 단골은 사장 기억에 의존 / 거래처를 엑셀로 관리 / 해외 바이어 메일로만 관리")}</div>
+      <div class="card-title"><span class="dot"></span>데이터·시스템</div>
+      ${qFields("데이터·시스템")}
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>고객·마케팅</div>
+      ${qFields("고객·마케팅")}
+      <div class="field"><label>고객관리 메모</label>${area("diag","crm","예) 단골은 사장 기억에 의존 / 거래처를 엑셀로 관리")}</div>
       <div class="field"><label>마케팅·영업 채널 — 현재 채널 체크</label>${chkChips("mktChk",chkOpts("mkt"))}
-        ${area("diag","marketing","예) 인스타 비정기 / B2B 전시·박람회 참가 / 해외 B2B 플랫폼 입점")}</div>
+        ${area("diag","marketing","예) 인스타 비정기 / 전시·박람회 참가")}</div>
     </div>
 
     <div class="card">
-      <div class="card-title"><span class="dot"></span>데이터·시스템 수준<span class="hint">‘모름’은 미입력과 구분되어 충실도에 반영</span></div>
-      <div class="grid2">
-        <div class="field"><label>데이터 보유 현황</label>${seg("diag","data",OPT.diag.data)}
-          <div class="seg-label"><b>미흡</b>: 기록 거의 없음 · <b>기초</b>: POS/엑셀에 일부 축적 · <b>활용 가능</b>: 매출·고객 데이터를 정기 분석 · <b>모름</b>: 확인 필요</div></div>
-        <div class="field"><label>현재 사용하는 디지털 도구</label>${seg("diag","tools",OPT.diag.tools)}
-          <div class="seg-label"><b>없음</b>: 수기 위주 · <b>기초</b>: 엑셀·카톡·POS 정도 · <b>활발</b>: 예약·CRM·자동화 도구 사용</div></div>
-      </div>
-      <div class="grid2">
-        <div class="field"><label>AI 활용 경험</label>${seg("diag","aiexp",OPT.diag.aiexp)}
-          <div class="seg-label">챗GPT 등으로 문구·콘텐츠 작성, 자동 응대 등 시도 경험</div></div>
-        <div class="field"><label>DX/시스템 도입 경험</label>${seg("diag","dxexp",OPT.diag.dxexp)}
-          <div class="seg-label">키오스크, 예약시스템, ERP, 자동 정산 등 도입·운영 경험</div></div>
-      </div>
+      <div class="card-title"><span class="dot"></span>AI 활용과 성과</div>
+      ${qFields("AI 활용")}${qFields("활용·성과")}
     </div>
 
     <div class="card">
-      <div class="card-title"><span class="dot"></span>실행 역량</div>
+      <div class="card-title"><span class="dot"></span>실행 여건</div>
+      ${qFields("실행 준비도")}
+      <div class="field"><label>AI/DX에 쓸 수 있는 금액</label>${seg("diag","budgetAmt",BUDGET_AMT)}
+        <div class="seg-label">점수에는 넣지 않고, 과제별 권장 도구를 고르는 데 씁니다</div></div>
+      <div class="field"><label>외부 전문가 활용 가능성</label>${seg("diag","expert",OPT.diag.expert)}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>공공 진단 결과<span class="hint">선택 · 점수에는 반영하지 않음</span></div>
       <div class="grid3">
-        <div class="field"><label>대표자 실행 의지</label>${seg("diag","will",OPT.diag.will)}
-          <div class="seg-label"><b>높음</b>: 직접 배우려 함 / 시간 투자 의향</div></div>
-        <div class="field"><label>내부 인력 역량</label>${seg("diag","capacity",OPT.diag.capacity)}
-          <div class="seg-label"><b>보통</b>: 기본 PC·앱 사용 가능 수준</div></div>
-        <div class="field"><label>예산 여력</label>${seg("diag","budget",OPT.diag.budget)}
-          <div class="seg-label"><b>제한적</b>: 월 수만원대 무료·저비용 위주</div></div>
+        <div class="field"><label>받은 진단</label><select onchange="setPub('kind',this.value)"><option value="">없음</option>${Object.entries(PUB).map(([k,v])=>`<option value="${k}" ${S.diag.pub.kind===k?"selected":""}>${v.n}</option>`).join("")}</select></div>
+        ${PUB[S.diag.pub.kind]?`<div class="field"><label>결과 단계</label><select onchange="setPub('stage',this.value)"><option value="">선택</option>${PUB[S.diag.pub.kind].stages.map(x=>`<option ${S.diag.pub.stage===x?"selected":""}>${x}</option>`).join("")}</select></div>
+        <div class="field"><label>받은 날짜</label><input type="date" value="${esc(S.diag.pub.date)}" oninput="S.diag.pub.date=this.value"></div>`:""}
       </div>
-      <div class="field"><label>외부 전문가 활용 가능성</label>${seg("diag","expert",OPT.diag.expert)}
-        <div class="seg-label">컨설팅·외주·정부지원 전문가 매칭 등 외부 지원 활용 여지</div></div>
+      ${PUB[S.diag.pub.kind]?`<div class="field"><label>낮게 나온 영역</label><div class="chips">${Object.keys(PUB[S.diag.pub.kind].areas).map(x=>`<button class="chip sm ${S.diag.pub.weak.includes(x)?"on":""}" onclick="togglePubWeak('${x}')">${x}</button>`).join("")}</div></div>`:""}
     </div>
 
     <div class="card">
@@ -1638,17 +1752,29 @@ function svgRadar(scores){
 }
 
 /* ---------- 로드맵 공용(화면+보고서) ---------- */
+function addDays(ymd,n){ const m=/^(\d{4})[-.\/ ]+(\d{1,2})[-.\/ ]+(\d{1,2})/.exec(ymd||""); const d=m?new Date(Date.UTC(+m[1],m[2]-1,+m[3])):new Date(kstDate()+"T00:00:00Z"); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }
+/* 도출된 과제를 권고 순서대로 배치. 한 번에 시작하는 과제 수는 규모·역량·대표 시간으로 정한다 */
 function roadmapData(r){
-  const exp = S.diag.expert==="가능";
+  const seq=r.priorityOrder.map(x=>x.task).filter(t=>t&&t.steps), n=r.ctx.maxNow;
+  const g1=seq.slice(0,n), g2=seq.slice(n,n*2), later=seq.slice(n*2);
+  const item=(t,p,step)=>{ const k=`rm:${t.key}:${p}`; return {id:k,area:t.t,do:t.steps[step].do,who:t.owner,tool:t.tool,done:t.steps[step].done+(step===0?` / 기준값 첫 측정: ${t.kpi}`:step===2?` / ${t.kpi} 기준값과 비교`:""),due:due[p-1]}; };
+  const due=[30,90,180].map(x=>addDays(S.report.date,x));
+  const first=g1.map(t=>item(t,1,0));
+  if(r.ctx.needOwner&&seq.length) first.unshift({id:"rm:담당자:1",area:"추진 준비",do:"과제를 맡을 담당자 1명과 점검 날짜 정하기",who:r.ctx.tier==="B"?"대표":"담당 임원",tool:"",done:"담당자 이름과 월 1회 점검일 확정",due:addDays(S.report.date,14)});
   return [
-    {c:"tl-d30",ph:"30일",sub:"정리 및 빠른 적용",items:["현재 업무흐름 정리","반복업무 1~2개 선정","데이터 기록 방식 정리","저비용 AI/DX 도구 적용 가능성 검토"]},
-    {c:"tl-d90",ph:"90일",sub:"반복 사용 및 업무 적용",items:["선택한 업무에 AI/DX 도구 적용","대표자·직원의 반복 사용","기본 매뉴얼 작성","고객관리 또는 업무자동화 시범 적용"]},
-    {c:"tl-d180",ph:"180일",sub:"표준화 및 내재화",items:["적용 결과 점검","내부 업무 표준화","데이터 활용 범위 확대","추가 업무 영역 확장 검토"]}
+    {c:"tl-d30",ph:"30일",sub:"준비하고 기준값 재기",due:due[0],items:first},
+    {c:"tl-d90",ph:"90일",sub:"업무에 적용하기",due:due[1],items:[...g1.map(t=>item(t,2,1)),...g2.map(t=>item(t,2,0))]},
+    {c:"tl-d180",ph:"180일",sub:"효과 확인하고 표준으로",due:due[2],items:[...g1.map(t=>item(t,3,2)),...g2.map(t=>item(t,3,1))],later:later.map(t=>t.t)}
   ];
 }
-function roadmapHtml(r){
-  return `<div class="tl">${roadmapData(r).map(p=>`<div class="tl-item"><div class="tl-badge ${p.c}">${p.ph}</div><div class="tl-body"><div class="ph">${p.ph}<small>${p.sub}</small></div><ul>${p.items.map(i=>`<li>${i}</li>`).join("")}</ul></div></div>`).join("")}</div>`;
+function roadmapHtml(r,edit){
+  const c=(x,f)=>edit?editable(x.id+":"+f,x[f]):esc(ov(x.id+":"+f,x[f]));
+  const data=roadmapData(r);
+  if(!data[0].items.length) return `<p class="muted tiny">과제가 도출되면 로드맵이 만들어집니다.</p>`;
+  return `<p class="tiny" style="margin-bottom:12px">적용 기준: ${esc(r.ctx.tierName)} · 예산 ${esc(r.ctx.budgetText)} · 한 번에 새로 시작하는 과제 최대 ${r.ctx.maxNow}개</p><div class="tl">${data.map(p=>`<div class="tl-item"><div class="tl-badge ${p.c}">${p.ph}</div><div class="tl-body"><div class="ph">${p.ph}<small>${p.sub}</small></div>${p.items.map(x=>`<div class="plan"><div class="plan-t">${esc(x.area)}</div><div class="plan-d">${c(x,"do")}</div><dl><dt>담당</dt><dd>${c(x,"who")}</dd><dt>기한</dt><dd>${x.due}</dd>${x.tool?`<dt>권장 도구</dt><dd>${esc(x.tool)}</dd>`:""}<dt>완료 기준</dt><dd>${c(x,"done")}</dd></dl></div>`).join("")}${p.later&&p.later.length?`<div class="plan"><div class="plan-t">180일 이후 검토</div><div class="plan-d">${p.later.map(esc).join(", ")}</div></div>`:""}</div></div>`).join("")}</div>`;
 }
+/* 표준 결과용: 편집한 문구를 반영한 로드맵 */
+function roadmapExport(r){ return roadmapData(r).map(p=>({phase:p.ph,due:p.due,items:p.items.map(x=>({task:x.area,action:ov(x.id+":do",x.do),owner:ov(x.id+":who",x.who),due:x.due,done:ov(x.id+":done",x.done)})),later:p.later||[]})); }
 
 /* ---------- 실행 우선순위 매트릭스 (2×2) ---------- */
 function seqTagCls(t){ return t.diff==="낮음"&&!t.gate?"eff":"diff"; }
@@ -1686,6 +1812,7 @@ function taskHtml(t){
   return `<div class="task"><div class="task-ico">${t.icon}</div><div class="task-body">
     <div class="t">${esc(t.t)}</div><div class="d">${esc(t.d)}</div>
     <div class="task-meta"><span class="tag eff">기대효과 ${esc(t.eff)}</span><span class="tag diff">난이도 ${esc(t.diff)}</span><span class="tag">전제 ${esc(t.pre)}</span></div>
+    ${t.tool?`<div class="tiny" style="margin-top:7px"><b>권장 도구</b> ${esc(t.tool)} · <b>담당</b> ${esc(t.owner)}</div>`:""}
     ${cc}
   </div></div>`;
 }
@@ -1806,7 +1933,7 @@ function reportPages(){
   const dxR=r.metrics.dxReadiness.value, dataF=r.metrics.dataFoundation.value, execR=r.metrics.executionReadiness.value;
   const FOOT=`<div class="a4-foot"><span>그로스벤처스 주식회사 · www.beconic.kr</span><span>${TOOL_META.toolName} v${TOOL_META.toolVersion} · ${esc(S.report.diagnosisId)||"AI/DX 진단"}</span></div>`;
   const cons=filled(S.report.consultant)?esc(S.report.consultant):'<span class="muted">컨설턴트명 입력 필요</span>';
-  const keyMsg = r.doNow.length
+  const keyMsg = r.applyAreas.length
     ? `현재 확인된 정보 기준으로, 귀사는 ${r.applyAreas.slice(0,2).join("·")} 영역에서 AI/DX 적용 가능성이 우선적으로 확인됩니다. 다만 ${r.gate?"데이터가 체계적으로 축적되어 있지 않아, 고도화 분석보다 데이터 정리와 업무 표준화가 선행되는 것이 적합합니다.":"실행 여건을 고려한 단계적 적용이 적합합니다."}`
     : `현재 입력된 정보만으로는 AI/DX 적용 영역을 확정하기 어렵습니다. 추가 상담을 통한 정보 보완이 필요합니다.`;
 
@@ -1876,16 +2003,16 @@ function reportPages(){
 
   /* P3 적용성·우선과제 */
   if(show(2)){
-    const taskRow=(t,kind)=>`<div class="task" style="break-inside:avoid"><div class="task-ico" style="${kind==='prep'?'background:var(--amber-soft);color:var(--amber)':''}">${t.icon}</div><div class="task-body"><div class="t">${esc(t.t)}</div><div class="d">${esc(t.d)}</div><div class="task-meta"><span class="tag eff">기대효과(검증 전) ${esc(t.eff)}</span><span class="tag diff">난이도 ${esc(t.diff)}</span><span class="tag">전제 ${esc(t.pre)}</span></div></div></div>`;
+    const taskRow=(t,kind)=>`<div class="task" style="break-inside:avoid"><div class="task-ico" style="${kind==='prep'?'background:var(--amber-soft);color:var(--amber)':''}">${t.icon}</div><div class="task-body"><div class="t">${esc(t.t)}</div><div class="d">${esc(t.d)}</div><div class="task-meta"><span class="tag eff">기대효과(검증 전) ${esc(t.eff)}</span><span class="tag diff">난이도 ${esc(t.diff)}</span><span class="tag">전제 ${esc(t.pre)}</span></div>${t.tool?`<div class="tiny" style="margin-top:6px"><b>권장 도구</b> ${esc(t.tool)} · <b>담당</b> ${esc(t.owner)}</div>`:""}</div></div>`;
     const nowItems = r.doNow.length
-      ? r.doNow.map(t=>`<li><b>${esc(t.t)}</b> — ${esc((t.channel||"").split(",")[0]||"")} 등으로 즉시 착수 가능 <span style="color:var(--slate-2)">(전제: ${esc(t.pre)})</span></li>`).join("")
+      ? r.doNow.map(t=>`<li><b>${esc(t.t)}</b> — 권장 도구: ${esc(t.tool||"")} <span style="color:var(--slate-2)">(전제: ${esc(t.pre)})</span></li>`).join("")
       : "";
     out+=`<div class="a4">
       <h2 class="rp-h2"><span class="nn">02</span>AI/DX 적용 가능성과 우선 과제</h2>
       ${gateHtml(r)}
       ${r.doNow.length?`<div class="rp-sec" style="background:var(--green-soft);border:1px solid #bfe4d4;border-radius:10px;padding:14px 16px">
         <div class="tiny" style="font-weight:800;color:var(--green);margin-bottom:7px">지금 바로 착수 가능한 실행 항목</div>
-        <p class="rp-p" style="margin-bottom:6px;font-size:12px">아래 항목은 현재 확인된 입력 기준으로 <b>별도 투자나 시스템 구축 없이 즉시 시작</b>할 수 있는 과제입니다. 기대효과는 실행·점검을 통해 확인하며, 본 보고서는 수치 효과를 예측하지 않습니다.</p>
+        <p class="rp-p" style="margin-bottom:6px;font-size:12px">아래 항목은 현재 확인된 입력 기준으로 <b>큰 준비 없이 시작</b>할 수 있는 과제입니다. 예산 기준은 ${esc(r.ctx.budgetText)}, 한 번에 새로 시작하는 과제는 최대 ${r.ctx.maxNow}개를 권장합니다. 기대효과는 실행·점검을 통해 확인하며, 본 보고서는 수치 효과를 예측하지 않습니다.</p>
         <ul class="rp-list" style="margin-top:4px">${nowItems}</ul>
       </div>`:""}
       <div class="rp-sec"><div class="tiny" style="font-weight:700;margin-bottom:8px">AI/DX 적용 영역 — 가능·필요·중요 진단</div>
@@ -1922,7 +2049,7 @@ function reportPages(){
     out+=`<div class="a4">
       <h2 class="rp-h2"><span class="nn">03</span>30·90·180일 실행 로드맵</h2>
       <p class="rp-p" style="margin-bottom:16px">기술 도입 자체보다 <b>내재화</b>에 초점을 둔 단계적 로드맵입니다. 기업 규모와 실행 여력에 맞춰 조정될 수 있습니다.</p>
-      ${roadmapHtml(r)}
+      ${roadmapHtml(r,true)}
       <div class="alert alert-ink" style="margin-top:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h0"/></svg><span>단계별 진행 시 내부 실행 담당자 지정 또는 외부 전문가 지원 여부를 사전에 결정하는 것을 권장합니다. ${S.diag.expert==="가능"?"(외부 전문가 활용 가능으로 파악됨)":""}</span></div>
       ${FOOT}</div>`;
   }
@@ -1951,6 +2078,19 @@ function reportPages(){
         <span>최종 업데이트</span><span>${TOOL_META.lastUpdated}</span>
       </div>
     </div>
+    ${FOOT}</div>`;
+
+  /* 평가 기준과 출처 */
+  if(show(4)) out+=`<div class="a4">
+    <h2 class="rp-h2"><span class="nn">05</span>평가 기준과 출처</h2>
+    ${r.pub?`<div class="rp-sec"><div class="tiny" style="font-weight:700;margin-bottom:6px">공공 진단 결과와 나란히 보기</div>
+      <p class="rp-p" style="font-size:12px">${esc(r.pub.name)}${r.pub.stage?` · 결과 ${esc(r.pub.stage)}`:""}${r.pub.date?` · ${esc(r.pub.date)}`:""}. 문항과 산식이 달라 점수를 직접 비교할 수 없으며, 보완할 영역을 찾는 데만 씁니다.</p>
+      <table class="src-tbl"><tr><th>공공 진단 영역</th><th>대응하는 이번 진단 영역</th><th>이번 점수</th><th>해석</th></tr>${r.pub.rows.map(x=>`<tr><td>${esc(x.area)}${x.weak?" <b>(낮음)</b>":""}</td><td>${x.doms.join(", ")}</td><td>${x.avg===null?"측정 불가":x.avg}</td><td>${x.note||"-"}</td></tr>`).join("")}</table></div>`:""}
+    <div class="rp-sec"><div class="tiny" style="font-weight:700;margin-bottom:6px">문항과 만점 기준 (문항 v${TOOL_META.questionVersion})</div>
+      <table class="src-tbl"><tr><th>영역</th><th>문항</th><th>만점 기준(3단계)</th><th>참고</th></tr>${QS.map(q=>`<tr><td>${q.dom}</td><td>${q.t}</td><td>${q.o[3]}</td><td>${[...q.src].map(x=>x==="O"?"자체":x==="K"?"기보":x==="S"?"소상공인":"개인정보위").join(", ")}</td></tr>`).join("")}</table></div>
+    <div class="rp-sec"><div class="tiny" style="font-weight:700;margin-bottom:6px">출처 (확인일 ${SRC_DATE})</div>
+      <table class="src-tbl"><tr><th>출처</th><th>쓰인 곳</th><th>확인 방식</th></tr>${Object.values(SOURCES).map(x=>`<tr><td>${x.u?`<a href="${x.u}" target="_blank" rel="noopener">${x.n}</a>`:x.n}</td><td>${x.w}</td><td>${x.how}</td></tr>`).join("")}</table>
+      <p class="tiny" style="margin-top:8px">각 문항은 0~3단계로 답하고 0·33·67·100점으로 바꿔 영역별로 평균합니다. 영역마다 2개 이상 답해야 점수가 나옵니다. 50점 미만은 개선 필요, 50~74점은 보통, 75점 이상은 우수입니다. 외부 기관의 공식 평가가 아닙니다.</p></div>
     ${FOOT}</div>`;
 
   /* 내부메모 (탭 5, 인쇄 제외) */
@@ -2000,7 +2140,10 @@ function reportPages(){
 /* 고객 발송 전 확인 — 문제가 있으면 목록을 보여주고 선택하게 한다 */
 function printWarnings(){
   reportPagesAll(); const w=[];
+  if(S.diag.migrated.length) w.push(`이전 버전에서 옮긴 답 ${S.diag.migrated.length}개를 아직 확인하지 않았습니다`);
   if(Object.keys(S.report.overrides).some(isStale)) w.push("입력이 바뀐 뒤 확인하지 않은 편집 문구가 있습니다");
+  const live=new Set(roadmapData(analyze()).flatMap(x=>x.items.map(y=>y.id)));
+  if(Object.keys(S.report.overrides).some(k=>k.startsWith("rm:")&&!live.has(k.slice(0,k.lastIndexOf(":"))))) w.push("직접 고친 로드맵 문구 중 일부가 과제 변경으로 보고서에서 빠졌습니다");
   if(!filled(S.report.consultant)) w.push("담당 컨설턴트명이 비어 있습니다");
   if(S.report.reviewStatus==="not_reviewed") w.push("전문가 검토 상태가 ‘미검토’입니다 (내부메모 탭에서 변경)");
   return w;
@@ -2054,6 +2197,26 @@ function deleteRecord(id){
   if(id===S.report.diagnosisId){ setState(newState()); EDIT=false; RTAB=0; STEP=0; render(); }
   openRecords(); toast("삭제했습니다");
 }
+/* v1.4 이하 답을 가장 가까운 단계로 옮긴다. 정확히 같은 문항이 아니므로 확인 대상으로 표시하고 원래 답도 보관 */
+const LEGACY={
+  data:["데이터 보유","dataUse",{"미흡":"0","기초":"1","활용 가능":"2","모름":"모름"}],
+  tools:["디지털 도구","dataPlace",{"없음":"0","기초":"1","활발":"2","모름":"모름"}],
+  crmSel:["고객관리 수준","custList",{"미관리":"0","연락처만 보유":"1","POS·앱에 저장":"1","엑셀 명단":"2","CRM·멤버십 운영":"3"}],
+  aiexp:["AI 활용 경험","aiUse",{"없음":"0","있음":"1","모름":"모름"}],
+  dxexp:["DX 도입 경험","keepUse",{"없음":"0","모름":"모름"}],
+  will:["대표자 실행 의지","will",{"낮음":"0","보통":"1","높음":"2","모름":"모름"}],
+  capacity:["내부 인력 역량","capacity",{"낮음":"0","보통":"1","높음":"2","모름":"모름"}],
+  budget:["예산 여력","budgetAmt",{"없음":"없음","제한적":"월 10만원 미만","모름":"모름"}]
+};
+function migrateV14(d,out){
+  const old={};
+  Object.entries(LEGACY).forEach(([k,[,to,map]])=>{
+    const v=d[k]; if(typeof v!=="string"||!v) return;
+    old[k]=v.slice(0,30); if(!Object.prototype.hasOwnProperty.call(map,v)) return;
+    if(to==="budgetAmt") out.budgetAmt=map[v]; else { out.q[to]=map[v]; out.migrated.push(to); }
+  });
+  if(Object.keys(old).length) out.legacy=old;
+}
 /* ---------- 외부 데이터 정리: 허용한 값과 형식만 통과 ---------- */
 function cleanState(p){
   if(!p||typeof p!=="object"||!p.basic||typeof p.basic!=="object") throw new Error("형식 오류");
@@ -2070,8 +2233,16 @@ function cleanState(p){
   const keep=S.diag; S.diag=n.diag; // chkOpts는 현재 업태를 참조
   try{ n.diag.repeatChk=many(d.repeatChk,chkOpts("repeat")); n.diag.manualChk=many(d.manualChk,chkOpts("manual")); n.diag.mktChk=many(d.mktChk,chkOpts("mkt")); }
   finally{ S.diag=keep; }
-  n.diag.crmSel=one(d.crmSel,CRM_OPT);
   Object.entries(OPT.diag).forEach(([k,a])=>n.diag[k]=one(d[k],a));
+  const lvv=["0","1","2","3","모름"];
+  if(d.q&&typeof d.q==="object"){
+    const ev=d.ev&&typeof d.ev==="object"?d.ev:{};
+    QS.forEach(q=>{ const v=one(d.q[q.k],lvv); if(v) n.diag.q[q.k]=v; const e=one(ev[q.k],Object.keys(EVIDENCE_LEVELS)); if(e) n.diag.ev[q.k]=e; });
+    n.diag.migrated=many(d.migrated,QS.map(q=>q.k)).filter(k=>n.diag.q[k]);
+  } else migrateV14(d,n.diag);
+  if(d.legacy&&typeof d.legacy==="object") n.diag.legacy=Object.fromEntries(Object.keys(LEGACY).filter(k=>d.legacy[k]).map(k=>[k,str(d.legacy[k],30)]));
+  const pb=d.pub&&typeof d.pub==="object"?d.pub:{};
+  if(typeof pb.kind==="string"&&Object.keys(PUB).includes(pb.kind)) n.diag.pub={kind:pb.kind,stage:one(pb.stage,PUB[pb.kind].stages),date:/^\d{4}-\d{2}-\d{2}$/.test(pb.date)?pb.date:"",weak:many(pb.weak,Object.keys(PUB[pb.kind].areas))};
   ["repeat","manual","crm","marketing","note","riskPub","risk"].forEach(k=>n.diag[k]=str(d[k]));
   n.report.consultant=str(r.consultant,100); n.report.reviewNote=str(r.reviewNote);
   if(/^\d{4}[-.\/ ]{1,2}\d{1,2}[-.\/ ]{1,2}\d{1,2}\.?$/.test(r.date)) n.report.date=r.date;
@@ -2080,7 +2251,8 @@ function cleanState(p){
   n.report.reviewStatus=one(r.reviewStatus,Object.keys(REVIEW_STATUS),"not_reviewed");
   if(/^\d{4}-\d{2}-\d{2}$/.test(r.reviewDate)) n.report.reviewDate=r.reviewDate;
   const o=r.overrides&&typeof r.overrides==="object"?r.overrides:{};
-  ["keyMsg","bizSummary","followup"].forEach(k=>{ const v=o[k];
+  const planKey=new RegExp("^rm:("+[...Object.keys(PLAN),"담당자"].join("|")+"):[123]:(do|who|done)$");
+  Object.keys(o).filter(k=>["keyMsg","bizSummary","followup"].includes(k)||planKey.test(k)).forEach(k=>{ const v=o[k];
     if(typeof v==="string"&&v) n.report.overrides[k]={text:v.slice(0,3000),base:""}; // 구버전 편집 문구는 재확인 대상
     else if(v&&typeof v.text==="string") n.report.overrides[k]={text:v.text.slice(0,3000),base:str(v.base)}; });
   if(/^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(m.diagnosedAt)) n.meta.diagnosedAt=m.diagnosedAt;
@@ -2108,13 +2280,13 @@ function inputRecordHtml(){
     ${chkRow("반복업무 체크",d.repeatChk)}${memoRow("반복업무 메모",d.repeat)}
     ${chkRow("수기업무 체크",d.manualChk)}${memoRow("수기업무 메모",d.manual)}
     <div class="tiny" style="font-weight:700;margin:18px 0 6px">고객·마케팅</div>
-    <div class="rec-block"><div class="rec-k">고객관리 수준</div><div class="rec-v">${filled(d.crmSel)?esc(d.crmSel):'<span style="color:#aaa">미선택</span>'}</div></div>
     ${memoRow("고객관리 메모",d.crm)}
     ${chkRow("마케팅·영업 채널",d.mktChk)}${memoRow("마케팅 메모",d.marketing)}
-    <div class="tiny" style="font-weight:700;margin:18px 0 6px">데이터·시스템 / 실행 역량</div>
+    <div class="tiny" style="font-weight:700;margin:18px 0 6px">행동 기준 문항 / 실행 여건</div>
     <div class="rp-meta" style="margin-top:0">
-      ${row("데이터 보유",d.data)}${row("디지털 도구",d.tools)}${row("AI 활용 경험",d.aiexp)}${row("DX 도입 경험",d.dxexp)}
-      ${row("대표자 실행 의지",d.will)}${row("내부 인력 역량",d.capacity)}${row("예산 여력",d.budget)}${row("외부 전문가",d.expert)}
+      ${QS.map(q=>row(q.t,d.q[q.k]==="모름"?"모름":d.q[q.k]?`${q.o[+d.q[q.k]]} (${d.q[q.k]}단계 · 근거 ${d.ev[q.k]||S.report.evidenceLevel})`:"")).join("")}
+      ${row("쓸 수 있는 금액",d.budgetAmt)}${row("외부 전문가",d.expert)}${row("공공 진단",d.pub.kind?`${PUB[d.pub.kind].n} ${d.pub.stage} ${d.pub.date}`:"")}
+      ${d.legacy?row("이전 버전 답",Object.entries(d.legacy).map(([k,v])=>LEGACY[k][0]+": "+v).join(" / ")):""}
     </div>
     ${memoRow("특이사항 메모",d.note)}${memoRow("고객 공개용 유의사항",d.riskPub)}${memoRow("내부용 리스크 메모",d.risk)}${memoRow("근거 수준",S.report.evidenceLevel+" · "+EVIDENCE_LEVELS[S.report.evidenceLevel].label)}
     ${FOOT}</div>`;
@@ -2224,12 +2396,12 @@ function enhanceA11y(){
   document.querySelectorAll("#main .field").forEach(f=>{
     const lab=f.querySelector("label"); if(!lab) return;
     const name=lab.textContent.replace("*","").trim();
-    const ctr=[...f.querySelectorAll("input,select,textarea")], grp=f.querySelector(".chips,.seg");
+    const ctr=[...f.querySelectorAll("input,select,textarea")], grp=f.querySelector(".chips,.seg,.qopts");
     if(ctr.length&&!grp){ ctr[0].id=ctr[0].id||"f"+(++_uid); lab.htmlFor=ctr[0].id; }
-    else ctr.forEach(c=>c.setAttribute("aria-label",name+" 메모"));
+    else ctr.filter(c=>!c.hasAttribute("aria-label")).forEach(c=>c.setAttribute("aria-label",name+" 메모"));
     if(grp){ grp.setAttribute("role","group"); grp.setAttribute("aria-label",name); }
   });
-  document.querySelectorAll("#main .chip,#main .seg button,#main .report-tab").forEach(b=>b.setAttribute("aria-pressed",b.classList.contains("on")));
+  document.querySelectorAll("#main .chip,#main .qo,#main .seg button,#main .report-tab").forEach(b=>b.setAttribute("aria-pressed",b.classList.contains("on")));
   const cur=document.querySelector("#stepper .active"); if(cur) cur.setAttribute("aria-current","step");
 }
 /* ---------- 메인 렌더 ---------- */
