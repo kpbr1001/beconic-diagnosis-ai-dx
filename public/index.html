@@ -708,7 +708,7 @@ let EDIT = false; // 보고서 인라인 편집 모드
 const TOOL_META = {
   toolId: "BCN-DIA-AIDX-001",
   toolName: "BECONIC AI/DX 진단 워크벤치",
-  toolVersion: "2.2.0",
+  toolVersion: "2.2.1",
   schemaVersion: "1.6.0",
   questionVersion: "3.2.0",
   algorithmVersion: "3.3.0",
@@ -2519,8 +2519,16 @@ function fitOne(){
 /* 꼬리말이나 한두 줄만 다음 쪽으로 넘어가면 그 장만 조금 줄여 빈 쪽을 없앤다 */
 const PAGE_H=1008, FIT_MIN=82, FIT_LAST=.45; // 한 쪽 높이(px), 줄이는 한계(%), 마지막 쪽이 이보다 덜 차면 줄인다
 const ATOM=".task,.area-row,.kit-t,.plan,.seq-item,.mx-cell,.gate,.sup,tr,.disc,.method-box,.alert,.a4-foot,.kpi-row,.rp-summary,.rp-meta,.ref,.rp-sec:not(.long)";
+/* 인쇄는 늘 A4 폭이므로, 길이를 재는 동안에는 좁은 화면용 규칙을 꺼 둔다(휴대폰과 컴퓨터의 쪽 나눔을 같게) */
+function atPaperWidth(fn){
+  const off=[...document.styleSheets].flatMap(s=>{ try{ return [...s.cssRules]; }catch(e){ return []; } }).filter(r=>r.media&&/max-width/.test(r.media.mediaText)).map(r=>[r,r.media.mediaText]);
+  off.forEach(([r])=>r.media.mediaText="not all");
+  try{ return fn(); } finally{ off.forEach(([r,m])=>r.media.mediaText=m); }
+}
 function fitPages(){
-  fitOne();
+  fitOne(); atPaperWidth(fitSheets);
+}
+function fitSheets(){
   document.querySelectorAll("#reportScroll .a4:not(.one)").forEach(e=>{
     e.removeAttribute("style"); const old=e.style.cssText;
     const count=z=>{ // 실제 쪽 나눔처럼 잘리면 안 되는 묶음을 다음 쪽으로 넘기며 센다
