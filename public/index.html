@@ -390,7 +390,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .qo:last-child{border-style:dashed}.qo.on{background:var(--ink);color:#fff;border-color:var(--ink);border-style:solid}
 .q-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin-top:6px;font-size:12px;color:var(--slate)}
 .q-meta select{width:auto;max-width:100%;padding:4px 26px 4px 8px;font-size:12px}
-.result .brg{padding:26px 34px;margin-bottom:20px}@media (max-width:760px){.result .brg{padding:22px 20px}}.brg h3{font-size:19px;letter-spacing:-.03em}.brg ul{list-style:none;padding:0;margin-top:14px}.brg li{padding:12px 0;border-top:1px solid var(--line)}.brg li span{display:block;margin-top:3px;color:var(--slate)}
+.result .brg{padding:28px var(--res-pad)}.brg h3{font-size:19px;letter-spacing:-.03em}.brg ul{list-style:none;padding:0;margin-top:14px}.brg li{padding:12px 0;border-top:1px solid var(--line)}.brg li span{display:block;margin-top:3px;color:var(--slate)}
 .q-more{margin-top:14px}.ask .q-more{margin-top:28px}
 .q-mig{margin-top:6px;font-size:12px;color:var(--amber);font-weight:600}.q-mig button{text-decoration:underline;color:inherit;font-weight:800}
 .plan{border-top:1px solid var(--line-2);padding:9px 0;break-inside:avoid}.plan:first-child{border-top:none;padding-top:2px}
@@ -622,18 +622,18 @@ button:focus-visible,summary:focus-visible{outline-color:var(--blue)}
 .ask-top{gap:14px}.ask-n{font-size:14px;color:var(--slate);white-space:nowrap;font-variant-numeric:tabular-nums}.ask-n b{font-size:17px;color:var(--blue)}
 .ask-k span{color:var(--slate);font-weight:500}.ask-ctx{display:inline-block;font-size:14px;font-weight:600;color:var(--ink-soft);background:#F2F4F6;border-radius:10px;padding:7px 12px;margin-top:14px}
 .result .nav-row{position:static;margin-top:28px}
-.main.result-w{max-width:760px}#res0 h1{font-size:clamp(22px,3vw,26px);font-weight:800;letter-spacing:-.03em}.result .dir{padding:34px 34px 30px;margin-bottom:12px}.dir h2{font-size:clamp(27px,5vw,38px);line-height:1.32;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
+.main.result-w{max-width:760px}#res0 h1{font-size:clamp(22px,3vw,26px);font-weight:800;letter-spacing:-.03em}.panel.result,#res0{display:flex;flex-direction:column;gap:var(--res-gap)}.panel.result{--res-gap:16px;--res-pad:32px}.panel.result>*,#res0>*{margin-top:0!important;margin-bottom:0!important}.panel.result>.nav-row{margin-top:8px!important}.result .dir{padding:var(--res-pad)}.dir h2{font-size:clamp(27px,5vw,38px);line-height:1.32;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
 .dir-s{font-size:17px;line-height:1.6;color:var(--ink-soft)}.dir-k{color:var(--blue);font-weight:700;font-size:15px;margin:24px 0 6px}.dir-w{font-size:16px;line-height:1.65;color:var(--ink-soft);margin-top:16px}.dir-w b{display:block;font-size:14px;color:var(--slate);font-weight:600}.dir-own{margin-top:14px;font-size:16px;line-height:1.65;font-weight:600}
-.result .later{padding:26px 34px;margin-bottom:20px}.later h3{font-size:19px;font-weight:700;letter-spacing:-.02em}.later ul{list-style:none;padding:0;margin:14px 0 12px;display:flex;flex-wrap:wrap;gap:8px}.later li{background:var(--page);border-radius:12px;padding:9px 14px;font-size:15px;color:var(--ink-soft)}.later p{font-size:15px;line-height:1.6;color:var(--slate)}.later .later-s{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.result .pdf-act .btn{flex:1;justify-content:center}
-.part{background:#fff;border-radius:20px;margin-bottom:10px;scroll-margin-top:136px}.part>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 24px;cursor:pointer;list-style:none;border-radius:20px}.part>summary::-webkit-details-marker{display:none}.part>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--slate);border-bottom:2px solid var(--slate);transform:rotate(45deg);flex-shrink:0}.part[open]>summary::after{transform:rotate(225deg)}
-.part-h{padding:26px 24px 10px}.part-h h2{font-size:21px;font-weight:800;letter-spacing:-.03em}.part-h p{font-size:15px;color:var(--slate);margin-top:2px}.left-s{font-size:15px;color:var(--slate);margin:-6px 0 14px}.left-s button{color:var(--blue);font-weight:700;padding:6px 4px}
-.part summary b{display:block;font-size:17px;letter-spacing:-.02em}.part summary small{display:block;font-size:14px;color:var(--slate);margin-top:2px}.part-b{padding:4px 24px 24px}.part-b .card{padding:20px 0;margin:0;border-radius:0;border-top:1px solid var(--line)}.grp{font-size:15px;font-weight:700;color:var(--slate);margin:22px 0 10px}.grp:first-child{margin-top:4px}.part .tcard-b{padding-left:18px}.tcard summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:2px solid var(--slate);border-bottom:2px solid var(--slate);transform:rotate(45deg);flex-shrink:0}.tcard[open] summary::after{transform:rotate(225deg)}.part .viz-row{grid-template-columns:1fr}
+.result .later{padding:28px var(--res-pad)}.later h3{font-size:19px;font-weight:700;letter-spacing:-.02em}.later ul{list-style:none;padding:0;margin:14px 0 12px;display:flex;flex-wrap:wrap;gap:8px}.later li{background:var(--page);border-radius:12px;padding:9px 14px;font-size:15px;color:var(--ink-soft)}.later p{font-size:15px;line-height:1.6;color:var(--slate)}.later .later-s{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.result .pdf-act .btn{flex:1;justify-content:center}.result .sup a,.result .judge-why summary{display:inline-block;padding:5px 0}
+.part{background:#fff;border-radius:20px;scroll-margin-top:136px}.part>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px var(--res-pad);cursor:pointer;list-style:none;border-radius:20px}.part>summary::-webkit-details-marker{display:none}.part>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--slate);border-bottom:2px solid var(--slate);transform:rotate(45deg);flex-shrink:0}.part[open]>summary::after{transform:rotate(225deg)}
+.part-h{padding:28px var(--res-pad) 10px}.part-h h2{font-size:21px;font-weight:800;letter-spacing:-.03em}.part-h p{font-size:15px;color:var(--slate);margin-top:2px}.left-s{font-size:15px;color:var(--slate);margin:-6px 0 14px}.left-s button{color:var(--blue);font-weight:700;padding:6px 4px}
+.part summary b{display:block;font-size:17px;letter-spacing:-.02em}.part summary small{display:block;font-size:14px;color:var(--slate);margin-top:2px}.part-b{padding:4px var(--res-pad) 28px}.part-b .card{padding:20px 0;margin:0;border-radius:0;border-top:1px solid var(--line)}.grp{font-size:15px;font-weight:700;color:var(--slate);margin:22px 0 10px}.grp:first-child{margin-top:4px}.part .tcard-b{padding:16px}.part .tcard summary{padding:14px 16px}.part .tcard-b dl{margin-top:12px}.brg li:last-child{padding-bottom:0}.tcard summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:2px solid var(--slate);border-bottom:2px solid var(--slate);transform:rotate(45deg);flex-shrink:0}.tcard[open] summary::after{transform:rotate(225deg)}.part .viz-row{grid-template-columns:1fr}
 
 .nx{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:8px}.nx a{display:block;background:var(--page);border-radius:16px;padding:18px;color:inherit;text-decoration:none}.nx a:hover{background:var(--sky)}.nx b{display:block;font-size:16px;line-height:1.45}.nx span{font-size:13px;color:var(--blue);font-weight:700}.nx p{font-size:14px;line-height:1.6;color:var(--slate);margin-top:6px}
 .ct{background:var(--page);border-radius:16px;padding:24px;margin-top:20px;scroll-margin-top:150px}.ct h3{font-size:18px;font-weight:700}.ct>p{color:var(--slate);margin-top:4px}.ct-b{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.ct-b .btn{flex:1 1 200px;justify-content:center;text-decoration:none}.ct .btn-ghost{background:#fff}.ct-c{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer;padding:6px 0}.ct-c input{width:20px;height:20px;flex-shrink:0;margin-top:1px}.ct-c small{display:block;font-size:13px;color:var(--slate);line-height:1.6}.ct .tiny{margin-top:8px}.ct .tiny button{color:var(--blue);font-weight:700;padding:6px 4px}
 #part-cons{background:transparent;border:1px solid var(--line)}#part-cons>summary b{font-size:15px;color:var(--slate)}#part-cons .part-b{background:#fff;border-radius:0 0 20px 20px;padding-top:12px}.after .btn{margin:4px 8px 4px 0}
-@media (max-width:760px){.result .dir{padding:26px 20px 24px}.result .later{padding:22px 20px}.part>summary{padding:17px 20px}.part-h{padding:22px 18px 8px}.part-b{padding:4px 18px 20px}body:not(.white) .main .part-b .card{padding:18px 0}.result .pdf-act{flex-direction:column}}.result section{scroll-margin-top:136px}.result section>.panel-head{margin:0 0 16px}.result section>.panel-head h2{font-size:clamp(23px,3.4vw,28px)}
+@media (max-width:760px){.panel.result{--res-gap:12px;--res-pad:20px}body:not(.white) .main .result :is(.dir,.later,.brg){padding:24px var(--res-pad)}.part-h{padding:24px var(--res-pad) 8px}.part-b{padding:4px var(--res-pad) 22px}body:not(.white) .main .part-b .card{padding:18px 0}.result .pdf-act{flex-direction:column}}.result section{scroll-margin-top:136px}.result section>.panel-head{margin:0 0 16px}.result section>.panel-head h2{font-size:clamp(23px,3.4vw,28px)}
 .sec-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}.sec-row:first-of-type{border-top:0;padding-top:0}.sec-row p{font-size:15px}.sec-row small{display:block;font-size:13px;color:var(--slate);margin-bottom:2px}
 @media (max-width:760px){.sub-in{flex-wrap:wrap;gap:4px;padding:8px 20px}.now{order:-1;width:100%;max-width:none;justify-content:space-between}.stepper-in{width:calc(100% + 12px);margin:0 -6px;padding:0!important}.ask-top{gap:10px}.result section{scroll-margin-top:176px}}
 }
@@ -727,13 +727,13 @@ let EDIT = false; // 보고서 인라인 편집 모드
 const TOOL_META = {
   toolId: "BCN-DIA-AIDX-001",
   toolName: "BECONIC AI/DX 진단 워크벤치",
-  toolVersion: "2.5.0",
+  toolVersion: "2.5.1",
   schemaVersion: "1.7.0",
   questionVersion: "4.0.0",
   algorithmVersion: "4.0.0",
   promptVersion: null,
   reportVersion: "2.0.0",
-  lastUpdated: "2026-12-23",
+  lastUpdated: "2026-12-24",
   engineFamily: ["DIA"],
   aiEnabled: false,
   status: "pilot"
@@ -1467,9 +1467,7 @@ function analyze(){
     "데이터 활용도": ["dataUse","dataPlace","backup"].map(qev),
     "실행 가능성": ["plan","will","owner","capacity"].map(qev),
     "컨설팅 필요도": [{label:"핵심 문제 수",value:b.problems.length+"개",on:b.problems.length>0}, {label:"AI/DX 준비도",value:prep?prep.txt:"측정 불가",on:!!prep}, {label:"실행 가능성",value:exec?exec.txt:"측정 불가",on:!!exec}],
-    "투자 필요성": [qev("dataPlace"), {label:"시스템 부재 문제",value:b.problems.includes("시스템 부재")?"있음":"없음",on:true}],
-    "DX 적용 기회": [{label:"적용 가능 영역 수",value:r.applyAreas.length+"개",on:true}, {label:"주요 영역",value:r.applyAreas.slice(0,3).join(", ")||"—",on:r.applyAreas.length>0}],
-    "문제 부담": [{label:"인식된 핵심문제 수",value:b.problems.length+"개",on:true}, {label:"문제 목록",value:b.problems.join(", ")||"—",on:b.problems.length>0}]
+    "투자 필요성": [qev("dataPlace"), {label:"시스템 부재 문제",value:b.problems.includes("시스템 부재")?"있음":"없음",on:true}]
   };
   const PROB_DESC={
     "매출 정체":{fix:"고객 세그먼트별 재구매 유도와 신규 채널 1개 집중 테스트로 매출 동력을 분산·확대"},
@@ -1579,7 +1577,7 @@ function analyze(){
   });
   const picked=new Set();
   const add=k=>{ if(TASK_LIB[k]) picked.add(k); };
-  b.problems.forEach(p=>{
+  orderedProblems.forEach(p=>{ // 누른 순서가 아니라 정한 순위를 따른다
     if(["재방문 부족","고객관리 미흡","신규고객 부족"].includes(p)) add("고객관리");
     if(["신규고객 부족","매출 정체","마케팅 미흡"].includes(p)) add("마케팅");
     if(["업무 비효율","수기작업 과다","인력 부족"].includes(p)){add("업무자동화");add("문서작성");}
@@ -1742,7 +1740,13 @@ function analyze(){
   const at=t=>r.priorityOrder.findIndex(x=>x.task===t);
   [r.doNow,r.prepare].forEach(a=>a.sort((x,y)=>at(x)-at(y)));
 
-  r.problems.forEach(p=>{ const x=r.priorityOrder.find(o=>(problemAreaMap[o.area]||[]).includes(p.t)); p.task=x?x.t:""; });
+  r.problems.forEach(p=>{ const x=r.priorityOrder.find(o=>(problemAreaMap[o.area]||[]).includes(p.t)); p.task=x?x.t:"";
+    if(p.task||p.t==="기타") return;
+    // 이어지는 과제가 없으면, 약점으로 든 답을 고치는 과제를 잇는다. 그것도 없으면 할 일을 더하지 않는다
+    const f=(PROB_Q[p.t]||[]).filter(k=>lv(k)!==null&&lv(k)<=1), y=r.priorityOrder.find(o=>(TASK_Q[o.task.key]||[]).some(k=>f.includes(k)));
+    if(y){ p.task=y.t; p.fix=`‘${y.t}’${objMark(y.t)} 하면서 이 문제가 나아지는지 함께 보기`; }
+    else p.fix=(PROB_Q[p.t]||[]).every(k=>lv(k)===null)?"관련 질문에 답하면 방향을 정할 수 있습니다":"지금은 새로 할 일을 더하지 않아도 됩니다. 상품, 가격, 상권처럼 이 진단이 묻지 않은 곳에 원인이 있는지 살펴보기";
+  });
   r.strengths=QS.filter(q=>lv(q.k)>=2).sort((x,y)=>lv(y.k)-lv(x.k)).slice(0,4).map(q=>factOf(q.k,lv(q.k))+".");
 
   /* --- 리스크 / 유의 --- */
@@ -2134,7 +2138,7 @@ function screenBasic(){
       </div>
       <p class="tiny" style="margin:-8px 0 18px">소상인: 상업·서비스업 / 소공인: 제조·가공업(상시 10인 미만) / 소기업: 소상공인 초과~매출 기준 소기업 / 중소기업: 중기업 규모</p>
       <div class="field" data-need="사업 종류"><label>사업 종류<span class="req">*</span></label>${sectorChips()}
-        <p class="tiny" style="margin-top:10px">${S.diag.sectors.length?`${askedSectors().join(", ")}에 맞는 질문과 예시가 나와요.${S.diag.sectors.length>RULES.sectorAsk?` 업종 질문은 먼저 고른 ${RULES.sectorAsk}개만 물어요.`:""}`:"매출이 큰 사업부터 고르세요. 고른 사업에 맞는 질문이 나와요."}</p></div>
+        <p class="tiny" style="margin-top:10px">${S.diag.sectors.length?`${askedSectors().join(", ")}에 맞는 질문과 예시가 나와요.${S.diag.sectors.length>1?` 안내 문구는 처음 고른 ${S.diag.sectors[0]}에 맞춰요.`:""}${S.diag.sectors.length>RULES.sectorAsk?` 업종 질문은 먼저 고른 ${RULES.sectorAsk}개만 물어요.`:""}`:"매출이 큰 사업부터 고르세요. 고른 사업에 맞는 질문이 나와요."}</p></div>
       <div class="grid2">
         <div class="field"><label>인력 규모</label>${sel("basic","staff",OPT.staff)}</div>
         <div class="field"><label>매출 구간</label>${sel("basic","revenue",OPT.revenue)}</div>
@@ -2463,7 +2467,7 @@ function screenResult(){
     +card("고른 문제와 이유","",probHtml(r))+sectorHtml()+(workValue(r)?card("반복업무에 드는 비용","",valueHtml(r)):"")+card("영역별 점수","순위나 평가가 아니에요",profileHtml(r)+refHtml(r));
   const cons=`<details class="part no-print" id="part-cons" ${FOLD.cons?"open":""} ontoggle="FOLD.cons=this.open"><summary><span><b>상담자용</b><small>컨설턴트 정보, 메모, 판정 근거</small></span></summary><div class="part-b">${consView(r)}</div></details>`;
   // 보고서 문구 편집과 내부 메모는 상담자가 부를 때만 여는 별도 화면이다. 고객이 보는 결과에는 보고서를 다시 싣지 않는다
-  if(VIEW===REPORT) return `<div class="panel result"><div class="part no-print" style="background:none;margin-bottom:16px"><button class="btn btn-ghost" style="background:#fff" onclick="goView(0)">결과로 돌아가기</button></div>${part("report","보고서 편집","고친 문구는 PDF에 그대로 담겨요",reportView())}${cons}</div>`;
+  if(VIEW===REPORT) return `<div class="panel result"><div class="part no-print" style="background:none"><button class="btn btn-ghost" style="background:#fff" onclick="goView(0)">결과로 돌아가기</button></div>${part("report","보고서 편집","고친 문구는 PDF에 그대로 담겨요",reportView())}${cons}</div>`;
   return `<div class="panel result">
     <section id="res0" class="no-print" aria-label="우리 회사의 방향"><div class="panel-head"><h1>${esc(S.basic.name||"우리 회사")}의 방향</h1></div>${leftHtml()}${dirHtml(r)}${bridgeHtml(r)}</section>
     <div class="pdf-act no-print"><button class="btn btn-green" onclick="doPrint('one')">1페이지 요약 PDF</button><button class="btn btn-ghost" onclick="doPrint('full')">전체 보고서 PDF</button><button class="btn btn-ghost" onclick="document.getElementById('contact').scrollIntoView({block:'center'})">상담 문의</button></div>
@@ -2931,7 +2935,7 @@ function reportPages(){
       <table class="src-tbl"><tr><th>영역</th><th>문항</th><th>만점 기준(${TOP}단계)</th><th>참고</th></tr>${QS.map(qv).map(q=>`<tr><td>${q.dom}</td><td>${q.t}${applies(q)?"":" (해당 없음)"}</td><td>${q.o[TOP]}</td><td>${[...q.src].map(x=>x==="O"?"자체":x==="K"?"기보 "+kiboNo(q.k)+"번":x==="S"?"소상공인":x==="C"?"OECD":x==="E"?"유럽연합":"개인정보위").join(", ")}</td></tr>`).join("")}</table></div>
     <div class="rp-sec"><div class="tiny" style="font-weight:700;margin-bottom:6px">출처 (확인일 ${SRC_DATE})</div>
       <table class="src-tbl"><tr><th>출처</th><th>쓰인 곳</th><th>확인 방식</th></tr>${Object.values(SOURCES).map(x=>`<tr><td>${x.u?`<a href="${x.u}" target="_blank" rel="noopener">${x.n}</a>`:x.n}</td><td>${x.w}</td><td>${x.how}</td></tr>`).join("")}</table>
-      <p class="tiny" style="margin-top:8px">각 문항은 0~${TOP}단계로 답하고 ${POINTS.join("·")}점으로 바꿔 영역별로 평균합니다. 영역마다 ${RULES.minAnswers}개 이상 답해야 점수가 나옵니다. 해당 없는 문항(AI나 도구를 쓰지 않을 때의 후속 질문)은 점수와 응답률에서 모두 뺍니다. 프로그램도 AI도 쓰지 않으면 활용·성과는 0점입니다. 등급 경계에서 ${RULES.near}점 안이면 ‘경계에 가까움’으로 적습니다. 업종 질문은 점수에 넣지 않고 과제를 고르는 데만 씁니다. ${RULES.grade.mid}점 미만은 개선 필요, ${RULES.grade.mid}~${RULES.grade.high-1}점은 보통, ${RULES.grade.high}점 이상은 우수입니다. 근거 충실도는 응답률(핵심 항목 가중치 ${RULES.coreWeight}, 나머지 1)에 근거 계수(${Object.entries(RULES.evidence).map(([k,v])=>k+" "+v).join(", ")})를 곱한 값입니다. 외부 기관의 공식 평가가 아닙니다.</p></div>
+      <p class="tiny" style="margin-top:8px">각 문항은 0~${TOP}단계로 답하고 ${POINTS.join("·")}점으로 바꿔 영역별로 평균합니다. 영역마다 ${RULES.minAnswers}개 이상 답해야 점수가 나오고, 물을 문항이 하나뿐인 영역은 그 답으로 냅니다. 해당 없는 문항(AI나 도구를 쓰지 않을 때의 후속 질문)은 점수와 응답률에서 모두 뺍니다. 프로그램도 AI도 쓰지 않으면 활용·성과는 0점입니다. 등급 경계에서 ${RULES.near}점 안이면 ‘경계에 가까움’으로 적습니다. 업종 질문은 점수에 넣지 않고 과제를 고르는 데만 씁니다. ${RULES.grade.mid}점 미만은 개선 필요, ${RULES.grade.mid}~${RULES.grade.high-1}점은 보통, ${RULES.grade.high}점 이상은 우수입니다. 근거 충실도는 응답률(핵심 항목 가중치 ${RULES.coreWeight}, 나머지 1)에 근거 계수(${Object.entries(RULES.evidence).map(([k,v])=>k+" "+v).join(", ")})를 곱한 값입니다. 외부 기관의 공식 평가가 아닙니다.</p></div>
     ${FOOT}</div>`;
 
   /* 내부메모 (탭 5, 인쇄 제외) */
